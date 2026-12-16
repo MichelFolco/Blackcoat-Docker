@@ -1,0 +1,13 @@
+/* AudioMuse help pages: one readable column. */
+.help{ max-width:720px; padding: 0 var(--page-pad) var(--space-4); line-height:1.55; }
+.help h2{ margin: var(--space-4) 0 var(--space-2); font-size: var(--fs-md); color: var(--amber); }
+.help-facts{ margin: var(--space-3) 0 0; padding: var(--space-3); background: var(--panel); border:1px solid var(--line); border-radius: var(--radius-lg); }
+.help-facts dt{ color: var(--text-dim); font-size:.85em; margin-top: var(--space-2); }
+.help-facts dt:first-child{ margin-top:0; }
+.help-facts dd{ margin:0; }
+.help-examples{ margin:0; padding:0; list-style:none; }
+.help-examples li{ border-top:1px solid var(--line); font-family: var(--font-mono); font-size:.9em; }
+.help-note{ border-left:3px solid var(--amber); padding-left: var(--space-3); }
+.help-hint{ margin:0 0 var(--space-2); color: var(--text-dim); font-size:.85em; }
+.help-examples button{ width:100%; min-height:44px; padding: var(--space-2) 0; border:0; background:none; color: var(--text); font: inherit; text-align:left; cursor:pointer; }
+.help-examples button:hover, .help-examples button:focus-visible{ color: var(--amber); }

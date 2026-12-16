@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Optional test dependency for tools/filter_smoke.mjs (run `npm install` in this folder). Without it the smoke test is skipped.",
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

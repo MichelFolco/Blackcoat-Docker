@@ -1,0 +1,105 @@
+
+services:
+  blackcoat:
+    build: .
+    container_name: blackcoat
+    ports:
+      - "8006:8006"
+    environment:
+      GENRE_MANAGER_DATA: /app/data
+      BLACKCOAT_DOCKER: "1"
+      NAVIDROME_ADMIN_PASSWORD: ${NAVIDROME_ADMIN_PASSWORD:-}
+      AUDIOMUSE_URL: http://audiomuse-flask:8000
+
+    volumes:
+      - ./data:/app/data
+      - ./data/navidrome:/data:ro
+      - ${MUSIC_FOLDER}:/music
+      - ${DOWNLOAD_FOLDER}:/downloads
+      - ${BACKUP_FOLDER}:/backups
+    restart: unless-stopped
+
+  navidrome:
+    image: deluan/navidrome:latest
+    container_name: navidrome
+    ports:
+      - "4533:4533"
+    environment:
+      ND_MUSICFOLDER: /music
+      ND_DATAFOLDER: /data
+      ND_SUBSONIC_DEFAULTREPORTREALPATH: "true"
+    volumes:
+      - ./data/navidrome:/data
+      - ${MUSIC_FOLDER}:/music:ro
+    restart: unless-stopped
+
+  audiomuse-postgres:
+    image: postgres:15-alpine
+    container_name: audiomuse-postgres
+    environment:
+      TZ: ${TZ:-UTC}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: audiomusedb
+    volumes:
+      - ./data/audiomuse/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d audiomusedb"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+
+
+  audiomuse-flask:
+    image: ghcr.io/neptunehub/audiomuse-ai:latest
+    container_name: audiomuse-flask
+    ports:
+      - "${FRONTEND_PORT:-8001}:8000"
+    environment:
+      SERVICE_TYPE: flask
+      TZ: ${TZ:-UTC}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: audiomusedb
+      POSTGRES_HOST: audiomuse-postgres
+      POSTGRES_PORT: "5432"
+      TEMP_DIR: /app/temp_audio
+      FLASK_BUILTIN_HTTPS: "false"
+      AUTH_ENABLED: "false"
+    volumes:
+      - ./data/audiomuse/temp-audio-flask:/app/temp_audio
+      - ./data/audiomuse/plugins-flask:/app/plugin/installed
+    depends_on:
+      audiomuse-postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 120
+
+
+
+  audiomuse-worker:
+    image: ghcr.io/neptunehub/audiomuse-ai:latest
+    container_name: audiomuse-worker
+    environment:
+      SERVICE_TYPE: worker
+      TZ: ${TZ:-UTC}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: audiomusedb
+      POSTGRES_HOST: audiomuse-postgres
+      POSTGRES_PORT: "5432"
+      TEMP_DIR: /app/temp_audio
+      AUTH_ENABLED: "false"
+    volumes:
+      - ./data/audiomuse/temp-audio-worker:/app/temp_audio
+      - ./data/audiomuse/plugins-worker:/app/plugin/installed
+    depends_on:
+      audiomuse-flask:
+        condition: service_healthy
+    restart: unless-stopped

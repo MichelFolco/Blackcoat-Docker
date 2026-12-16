@@ -1,0 +1,1744 @@
+/* Shared components — reusable UI primitives every section builds from (buttons, inputs, chips, modals, tables, pagination, progress). */
+
+/* Superscript badge positioning used by funnel icon buttons */
+
+.badge-sup{
+  position:absolute;
+  font-size:10px;
+  font-weight:700;
+  line-height:1;
+  pointer-events:none;
+}
+
+.badge-sup-top-right{ right:3px; top:2px; }
+
+.search-box{
+  flex: 1 1 260px; position:relative;
+}
+
+.search-box input{
+  width:100%;
+  /* A recessed well: darker than the glass around it, inner shadow on top, faint light lip underneath. */
+  background: var(--glass-fill-well);
+  border:1px solid rgba(255,238,210,0.10);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.50), 0 1px 0 rgba(255,238,210,0.06);
+  color: var(--text);
+  height: var(--control-h);
+  padding: 0 12px 0 32px;
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  font-family:var(--font-ui);
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur) ease, background var(--dur) ease;
+}
+
+.search-box input:focus{
+  outline:none; border-color: var(--amber);
+  background: rgba(10,9,7,0.50);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.55), 0 0 0 3px var(--amber-glow-soft), 0 0 20px rgba(232,163,61,0.16);
+}
+
+.search-box:focus-within::before{ color: var(--amber); }
+
+.search-box::before{
+  content:"⌕";
+  position:absolute; left:11px; top:50%; transform:translateY(-50%);
+  color: var(--text-dim); font-size:15px; z-index:1; pointer-events:none;
+  transition: color var(--dur-fast) ease;
+}
+
+.clear-x{
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  background:none; border:none; color: var(--text-dim);
+  font-size: 15px; line-height:1; cursor:pointer;
+  padding: 2px 4px; border-radius: var(--radius-sm);
+  display:none;
+}
+
+.clear-x:hover{ color: var(--red); }
+
+.clear-x.show{ display:block; }
+
+.search-box input{ padding-right: 28px; }
+
+select.filter{
+  background: var(--bg);
+  border:1px solid var(--line);
+  color: var(--text-dim);
+  height: var(--control-h);
+  padding: 0 10px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-family:var(--font-mono);
+  min-width: 140px;
+}
+
+select.filter:focus{ outline:none; border-color:var(--amber); color:var(--text); }
+
+.sort-control{ display:flex; align-items:stretch; flex-shrink:0; }
+
+.sort-control select.filter{ min-width:130px; border-radius: var(--radius) 0 0 var(--radius); border-right:none; }
+
+/* funnel icons */
+
+.funnel-icon{ display:inline-block; vertical-align:middle; line-height:0; }
+
+/* Same 20px glyph size as the tag icon (attribute width/height in the markup is overridden here) */
+
+.funnel-icon svg{ width:20px; height:20px; }
+
+table{ width:100%; border-collapse:collapse; }
+
+thead th{
+  text-align:left;
+  padding: 10px 14px;
+  font-family:var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top:0; background: var(--bg);
+  z-index: var(--z-sticky);
+  user-select:none;
+}
+
+th.sortable{ cursor:pointer; }
+
+th.sortable:hover{ color: var(--amber); }
+
+td{ padding: 10px 14px; vertical-align: middle; }
+
+td.track-name{ font-weight:500; }
+
+td.meta{ color: var(--text-dim); font-size: 13px; }
+
+.chip{
+  display:inline-flex; align-items:center;
+  background: color-mix(in srgb, var(--teal) 12%, transparent);
+  color: var(--teal);
+  border: 1px solid var(--teal-dim);
+  font-family:var(--font-mono);
+  font-size: 11px;
+  padding: 0 10px;
+  min-height: 30px;
+  border-radius: 15px;
+  letter-spacing:0.02em;
+}
+
+.chip.empty{
+  color: var(--text-dim); border-style:dashed; border-color: var(--line);
+  background:none;
+}
+
+.chip.pending-add{
+  background: none;
+  border: 1px dashed var(--amber);
+  color: var(--amber);
+}
+
+.chip.pending-add::before{ content:"+ "; }
+
+.chip.pending-remove{
+  background: none;
+  border: 1px dashed var(--red);
+  color: var(--red);
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.chip.chip-clickable{ cursor:pointer; }
+
+.chip.chip-clickable:hover{
+  background: var(--amber-dim);
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+@keyframes indeterminate{
+  0%{ left:-30%; width:30%; }
+  50%{ width:45%; }
+  100%{ left:100%; width:30%; }
+}
+
+.auto-update-toggle{
+  display:flex; align-items:center; gap:8px;
+  font-size:13.5px; color: var(--text); cursor:pointer;
+  white-space:nowrap;
+}
+
+.auto-update-toggle input{ width:16px; height:16px; accent-color: var(--teal); cursor:pointer; }
+
+.row-menu-btn{
+  background:none; border:none; color:var(--text-dim); cursor:pointer;
+  font-size:16px; padding:2px 6px; border-radius:var(--radius);
+  display:inline-flex; align-items:center; justify-content:center;
+  line-height:1;
+}
+
+.row-menu-btn:hover{ background:var(--panel-2); color:var(--text); }
+
+.empty-state{
+  text-align:center; padding: 60px 20px; color: var(--text-dim);
+}
+
+.empty-state .glyph{ font-size:28px; color: var(--amber-dim); margin-bottom:10px; }
+
+.pagination-bar{
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:10px;
+  padding: 14px var(--page-pad);
+  border-top: 1px solid var(--line);
+}
+
+.pagination-bar.hide{ display:none; }
+
+.page-range{
+  font-family:var(--font-mono); font-size:12px; color: var(--text-dim);
+}
+
+.page-controls{ display:flex; align-items:center; gap:8px; }
+
+.page-indicator{
+  font-family:var(--font-mono); font-size:12px; color: var(--text);
+  padding: 0 6px; white-space:nowrap;
+}
+
+/* Genre Manager's own track table: no button chrome — the row's list position
+   swaps for a play/pause glyph on hover, or persistently while that row is
+   the one actually playing. See docs/DESIGN_SYSTEM.md. */
+.track-index{
+  position:relative; width:26px; height:26px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; color: var(--text-dim);
+  font-family:var(--font-mono); font-size: var(--fs-xs);
+  border-radius: var(--radius-sm);
+}
+
+.track-index-num, .track-index-glyph{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  transition: opacity 0.12s ease;
+}
+
+.track-index-glyph{ opacity:0; font-size:10px; }
+
+@media (hover:hover){
+  .track-index:hover .track-index-num{ opacity:0; }
+  .track-index:hover .track-index-glyph{ opacity:1; color: var(--amber); }
+}
+
+.track-index:focus-visible{ outline:1px solid var(--amber); outline-offset:1px; }
+
+.track-index.is-playing .track-index-num{ opacity:0; }
+.track-index.is-playing .track-index-glyph{
+  opacity:1; color: var(--amber); animation: track-index-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes track-index-pulse{ 0%, 100%{ opacity:1; } 50%{ opacity:0.45; } }
+
+.modal-overlay{
+  display:none;
+  position:fixed; inset:0; background: rgba(10,9,7,0.72);
+  z-index: var(--z-modal); align-items:center; justify-content:center;
+  padding: 4vh 20px;
+}
+
+.modal-overlay.show{ display:flex; }
+
+.modal{
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  width: 100%; max-width: 620px;
+  max-height: 92vh;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  display:flex; flex-direction:column;
+  overflow:hidden;
+}
+
+.modal-head{
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0;
+}
+
+.modal-head h2{
+  font-family:var(--font-display); font-weight:700;
+  font-size: 22px; text-transform:uppercase; letter-spacing:0.03em;
+}
+
+.modal-body{ padding: 20px 24px; display:flex; flex-direction:column; gap:22px; overflow-y:auto; min-height:0; flex:1; }
+
+.field-group{ display:flex; flex-direction:column; gap:7px; }
+
+.field-label{
+  font-family:var(--font-mono); font-size:13px;
+  text-transform:uppercase; letter-spacing:0.05em; color: var(--text);
+  font-weight:500;
+}
+
+.field-hint{ font-size:13.5px; color: var(--text-muted); line-height:1.5; }
+.field-sublabel{ font-size:13px; color: var(--text-muted); margin:10px 0 4px; }
+.field-sublabel:first-of-type{ margin-top:4px; }
+
+/* Heading that clusters the groups of a settings tab (Playback: Loudness / Notifications; Appearance: Effects / Mobile player). */
+.settings-group-title{
+  font-family:var(--font-mono); font-size: var(--fs-xs); text-transform:uppercase; letter-spacing:0.08em;
+  color: var(--text-dim); padding-bottom: var(--space-2); border-bottom:1px solid var(--line);
+}
+.settings-group-title:not(:first-child){ margin-top: var(--space-2); }
+
+.field-row{ display:flex; gap:8px; align-items:center; }
+.field-row .field-hint{ flex:1 1 auto; }
+
+.field-row input[type=text]{
+  flex:1; background: var(--bg); border:1px solid var(--line); color: var(--text);
+  padding: 11px 12px; border-radius: var(--radius); font-size:15px;
+  font-family:var(--font-mono);
+}
+
+.field-row input[type=text]:focus{ outline:none; border-color: var(--amber); }
+
+.field-row input.invalid{ border-color: var(--red); }
+
+.field-row input.valid{ border-color: var(--teal); }
+
+.field-status{
+  font-family:var(--font-mono); font-size:13px;
+  display:flex; align-items:center; gap:6px; min-height:18px;
+}
+
+.field-status.checking{ color: var(--amber); }
+
+.field-status.ok{ color: var(--teal); }
+
+.field-status.error{ color: var(--red-soft); }
+
+.field-status .dot{
+  width:6px; height:6px; border-radius:50%; background:currentColor;
+  flex-shrink:0;
+}
+
+.field-status.checking .dot{ animation: pulse 0.9s infinite ease-in-out; }
+
+@keyframes pulse{ 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+.ext-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+
+.ext-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  background: var(--panel-2); border:1px solid var(--line);
+  color: var(--text-dim);
+  font-family:var(--font-mono); font-size:13.5px;
+  padding: 7px 12px; border-radius: 3px; cursor:pointer;
+}
+
+.ext-chip.active{
+  background: var(--teal-dim); border-color: rgba(95,168,160,0.4); color: var(--teal);
+}
+
+.modal-foot{
+  padding: 16px 24px; border-top: 1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  flex-wrap: wrap;
+  flex-shrink:0;
+}
+
+.modal-foot .save-status{
+  font-family:var(--font-mono); font-size:13px; color: var(--text);
+}
+
+.modal-foot .actions{ display:flex; flex-wrap:nowrap; gap:10px; max-width:100%; }
+/* Footer buttons share the row: they may shrink and tighten instead of pushing a button onto a second line. */
+.modal-foot .actions .ui-btn{ flex-shrink:1; min-width:0; padding-left: var(--space-3); padding-right: var(--space-3); overflow:hidden; text-overflow:ellipsis; }
+
+@media (max-width: 700px){
+  .search-box{ flex: 1 1 180px; min-width:0; }
+  .search-box.genre-search{
+          flex: 1 1 100%; min-width:0;
+        }
+  .search-box input{ font-size:16px; }
+  .sort-control select.filter{ font-size:16px; }
+  .pagination-bar{ padding:14px 16px; justify-content:center; text-align:center; }
+  .page-range{ flex:1 1 100%; text-align:center; }
+  .page-controls{ flex:1 1 100%; justify-content:center; }
+}
+
+@media (max-width: 560px){
+  .modal-overlay{ padding: 0; }
+  .modal{ max-width:none; width:100%; height:100vh; max-height:100vh; border-radius:0; }
+  .modal-body{ padding: 18px 18px 24px; gap:26px; }
+  .modal-head{ padding: 18px; }
+  .modal-head h2{ font-size:20px; }
+  .field-label{ font-size:14px; }
+  .field-hint{ font-size:14px; }
+  .field-row{ flex-wrap:wrap; }
+  .field-row input[type=text]{ font-size:16px; padding:12px; flex:1 1 100%; }
+  .field-status{ font-size:13.5px; }
+  .ext-chip{ font-size:14px; padding:8px 13px; }
+  .modal-foot{ padding: 16px 18px; }
+  .modal-foot .actions{ width:100%; }
+  .modal-foot .actions .ui-btn{ flex:1; }
+  .field-row .ui-btn{ flex:1 1 100%; }
+}
+
+/* ==========================================================================
+   Glass helpers (v0.23)
+   .glass-edge  adds the 1px gradient rim (--glass-edge) as an ::after ring; the element needs a border-radius,
+                must already be positioned, and must not already use ::after. Used by the toolbar card and the tab bar.
+   ========================================================================== */
+
+.glass-edge::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none; z-index:3;
+  background: var(--glass-edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* Toolbar buttons: an icon plus a label on desktop, icon-only on a phone (see each view's 700px block). */
+
+.toolbar-btn-icon{ width:18px; height:18px; flex:none; }
+
+.view-btn-dir{ font-size: var(--fs-2xs); }
+
+/* Icon + label toolbar button whose label drops away on a phone, leaving a square icon button (Edit tags, Play, Actions). */
+@media (max-width: 700px){
+  .toolbar-btn--collapse .toolbar-btn-label{ display:none; }
+  .toolbar-btn--collapse{ padding:0; width: var(--icon-btn); }
+}
+.toolbar-btn--collapse{ gap: var(--space-2); }
+
+.view-btn[aria-expanded="true"]{ --btn-bg: var(--amber-glow-soft); --btn-border: var(--amber-dim); --btn-fg: var(--amber); }
+
+/* ---- Add-to-playlist picker (shared/playlist-picker.js): a .view-menu that must clear the queue drawer and the phone sheet. ---- */
+.view-menu.playlist-picker{ z-index: calc(var(--z-drawer) + 5); width:280px; padding: var(--space-3) var(--space-2) var(--space-2); }
+.playlist-picker .view-menu-title{ padding: 0 var(--space-2); }
+.playlist-pick-list{ max-height: min(320px, 50vh); overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:2px; }
+.playlist-pick-row{
+  display:flex; align-items:center; justify-content:space-between; gap: var(--space-3); width:100%;
+  min-height: var(--control-h-sm, 32px); padding: 0 var(--space-2); border:0; border-radius: var(--radius);
+  background:none; color: var(--text); font: inherit; font-size: var(--fs-base); text-align:left; cursor:pointer;
+}
+.playlist-pick-row:hover:not(:disabled), .playlist-pick-row:focus-visible{ background: var(--amber-glow-soft); outline:none; }
+.playlist-pick-row:disabled{ opacity:0.5; cursor:default; }
+.playlist-pick-name{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.playlist-pick-count{ flex:none; font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--text-dim); }
+.playlist-pick-note{ padding: var(--space-2); color: var(--text-dim); font-size: var(--fs-sm); }
+.playlist-pick-new{ color: var(--amber); margin-bottom: var(--space-1); }
+
+/* Selection ribbon "Playlist" button (selection-actions.js): same size and glyph box as the Edit tags button. */
+.bulk-playlist-btn .toolbar-btn-icon, .bulk-origin-btn .toolbar-btn-icon{ display:inline-flex; width:16px; height:16px; }
+.bulk-playlist-btn .toolbar-btn-icon svg, .bulk-origin-btn .toolbar-btn-icon svg{ width:100%; height:100%; }
+
+/* ---- Popover menu (.view-menu): a fixed panel hung under a button; GM.ui.popover() (or init.js for the Genres View menu)
+   places it. Content vocabulary: title, segmented options, rows, switch, star row. ---- */
+
+.view-menu{
+  display:none; position:fixed; z-index: calc(var(--z-player) + 1);
+  width:264px; max-width: calc(100vw - 24px);
+  background: linear-gradient(180deg, rgba(255,238,210,0.08), rgba(255,238,210,0.02)), var(--glass-fill-2);
+  -webkit-backdrop-filter: var(--glass-blur-2); backdrop-filter: var(--glass-blur-2);
+  border:1px solid rgba(255,238,210,0.16); border-top-color: rgba(255,238,210,0.30); border-radius: var(--radius-xl);
+  box-shadow: var(--elev-2);
+  padding: var(--space-3);
+}
+
+.view-menu.show{ display:block; }
+
+.view-menu-title{ font-size: var(--fs-xs); color: var(--text-dim); margin-bottom: var(--space-2); }
+
+.view-menu-slider{ display:flex; align-items:center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.view-menu-range{ flex:1; min-width:0; accent-color: var(--amber); cursor:pointer; }
+.view-menu-range-val{ flex:none; min-width:3.5em; text-align:right; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-dim); }
+
+.view-menu-seg{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom: var(--space-3); }
+
+.view-menu-opt{
+  min-height: var(--control-h-sm); padding: 0 var(--space-3);
+  background: var(--panel); color: var(--text);
+  border:1px solid var(--line); border-radius: var(--radius);
+  font-family: var(--font-ui); font-size: var(--fs-sm); cursor:pointer;
+}
+
+.view-menu-opt:hover{ border-color: var(--amber); }
+
+.view-menu-opt.is-active{ background: var(--amber-glow-soft); border-color: var(--amber-dim); color: var(--amber); }
+
+.view-menu-row{
+  display:flex; align-items:center; gap: var(--space-3); width:100%;
+  min-height: var(--control-h); padding:0;
+  background:none; border:none; border-top:1px solid var(--line);
+  color: var(--text); font-family: var(--font-ui); font-size: var(--fs-base); text-align:left; cursor:pointer;
+}
+
+.view-menu-row .toolbar-btn-icon{ color: var(--text-dim); }
+
+.view-menu-row:hover{ color: var(--amber); }
+
+.view-switch{
+  margin-left:auto; flex:none; position:relative;
+  width:36px; height:20px; border-radius:10px; background: var(--line);
+}
+
+.view-switch::after{
+  content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%;
+  background: var(--text-dim); transition: left var(--dur-fast) ease;
+}
+
+.view-menu-row[aria-checked="true"] .view-switch{ background: var(--amber); }
+
+.view-menu-row[aria-checked="true"] .view-switch::after{ left:18px; background: var(--on-amber); }
+.view-menu-row:disabled{ opacity:0.45; cursor:default; color: var(--text); }
+
+.view-menu-row--danger:hover{ color: var(--red-soft); }
+
+.view-menu-row .view-menu-hint{ margin-left:auto; color: var(--text-dim); font-family: var(--font-mono); font-size: var(--fs-xs); }
+
+/* ==========================================================================
+   Selection panel (v0.24)
+   A strip that exists only while something is selected: collapsed to nothing when idle, slides open on the first
+   selection and closes again when it is cleared. Toggle .show from script; put the content in the inner row.
+   Used by the Genres selection line and the Albums selection bar.
+     <div class="selection-panel"><div class="selection-panel-inner"> … </div></div>
+   ========================================================================== */
+
+.selection-panel{
+  display:grid; grid-template-rows:0fr;
+  opacity:0; visibility:hidden;
+  transition: grid-template-rows var(--dur) var(--ease-out), opacity var(--dur) ease, visibility 0s linear var(--dur);
+}
+
+.selection-panel.show{
+  grid-template-rows:1fr; opacity:1; visibility:visible; transition-delay:0s;
+  background: linear-gradient(90deg, rgba(232,163,61,0.20), rgba(232,163,61,0.06) 70%, rgba(10,9,7,0.10));
+  border-top:1px solid rgba(232,163,61,0.34);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.selection-panel-inner{
+  min-height:0; overflow:hidden;
+  display:flex; align-items:center; gap: var(--space-3);
+  padding: 8px var(--page-pad);
+}
+
+@media (prefers-reduced-motion: reduce){ .selection-panel{ transition:none; } }
+
+
+/* ==========================================================================
+   Buttons
+   .ui-btn       text button            .ui-icon-btn   square icon/glyph button
+   Both read the same --btn-* variables, so every modifier below works on both.
+   Sizes:  (default) --control-h · --sm compact
+   Tones:  --primary --soft --danger --danger-solid --positive --muted --ghost
+   Extras: --hover-danger  --mono  --caps  --tone-green  .is-active
+   ========================================================================== */
+
+.ui-btn, .ui-icon-btn{
+  --btn-bg: transparent; --btn-fg: var(--text); --btn-border: var(--line);
+  --btn-hover-bg: var(--btn-bg); --btn-hover-fg: var(--amber); --btn-hover-border: var(--amber);
+  position:relative; box-sizing:border-box; flex-shrink:0;
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2);
+  background: var(--btn-bg); color: var(--btn-fg);
+  border: 1px solid var(--btn-border); border-radius: var(--radius);
+  font-family: var(--font-ui); font-weight:500; line-height:1; white-space:nowrap;
+  text-decoration:none; cursor:pointer;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, filter var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.ui-btn:hover:not(:disabled), .ui-icon-btn:hover:not(:disabled){
+  background: var(--btn-hover-bg); color: var(--btn-hover-fg); border-color: var(--btn-hover-border);
+}
+
+.ui-btn:disabled, .ui-icon-btn:disabled{ opacity:0.5; cursor:default; }
+
+/* Busy: the label never changes; a thin indeterminate bar runs along the button's bottom edge instead
+   (set aria-busy + .is-busy for the duration of the work). Reuses the "indeterminate" keyframes (see .ui-progress). */
+.ui-btn.is-busy, .ui-icon-btn.is-busy{ position:relative; overflow:hidden; cursor:progress; }
+.ui-btn.is-busy::after, .ui-icon-btn.is-busy::after{
+  content:""; position:absolute; left:0; bottom:0; height:3px; width:30%;
+  background: var(--teal); border-radius:2px;
+  animation: indeterminate 1.3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce){
+  .ui-btn.is-busy::after, .ui-icon-btn.is-busy::after{ animation:none; width:100%; opacity:0.6; }
+}
+
+.ui-btn:focus-visible, .ui-icon-btn:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+
+.ui-btn{ min-height: var(--control-h); padding: 0 var(--space-4); font-size: var(--fs-base); }
+
+.ui-btn--sm{ min-height: var(--control-h-sm); padding: 0 var(--space-3); font-size: var(--fs-sm); }
+
+.ui-icon-btn{ width: var(--icon-btn); height: var(--icon-btn); padding:0; font-size: var(--fs-icon); }
+
+.ui-icon-btn svg{ width:20px; height:20px; }
+
+.ui-icon-btn--sm{ width: var(--icon-btn-sm); height: var(--icon-btn-sm); font-size: var(--fs-base); }
+
+.ui-icon-btn--sm svg{ width:14px; height:14px; }
+
+/* Tones */
+
+.ui-btn--primary, .ui-icon-btn--primary{
+  --btn-bg: var(--amber); --btn-fg: var(--on-amber); --btn-border: var(--amber);
+  --btn-hover-fg: var(--on-amber); font-weight:600;
+}
+
+.ui-btn--primary:hover:not(:disabled), .ui-icon-btn--primary:hover:not(:disabled){ filter:brightness(1.1); }
+
+.ui-btn--soft, .ui-icon-btn--soft{
+  --btn-bg: var(--amber-dim); --btn-fg: var(--amber); --btn-border: var(--amber);
+  --btn-hover-bg: var(--amber); --btn-hover-fg: var(--on-amber);
+}
+
+.ui-btn--tint, .ui-icon-btn--tint{
+  --btn-bg: var(--amber-glow-soft); --btn-fg: var(--amber); --btn-border: var(--amber-dim);
+  --btn-hover-bg: var(--amber-glow-soft); --btn-hover-fg: var(--amber); --btn-hover-border: var(--amber);
+}
+
+.ui-btn--danger, .ui-icon-btn--danger{
+  --btn-fg: var(--red); --btn-border: var(--red);
+  --btn-hover-bg: var(--red); --btn-hover-fg: var(--on-red); --btn-hover-border: var(--red);
+}
+
+.ui-btn--danger-solid, .ui-icon-btn--danger-solid{
+  --btn-bg: var(--red); --btn-fg: var(--on-red); --btn-border: var(--red);
+  --btn-hover-bg: var(--red-hover); --btn-hover-fg: var(--on-red); --btn-hover-border: var(--red-hover); font-weight:600;
+}
+
+.ui-btn--positive, .ui-icon-btn--positive{
+  --btn-fg: var(--green); --btn-border: var(--green);
+  --btn-hover-bg: var(--green); --btn-hover-fg: var(--on-green); --btn-hover-border: var(--green);
+}
+
+.ui-btn--muted, .ui-icon-btn--muted{ --btn-fg: var(--text-dim); }
+
+.ui-btn--ghost, .ui-icon-btn--ghost{ --btn-border: transparent; --btn-fg: var(--text-dim); --btn-hover-border: transparent; }
+
+.ui-btn--hover-danger, .ui-icon-btn--hover-danger{ --btn-hover-fg: var(--red); --btn-hover-border: var(--red); }
+
+/* Type treatments */
+
+.ui-btn--mono{ font-family: var(--font-mono); font-weight:400; }
+
+.ui-btn--caps{ font-family: var(--font-mono); font-size: var(--fs-sm); letter-spacing:0.03em; text-transform:uppercase; }
+
+/* Toggle state (aria-pressed buttons). Amber by default; --tone-green for "shown/on" toggles. */
+
+.ui-icon-btn.is-active, .ui-btn.is-active{
+  --btn-bg: var(--amber-dim); --btn-fg: var(--amber); --btn-border: var(--amber);
+  --btn-hover-bg: var(--amber-dim);
+}
+
+.ui-icon-btn--tone-green.is-active, .ui-btn--tone-green.is-active{
+  --btn-bg: var(--green-dim); --btn-fg: var(--green); --btn-border: rgba(111,174,90,0.55);
+  --btn-hover-bg: var(--green-dim); --btn-hover-fg: var(--green);
+}
+
+.ui-icon-btn--tone-green:hover:not(:disabled), .ui-btn--tone-green:hover:not(:disabled){
+  --btn-hover-fg: var(--green); --btn-hover-border: rgba(111,174,90,0.45);
+}
+
+/* A button that sits flush against a field (e.g. sort direction next to a select) */
+
+.ui-btn--attach-right, .ui-icon-btn--attach-right{ border-radius: 0 var(--radius) var(--radius) 0; }
+
+/* ==========================================================================
+   Form fields (standalone use; the filter-bar inputs below share the sizing)
+   ========================================================================== */
+
+.ui-input, .ui-select{
+  box-sizing:border-box; height: var(--control-h); min-width:0;
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 0 var(--space-3);
+  font-family: var(--font-mono); font-size: var(--fs-md);
+}
+
+.ui-input:focus, .ui-select:focus{ outline:none; border-color: var(--amber); }
+
+.ui-input::placeholder{ color: var(--text-dim); }
+
+.ui-input.invalid{ border-color: var(--red); }
+
+.ui-input.valid{ border-color: var(--teal); }
+
+/* ==========================================================================
+   Modal variants — .modal--wide for tables, .modal--danger for destructive confirms
+   (use with .modal-overlay--danger on the overlay)
+   ========================================================================== */
+
+.modal--wide{ max-width:720px; width:90vw; }
+
+.modal-overlay--danger{ background: rgba(20,6,6,0.78); z-index: var(--z-modal-danger); }
+
+.modal--danger{
+  max-width:480px; max-height:90vh;
+  border: 2px solid var(--red);
+  box-shadow: 0 0 0 1px rgba(193,85,74,0.3), 0 20px 70px rgba(0,0,0,0.75);
+}
+
+.modal--danger .modal-head{
+  justify-content:flex-start; gap:var(--space-3);
+  padding: var(--space-5) var(--space-6) 14px;
+  border-bottom: 1px solid var(--red-dim);
+  background: linear-gradient(180deg, rgba(193,85,74,0.14), transparent);
+}
+
+.modal--danger .modal-head h2{ font-size: var(--fs-xl); color: var(--red); }
+
+.modal--danger .modal-body{ padding: 18px var(--space-6); gap: var(--space-3); }
+
+.modal--danger .modal-foot{ justify-content:flex-end; gap:10px; }
+
+/* ==========================================================================
+   Drawer — slide-in side panel. Right by default; --left / --wide modifiers.
+   Markup:  .ui-drawer-overlay > .ui-drawer > .ui-drawer-head + body
+   JS toggles .show on the overlay and GM.ui.scrollLock.on()/off() around it.
+   ========================================================================== */
+
+.ui-drawer-overlay{
+  display:none; position:fixed; inset:0; background: rgba(10,9,7,0.55);
+  z-index: var(--z-drawer); overscroll-behavior:contain; touch-action:none;
+}
+
+.ui-drawer-overlay.show{ display:block; }
+
+.ui-drawer{
+  position:fixed; top:0; right:0; height:100vh; height:100dvh; width:100%; max-width: var(--drawer-w, 420px);
+  background: var(--panel); border-left: 1px solid var(--line);
+  box-shadow: -20px 0 60px rgba(0,0,0,0.6);
+  display:flex; flex-direction:column;
+  transform: translateX(100%); transition: transform var(--dur) ease;
+  overscroll-behavior:contain; touch-action:pan-y;
+}
+
+.ui-drawer--left{
+  right:auto; left:0; border-left:none; border-right: 1px solid var(--line);
+  box-shadow: 20px 0 60px rgba(0,0,0,0.6); transform: translateX(-100%);
+}
+
+.ui-drawer--wide{ --drawer-w: 820px; }
+
+.ui-drawer-overlay.show .ui-drawer{ transform: translateX(0); }
+
+.ui-drawer-head{
+  padding: 18px 22px; border-bottom: 1px solid var(--line);
+  display:flex; align-items:flex-start; justify-content:space-between; gap:var(--space-3); flex-shrink:0;
+}
+
+.ui-drawer-subtitle{ font-size:13.5px; color: var(--text-dim); margin-top:3px; }
+
+.ui-drawer-body{ flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; }
+
+/* Background scroll lock while any drawer / lightbox is open (counted by GM.ui.scrollLock) */
+
+html.is-scroll-locked, body.is-scroll-locked{ overflow:hidden; height:100%; overscroll-behavior:none; }
+
+@media (max-width: 560px){
+  .ui-drawer{ max-width:none; width:100%; }
+  .ui-drawer-head{ padding: var(--space-4) 18px; }
+}
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+
+.ui-row{ display:flex; align-items:center; gap:var(--space-2); }
+
+.ui-row--wrap{ flex-wrap:wrap; }
+
+.ui-stack{ display:flex; flex-direction:column; gap:var(--space-3); }
+
+.ui-spacer{ flex:1; }
+
+.ui-muted{ color: var(--text-dim); }
+
+.ui-mono{ font-family: var(--font-mono); }
+
+/* ==========================================================================
+   Toast (GM.ui.toast) — transient, non-blocking feedback; replaces alert()
+   ========================================================================== */
+
+.ui-toast-host{
+  position:fixed; top: var(--space-4); left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:var(--space-2);
+  z-index: var(--z-toast); pointer-events:none; width:max-content; max-width: calc(100vw - 2 * var(--space-4));
+}
+
+.ui-toast{
+  pointer-events:auto; background: var(--panel-2); color: var(--text);
+  border:1px solid var(--line); border-left:3px solid var(--amber); border-radius: var(--radius);
+  padding: 10px var(--space-4); font-size: var(--fs-md); box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  white-space:pre-line;
+}
+
+.ui-toast--ok{ border-left-color: var(--teal); }
+
+.ui-toast--error{ border-left-color: var(--red); }
+
+.ui-toast{ display:flex; align-items:center; gap: var(--space-3); }
+
+.ui-toast-action{
+  flex:none; min-height: var(--control-h-sm); padding: 0 var(--space-3);
+  background: none; color: var(--amber); border:1px solid var(--amber-dim); border-radius: var(--radius);
+  font-family: var(--font-ui); font-size: var(--fs-sm); cursor:pointer;
+}
+
+.ui-toast-action:hover, .ui-toast-action:focus-visible{ background: var(--amber-glow-soft); outline:none; }
+
+/* The toast's parts. Phone: the old pill, the kicker hidden and title and detail run together on the same lines. */
+.ui-toast-kicker{ display:none; }
+.ui-toast-body{ min-width:0; }
+.ui-toast-title, .ui-toast-detail{ display:inline; }
+.ui-toast-items{ display:none; }
+.ui-toast-list-text{ display:inline; }
+
+/* Desktop: the card of the now-playing toast (Settings > Playback, app/now_playing_toast.py): panel, amber bar, kicker, Barlow Condensed
+   title, IBM Plex Mono detail; bottom right, above the player bar. Errors take the red accent. */
+@media (min-width: 701px){
+  .ui-toast-host{
+    top:auto; bottom: 96px; right: var(--space-5, 24px); left:auto; transform:none;
+    align-items:flex-end; width:auto; max-width: calc(100vw - 48px);
+  }
+  .ui-toast{
+    --toast-accent: var(--amber);
+    position:relative; display:grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); row-gap:2px; align-items:center;
+    width:400px; max-width: calc(100vw - 48px); box-sizing:border-box;
+    padding: 10px var(--space-4) 12px calc(var(--space-4) + 3px);
+    background: var(--panel); border:1px solid var(--line); border-left:1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.55); white-space:normal;
+  }
+  .ui-toast::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background: var(--toast-accent); border-radius: var(--radius) 0 0 var(--radius); }
+  .ui-toast--ok{ border-left-color: var(--line); }
+  .ui-toast--error{ --toast-accent: var(--red); border-left-color: var(--line); }
+  .ui-toast-kicker{
+    display:block; grid-column: 1 / -1; font-family: var(--font-mono); font-weight:500; font-size: 10px; letter-spacing:0.12em;
+    text-transform:uppercase; color: var(--toast-accent);
+  }
+  .ui-toast-body{ grid-column: 1; display:flex; flex-direction:column; gap:3px; }
+  .ui-toast-title{ display:block; font-family: var(--font-display); font-weight:700; font-size: var(--fs-xl); line-height:1.15; letter-spacing:0.02em; color: var(--text); overflow-wrap:anywhere; }
+  .ui-toast-detail{ display:block; font-family: var(--font-mono); font-weight:400; font-size: var(--fs-sm); line-height:1.4; color: var(--text-dim); overflow-wrap:anywhere; }
+  .ui-toast-action{ grid-column: 2; grid-row: 2; align-self:center; }
+  /* Things the toast names (the albums just imported): a cover, the album with its year, the artist under it. */
+  .ui-toast-list-text{ display:none; }
+  .ui-toast-items{ display:flex; flex-direction:column; gap:8px; grid-column: 1 / -1; margin-top:6px; padding-top:8px; border-top:1px solid var(--line); }
+  .ui-toast-item{ display:flex; align-items:center; gap:10px; min-width:0; }
+  .ui-toast-item-art{ flex:none; width:40px; height:40px; border-radius: var(--radius-md); overflow:hidden; background: var(--panel-2); color: var(--text-dim); display:flex; align-items:center; justify-content:center; }
+  .ui-toast-item-art img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .ui-toast-item-text{ display:flex; flex-direction:column; min-width:0; }
+  .ui-toast-item-title{ font-family: var(--font-display); font-weight:700; font-size: var(--fs-lg, 16px); line-height:1.15; letter-spacing:0.02em; color: var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ui-toast-item-sub{ font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+}
+
+/* Save-as-smart-playlist dialog (GM.smartPlaylist.openSave). */
+.sp-form{ display:flex; flex-direction:column; gap: var(--space-3); min-width: min(440px, 100%); }
+
+.sp-field{ display:flex; flex-direction:column; gap: var(--space-2); }
+
+.sp-field .view-menu-seg{ margin-bottom:0; }
+
+.sp-label{ font-size: var(--fs-xs); color: var(--text-dim); }
+
+.sp-hint{ margin:0; font-size: var(--fs-sm); color: var(--text-dim); }
+
+.sp-rules{ display:flex; flex-direction:column; gap: var(--space-2); }
+
+.sp-count{ font-size: var(--fs-sm); color: var(--text); font-variant-numeric: tabular-nums; }
+
+.sp-count:empty{ display:none; }
+
+.sp-row{ display:flex; gap: var(--space-2); align-items:center; }
+
+.sp-num{ width: 7em; }
+
+.sp-options{ display:flex; flex-direction:column; gap: var(--space-3); }
+
+.sp-options[hidden]{ display:none; }
+
+.sp-options-toggle{
+  align-self:flex-start; background:none; border:none; padding: 0; color: var(--text-dim);
+  font-family: var(--font-ui); font-size: var(--fs-sm); cursor:pointer;
+}
+
+.sp-options-toggle:hover, .sp-options-toggle:focus-visible{ color: var(--amber); outline:none; }
+
+.sp-check{ display:flex; align-items:flex-start; gap: var(--space-2); font-size: var(--fs-base); color: var(--text); cursor:pointer; }
+
+.sp-check input{ margin-top: 3px; accent-color: var(--amber); }
+
+.sp-standard{ display:flex; flex-direction:column; gap: var(--space-2); }
+
+.sp-standard[hidden]{ display:none; }
+
+.sp-path{ font-family: var(--font-mono); font-size: var(--fs-sm); word-break: break-all; color: var(--text); }
+
+.sp-error{ color: var(--red-soft); font-size: var(--fs-sm); }
+
+.sp-error[hidden]{ display:none; }
+
+/* ==========================================================================
+   Track list — shared by every section that shows tracks outside the Genre Manager table
+   (GM.ui.trackList). Row: play button · title / artist — album · genre chips · year
+   ========================================================================== */
+
+.ui-tracklist{ display:flex; flex-direction:column; }
+
+.ui-track-row{
+  display:flex; align-items:center; gap: var(--trk-gap);
+  padding: var(--trk-pad-y) var(--trk-pad-x); border-bottom: 1px solid var(--line);
+  transition: background var(--dur-fast);
+}
+
+.ui-track-row:hover{ background: var(--panel); }
+
+.ui-track-row.playing-row{ background: var(--trk-playing-bg); }
+.ui-track-row.playing-row .ui-track-title{ color: var(--amber); }
+
+.ui-track-main{ flex:1; min-width:0; }
+
+.ui-track-title{ font-size: var(--trk-title); font-weight:500; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+.ui-track-sub{ font-family: var(--font-mono); font-size: var(--trk-sub); line-height:1.25; margin-top:2px; color: var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+.ui-track-chips{ flex:0 1 auto; justify-content:flex-end; }
+
+.ui-track-year{ color: var(--text-dim); font-size: var(--fs-md); min-width:3ch; text-align:right; }
+
+@media (max-width: 700px){
+  .ui-track-chips, .ui-track-year{ display:none; }
+  :root{ --trk-title: 15px; }
+}
+
+@media (max-width: 700px){
+  .page-indicator{ font-size:11px; }
+}
+
+/* Row separators for every table; interactive row states are scoped to the table that needs them */
+
+tbody tr{ border-bottom: 1px solid var(--line); transition: background var(--dur-fast); }
+
+/* ---- Filter pills + suggestion popup (Genre Manager filter bar) ----
+   One colour per kind everywhere it appears: artist = amber, album = green, genre = teal. */
+
+.filter-pill--artist, .suggest-title--artist{ --kind: var(--amber); --kind-dim: var(--amber-dim); }
+
+.filter-pill--album, .suggest-title--album{ --kind: var(--green); --kind-dim: var(--green-dim); }
+
+.filter-pill--genre, .suggest-title--genre{ --kind: var(--teal); --kind-dim: var(--teal-dim); }
+
+/* Artists tab: where an artist comes from. */
+.filter-pill--country, .suggest-title--country{ --kind: var(--red-soft); --kind-dim: var(--red-dim); }
+
+.filter-pill--area, .suggest-title--area{ --kind: var(--pink); --kind-dim: var(--red-pale-border); }
+
+.filter-pill{
+  display:inline-flex; align-items:center; gap:6px; flex:0 0 auto;
+  height:30px; max-width:280px; padding:0 4px 0 10px;
+  border:1px solid var(--kind-dim);
+  background: color-mix(in srgb, var(--kind) 12%, transparent);
+  border-radius:15px; color: var(--text);
+  font-family:var(--font-mono); font-size: var(--fs-sm); white-space:nowrap;
+}
+
+.filter-pill-type{ font-size: var(--fs-2xs); letter-spacing:0.06em; text-transform:uppercase; color: var(--kind); }
+
+.filter-pill-value{ overflow:hidden; text-overflow:ellipsis; }
+
+.filter-pill-x{
+  flex:none; width:24px; height:24px; border:none; background:none; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color: var(--text-dim); font-size:16px; line-height:1; cursor:pointer;
+}
+
+.filter-pill-x:hover{ color: var(--red-soft); background: var(--red-pale); }
+
+/* Read-only rule pills (GM.criteria.pills: smart playlist rules): the same pill without a remove button. Fields that
+   have no colour of their own (everything except artist, album, genre) use the neutral kind. */
+.filter-pill--field, .suggest-title--field{ --kind: var(--text-dim); --kind-dim: var(--line); }
+.filter-pill.is-readonly{ padding-right: 10px; }
+
+/* A rule Navidrome evaluates and the Library cannot preview (play counts, file facts, custom tags...): dashed outline
+   and a small bolt. The Library list ignores it; the counter says how many such rules apply on save. */
+.filter-pill.is-preview-off{ border-style:dashed; background: transparent; }
+.filter-pill-mark{ flex:none; display:inline-flex; width:12px; height:12px; color: var(--text-dim); }
+.filter-pill-mark svg{ width:100%; height:100%; }
+
+/* Text for screen readers only. */
+.sr-only{
+  position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+/* Fields only Navidrome can evaluate, in the expanded Filters list. */
+.suggest-item.is-server-only .suggest-sub{ font-style:italic; }
+.criteria-pills{ display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-2); }
+.criteria-more{ cursor:pointer; padding: 0 10px; font: inherit; font-family: var(--font-mono); font-size: var(--fs-sm); }
+.criteria-more:hover, .criteria-more:focus-visible{ border-color: var(--text-dim); outline: none; }
+
+/* The pill being edited (an existing one, or the draft of a new one): the border lifts to the text colour. */
+.filter-pill.is-editing{ border-color: var(--text-dim); }
+
+/* Group labels in the expanded "Filters" suggest list. */
+.suggest-group{
+  margin-top:4px; padding:8px 12px 2px; border-top:1px solid var(--line);
+  font-family:var(--font-mono); font-size: var(--fs-2xs); letter-spacing:0.08em; text-transform:uppercase; color: var(--text-dim);
+}
+.suggest-expanded-head + .suggest-group{ margin-top:0; border-top:0; }
+
+/* ---- Condition editor (GM.conditionEditor): popover on desktop, modal on phones ---- */
+.view-menu--cond{ width:320px; }
+.cond-editor{ display:flex; flex-direction:column; gap: var(--space-3); }
+.cond-head{ display:flex; align-items:baseline; gap: var(--space-2); }
+.cond-title{ font-size: var(--fs-md); font-weight:600; color: var(--text); }
+.cond-group{ font-size: var(--fs-xs); color: var(--text-dim); }
+
+.cond-ops{
+  display:flex; flex-direction:column; max-height:200px; overflow-y:auto; padding:2px;
+  background: var(--bg); border:1px solid var(--line); border-radius: var(--radius);
+}
+.cond-ops:focus-visible{ outline:none; border-color: var(--amber); }
+.cond-op{
+  display:flex; align-items:center; gap: var(--space-2); min-height: var(--control-h-sm); padding:0 var(--space-3);
+  border-radius: var(--radius); font-size: var(--fs-base); color: var(--text); cursor:pointer;
+}
+.cond-op::before{ content:""; flex:none; width:6px; height:6px; border-radius:50%; border:1px solid var(--text-dim); }
+.cond-op.is-selected{ color: var(--amber); }
+.cond-op.is-selected::before{ background: var(--amber); border-color: var(--amber); }
+.cond-op.is-active{ background: var(--amber-glow-soft); }
+
+.cond-neg[hidden]{ display:none; }
+.cond-neg, .cond-yesno{ margin-bottom:0; }
+.cond-value{ display:flex; flex-direction:column; gap: var(--space-2); }
+.cond-field{ display:flex; flex-direction:column; gap:4px; }
+.cond-label{ font-size: var(--fs-xs); color: var(--text-dim); }
+.cond-input{ width:100%; }
+
+/* Multi-value text conditions: one removable chip per value, then the box for the next one. */
+/* Playlist checklist of the "in playlist" rule. */
+.cond-plist{
+  display:flex; flex-direction:column; max-height:200px; overflow-y:auto; padding:2px;
+  background: var(--bg); border:1px solid var(--line); border-radius: var(--radius);
+}
+.cond-plist-row{
+  display:flex; align-items:center; gap: var(--space-2); min-height: var(--control-h-sm); padding:0 var(--space-2);
+  border-radius: var(--radius); font-size: var(--fs-base); color: var(--text); cursor:pointer;
+}
+.cond-plist-row:hover{ background: var(--amber-glow-soft); }
+.cond-plist-row input{ flex:none; accent-color: var(--amber); }
+.cond-plist-name{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cond-plist-owner{ margin-left:auto; flex:none; font-size: var(--fs-xs); color: var(--text-dim); }
+.cond-plist-row.is-gone .cond-plist-name{ font-style:italic; color: var(--text-dim); }
+@media (pointer: coarse){ .cond-plist-row{ min-height:44px; } }
+
+.cond-chips{ display:flex; flex-wrap:wrap; gap:6px; max-height:120px; overflow-y:auto; }
+.cond-chip{
+  display:inline-flex; align-items:center; gap:2px; max-width:100%; height: var(--control-h-sm); padding:0 2px 0 var(--space-3);
+  background: var(--panel); border:1px solid var(--line); border-radius: var(--radius);
+  font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text);
+}
+.cond-chip-text{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cond-chip-x{
+  flex:none; width:24px; height:24px; border:0; background:none; border-radius:50%;
+  color: var(--text-dim); font-size: var(--fs-lg); line-height:1; cursor:pointer;
+}
+.cond-chip-x:hover, .cond-chip-x:focus-visible{ color: var(--red-soft); background: var(--red-pale); outline:none; }
+.cond-addrow{ display:flex; align-items:flex-end; gap: var(--space-2); }
+/* Values of Artist / Genre / Album / Label that the other filters leave, listed under the text box */
+.cond-suggest{ display:none; margin-top: var(--space-1); max-height: 220px; overflow-y:auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--glass-fill-well); }
+.cond-suggest.show{ display:block; }
+.cond-sug{ display:flex; align-items:baseline; gap: var(--space-2); padding: 6px var(--space-2); cursor:pointer; }
+.cond-sug.is-active, .cond-sug:hover{ background: var(--amber-glow-soft); }
+.cond-sug-name{ min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cond-sug-n{ flex:none; font-size: var(--fs-xs); color: var(--text-dim); }
+.cond-sug-note{ padding: 6px var(--space-2); font-size: var(--fs-sm); color: var(--text-dim); }
+@media (pointer: coarse){ .cond-sug{ min-height:44px; align-items:center; } }
+.cond-addrow .cond-field{ flex:1 1 auto; min-width:0; }
+.cond-add{ flex:none; height: var(--control-h); }
+
+/* "More sort options" disclosure in the Library view menu. */
+.view-menu-more{
+  display:flex; align-items:center; gap: var(--space-2); width:100%; margin: calc(-1 * var(--space-1)) 0 var(--space-2); padding:0;
+  background:none; border:0; color: var(--text-dim); font-family: var(--font-ui); font-size: var(--fs-sm); text-align:left; cursor:pointer;
+}
+.view-menu-more:hover, .view-menu-more:focus-visible{ color: var(--amber); outline:none; }
+.view-menu-more-caret{ transition: transform .15s; }
+.view-menu-more.is-open .view-menu-more-caret{ transform: rotate(180deg); }
+.view-menu-seg[hidden]{ display:none; }
+.cond-hint{ margin:0; font-size: var(--fs-sm); color: var(--text-dim); }
+.cond-error{ font-size: var(--fs-sm); color: var(--red-soft); }
+.cond-error:empty{ display:none; }
+.cond-actions{ display:flex; justify-content:flex-end; gap: var(--space-2); }
+.cond-stars .p-rating button{ min-width: var(--control-h-sm); min-height: var(--control-h-sm); font-size: var(--fs-xl); }
+
+@media (pointer: coarse){
+  .cond-op{ min-height:44px; }
+}
+@media (max-width: 560px){
+  .modal-overlay--cond{ padding:0; align-items:stretch; }
+  .modal--cond{ max-width:none; width:100%; height:100%; max-height:none; border:0; border-radius:0; }
+}
+
+/* the shared createFilterField popup is position:absolute relative to
+   its field, so it needs its own scroll container in the expanded /
+   long-list case. The filter-bar popup has a viewport-aware maxHeight set
+   by JS (positionSuggest), so this rule only affects the .rl-token-field
+   variant. */
+.rl-token-field .suggest-popup{
+  max-height: 60vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;         /* claim vertical drags for this element */
+  -webkit-overflow-scrolling: touch;
+}
+
+.suggest-popup{
+  display:none; position:fixed; z-index: calc(var(--z-player) + 1);
+  background: var(--panel-2); border:1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+  overflow-y:auto; overscroll-behavior:contain; padding:4px 0;
+}
+
+.suggest-popup.show{ display:block; }
+
+.suggest-section + .suggest-section{ border-top:1px solid var(--line); margin-top:4px; padding-top:2px; }
+
+.suggest-title{
+  display:flex; align-items:center; gap:8px; padding:8px 12px 4px;
+  font-family:var(--font-mono); font-size: var(--fs-2xs); letter-spacing:0.08em;
+  text-transform:uppercase; color: var(--text-dim);
+  width:100%; background:none; border:none; cursor:pointer; text-align:left;
+}
+
+.suggest-title:hover{ color: var(--text); }
+
+.suggest-title::before{ content:""; width:8px; height:8px; border-radius:50%; background: var(--kind); }
+
+.suggest-total{ margin-left:auto; }
+
+.suggest-expanded-head{
+  display:flex; align-items:center; gap:8px; padding:8px 12px;
+  border-bottom:1px solid var(--line); margin-bottom:4px;
+}
+
+.suggest-back{
+  background:none; border:none; cursor:pointer; padding:4px 0;
+  font-size: var(--fs-sm); color: var(--text-dim); text-align:left;
+}
+
+.suggest-back:hover{ color: var(--text); }
+
+.suggest-item{
+  display:flex; align-items:baseline; gap:10px; min-height:36px; padding:8px 12px;
+  font-size: var(--fs-base); cursor:pointer;
+}
+
+.suggest-item.is-active, .suggest-title.is-active, .suggest-back.is-active{ background: var(--amber-glow-soft); }
+.suggest-title.is-active, .suggest-back.is-active{ color: var(--text); } /* category headers and Back are keyboard stops too */
+
+.suggest-item--random{
+  border-bottom:1px solid var(--line);
+  color: var(--amber);
+  font-weight:600;
+}
+.suggest-item--random .suggest-name{ color: var(--amber); }
+
+.suggest-name{ flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color: var(--text); }
+
+.suggest-name mark{ background:none; color: var(--amber); font-weight:600; }
+
+.suggest-sub{
+  flex:1 1 0; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  color: var(--text-dim); font-size: var(--fs-sm);
+}
+
+.suggest-count{ flex:none; margin-left:auto; font-family:var(--font-mono); font-size: var(--fs-xs); color: var(--text-dim); }
+
+.suggest-empty{ padding:14px 12px; color: var(--text-dim); font-size: var(--fs-sm); }
+
+@media (max-width: 700px){
+  .suggest-item{ min-height:44px; align-items:center; }
+}
+
+/* ==========================================================================
+   Queue panel (see docs/QUEUE_DESIGN.md)
+   ========================================================================== */
+
+.queue-section-title{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  font-family: var(--font-mono); font-size: var(--fs-2xs); text-transform:uppercase; letter-spacing:0.08em; color: var(--text-dim);
+}
+
+/* The Queue's blocks (stats, art frame, list) live in the player drawer: phone stack and desktop column, laid out by the
+   .queue-tray rules in shell.css and css/views/queue.css. These are the boxes' base look; the drawer overrides them. */
+.queue-art, .queue-stats{ box-sizing:border-box; width:100%; max-width:100%; min-width:0; background: var(--panel); border:1px solid var(--line); border-radius: var(--radius); }
+.queue-scroll{ position:relative; min-height:120px; }   /* the page scrolls, not the list */
+
+/* ---- the art frame: a picture frame with the blurred cover as its own backdrop (this block only) ---- */
+.queue-art{ position:relative; isolation:isolate; overflow:hidden; flex-shrink:0; display:flex; flex-direction:column; padding: var(--space-1) var(--space-4) var(--space-4); }
+.queue-art.is-collapsed{ padding: 0 var(--space-1) var(--space-1); }   /* folded: tight, so the banner can be as large as possible */
+.queue-art.is-collapsed .queue-art-head{ padding-left: var(--space-2); padding-right: var(--space-2); }
+.queue-art-bg{ position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+.queue-art-bg-img{
+  position:absolute; inset:-30%; background: var(--q-art, none) center / cover no-repeat;
+  filter: blur(44px) saturate(1.8); opacity:0.6; transition: opacity .6s ease;
+}
+.queue-art-bg::after{ content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(20,17,13,0.15), rgba(20,17,13,0.6)); }
+.queue-art.no-cur .queue-art-bg-img{ opacity:0; }
+.queue-art-head{ display:flex; align-items:center; gap: var(--space-3); min-width:0; min-height:36px; }
+.queue-art-toggle{ display:inline-flex; align-items:center; gap:6px; flex:none; padding:6px 2px; background:none; border:0; color: var(--text-dim); cursor:pointer; }
+.queue-art-toggle:hover{ color: var(--text); }
+.queue-art-toggle:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; border-radius:2px; }
+.queue-art-chevron{ display:inline-flex; transition: transform var(--dur-fast); }
+.queue-art.is-collapsed .queue-art-chevron{ transform: rotate(-90deg); }
+.queue-art-kicker{ font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing:0.08em; text-transform:uppercase; }
+.queue-art-summary{ flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-align:left; font-size: var(--fs-sm); color: var(--text); opacity:0; text-shadow:0 1px 6px rgba(0,0,0,0.6); transition: opacity var(--dur-fast); }
+.queue-art-summary-text{ display:inline-block; }
+.queue-art-summary-from{ color: var(--text-dim); }
+.queue-art-summary-album{ color: var(--text); }
+.queue-art.is-collapsed .queue-art-kicker{ display:none; }   /* folded: just the chevron, then the track and album */
+.queue-art-summary.is-marquee .queue-art-summary-text{ animation: queue-marq var(--marq-s, 10s) ease-in-out infinite alternate; }
+@keyframes queue-marq{ 0%, 14%{ transform: translateX(0); } 86%, 100%{ transform: translateX(var(--marq, 0px)); } }
+@media (prefers-reduced-motion: reduce){ .queue-art-summary.is-marquee .queue-art-summary-text{ animation:none; } }
+.queue-art.is-collapsed .queue-art-summary{ opacity:0.95; }   /* folded: the header says what is playing, banner or not */
+.queue-art-body[hidden]{ display:none; }
+.queue-art-body{ display:flex; justify-content:center; }
+.queue-art-stage{ position:relative; width:100%; }   /* one fixed frame for every picture: the height never changes between slides */
+.queue-art-frame{
+  width:100%; aspect-ratio:4 / 3; padding:8px; box-sizing:border-box; cursor:zoom-in; border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04) 40%, rgba(0,0,0,0.25));
+  border:1px solid rgba(255,255,255,0.18); box-shadow: 0 16px 44px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.queue-art-frame:focus-visible{ outline:2px solid var(--amber); outline-offset:3px; }
+.queue-art-mat{ position:relative; width:100%; height:100%; overflow:hidden; border-radius: calc(var(--radius) - 3px); background: rgba(0,0,0,0.35); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.5), inset 0 2px 10px rgba(0,0,0,0.5); }
+/* Each slide: the picture contained, over a blurred copy of itself so any shape fills the frame. */
+.queue-art-layer{ position:absolute; inset:0; opacity:0; transition: opacity 1.2s ease; }
+.queue-art-layer.on{ opacity:1; }
+.queue-art-layer::before{ content:""; position:absolute; inset:-12%; background: var(--src, none) center / cover no-repeat; filter: blur(22px) saturate(1.4); opacity:0.75; }
+.queue-art-pic{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center center; display:block; }   /* squares fill the taller frame; 16:9 sits in the vertical middle */
+.queue-art-empty{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:64px; color: var(--amber-dim); }
+.queue-art-empty[hidden]{ display:none; }
+.queue-art-dots{ position:absolute; left:0; right:0; bottom:8px; display:flex; justify-content:center; gap:5px; pointer-events:none; z-index:2; }
+.queue-art-dot{ width:6px; height:6px; border-radius:50%; background: rgba(255,255,255,0.4); box-shadow: 0 0 3px rgba(0,0,0,0.7); }
+.queue-art-dot.is-on{ background:#fff; }
+
+/* Caption under the frame: always the same three facts, compact. Track large (display font), then album and artist on one
+   line (the artist in the teal the player uses). Each part opens its details screen. */
+.queue-art-body{ flex-direction:column; align-items:center; }
+.queue-art-caption{ align-self:stretch; margin-top: var(--space-3); display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; text-align:center; text-shadow: 0 1px 8px rgba(0,0,0,0.65); }
+.queue-art-caption[hidden]{ display:none; }
+.queue-art-caption button{ max-width:100%; padding:0 var(--space-2); background:none; border:0; border-radius: var(--radius-md, 6px); cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.queue-art-caption button:hover{ background: rgba(255,255,255,0.07); }
+.queue-art-caption button:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+.detail-album-cards .album-card-art:has(.album-card-rating-summary)::before,
+.detail-album-cards .album-card-art:has(.p-favorite.is-active)::before{
+  content:""; position:absolute; top:0; right:0; width:75%; height:60%; pointer-events:none;
+  background: linear-gradient(225deg, rgba(0,0,0,0.6), rgba(0,0,0,0) 62%);   /* a dark corner under the pill / heart */
+}
+.queue-art-cap-track{ font-family: var(--font-display); font-weight:700; font-size: var(--fs-xl); line-height:1.15; letter-spacing:0.02em; color: var(--text); }
+.queue-art-cap-artist{ font-family: var(--font-mono); font-weight:400; font-size: var(--fs-md); color: var(--text); }   /* artist and album captions: mono, plain text colour */
+.queue-art-cap-album{ font-family: var(--font-mono); font-weight:400; font-size: var(--fs-sm); color: var(--text); }
+.queue-art-cap-album[hidden]{ display:none; }
+
+/* Genre pills under the caption: a single line; what does not fit is replaced by a "+N" pill. */
+.queue-art-genres{ align-self:stretch; margin-top: var(--space-2); min-width:0; }
+.queue-art-genres[hidden]{ display:none; }
+.queue-art-genres-row{ display:flex; flex-wrap:nowrap; gap: var(--space-1); width:fit-content; max-width:100%; margin:0 auto; overflow:hidden; }
+.queue-art-genres-row > *{ flex:none; }
+.queue-art-genres-row [hidden]{ display:none; }
+
+/* Phone: every picture as a grid inside the frame (no scrolling: the columns follow the count). */
+.queue-art-grid{ position:absolute; inset:0; z-index:5; display:grid; grid-auto-rows:1fr; gap:3px; padding:3px; background: rgba(10,9,7,0.92); }
+.queue-art-grid[hidden]{ display:none; }
+.queue-art-grid-thumb{ min-width:0; min-height:0; padding:0; border:0; border-radius:4px; overflow:hidden; background: rgba(255,255,255,0.05); cursor:pointer; }
+.queue-art-grid-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.queue-art-grid-thumb.is-current{ outline:2px solid var(--amber); outline-offset:-2px; }
+
+/* Desktop: a full-screen gallery grid. */
+.queue-gallery{ position:fixed; inset:0; z-index: var(--z-modal); background: rgba(10,9,7,0.95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); overflow-y:auto; }
+.queue-gallery-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); padding: 64px var(--space-6) var(--space-6); }
+.queue-gallery-grid[hidden], .queue-gallery-single[hidden]{ display:none; }
+.queue-gallery-thumb{ padding:0; border:1px solid rgba(255,255,255,0.14); border-radius: var(--radius); overflow:hidden; aspect-ratio:1; background: rgba(255,255,255,0.04); cursor:zoom-in; }
+.queue-gallery-thumb:hover{ border-color: var(--amber); }
+.queue-gallery-thumb:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+.queue-gallery-thumb img{ width:100%; height:100%; object-fit:contain; display:block; }
+.queue-gallery-single{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding: 56px var(--space-6) var(--space-6); cursor:zoom-out; }
+.queue-gallery-big{ max-width:100%; max-height:100%; object-fit:contain; border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+.queue-gallery-close{ position:fixed; top:16px; right:20px; width:40px; height:40px; font-size:26px; line-height:1; }
+
+/* Folded: the folder's banner.jpg, when there is one, instead of the one-line summary. */
+.queue-art-banner{ display:none; padding:0; border:0; background:none; cursor:pointer; margin:0; }
+.queue-art.is-collapsed.has-banner .queue-art-banner:not([hidden]){ display:block; }
+.queue-art-logo{ display:none; padding:0; border:0; background:none; cursor:pointer; margin:0; }
+.queue-art.is-collapsed.has-logo .queue-art-logo:not([hidden]){ display:flex; justify-content:center; padding: var(--space-1) 0 var(--space-2); }
+.queue-art-logo-img{ display:block; max-width:100%; max-height:72px; width:auto; height:auto; object-fit:contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65)); }
+.queue-art-banner-img{ display:block; width:100%; height:auto; max-height:160px; object-fit:cover; border-radius: var(--radius-md, 6px); box-shadow: 0 6px 18px rgba(0,0,0,0.45); }
+
+/* ---- Mini player: the tray behind the more (vertical dots) button (player.js) ---- */
+.p-mini-tray{
+  position:fixed; z-index:60; min-width:200px; padding:6px; display:flex; flex-direction:column; gap:2px;
+  background: var(--panel); border:1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+}
+.p-mini-tray[hidden]{ display:none; }
+.p-mini-tray-item{
+  display:flex; align-items:center; gap:12px; min-height:44px; padding:0 12px; border:0; border-radius: var(--radius-md, 6px);
+  background:none; color: var(--text); font-size: var(--fs-md); text-align:left; cursor:pointer;
+}
+.p-mini-tray-item:hover:not(:disabled){ background: rgba(255,255,255,0.07); }
+.p-mini-tray-item:focus-visible{ outline:2px solid var(--amber); outline-offset:-2px; }
+.p-mini-tray-item:disabled{ opacity:0.4; cursor:default; }
+.p-mini-tray-item.is-active .p-mini-tray-icon{ color: var(--amber); }
+.p-mini-tray-icon{ display:inline-flex; width:22px; justify-content:center; color: var(--text-dim); }
+.p-mini-tray-icon svg{ width:18px; height:18px; }
+.p-mini-tray-label{ flex:1; }
+.p-mini-tray-state{ font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-dim); min-width:28px; text-align:right; }
+@media (prefers-reduced-motion: reduce){ .queue-art-layer{ transition:none; } }
+.queue-head-actions{ display:inline-flex; align-items:center; gap: var(--space-2); }
+
+/* Track rows (queue, album details) share the Library list's look: --trk-* tokens (tokens.css). */
+.queue-row{
+  position:relative; display:flex; align-items:center; gap: var(--trk-gap);
+  padding: var(--trk-pad-y) var(--trk-pad-x);
+  border-bottom: 1px solid var(--line); cursor:pointer;
+  transition: background var(--dur-fast) ease;
+}
+.queue-row:hover{ background: var(--panel); }
+.queue-row:focus-visible{ outline:2px solid var(--amber); outline-offset:-2px; }
+.queue-row.is-past{ opacity:0.55; }
+.queue-row.is-past:hover{ opacity:1; }
+.queue-row.is-current{ background: var(--trk-playing-bg); }
+.queue-row.is-current .queue-row-title{ color: var(--amber); }
+.queue-row.is-automatic .queue-row-title{ color: var(--text-dim); }
+.queue-row.dragging{ opacity:0.45; background: var(--panel); }
+.queue-scroll.is-reordering{ user-select:none; cursor:grabbing; }
+.queue-row.drop-before::before, .queue-row.drop-after::after{
+  content:""; position:absolute; left: var(--space-4); right: var(--space-4); height:2px; background: var(--amber); border-radius:1px;
+}
+.queue-row.drop-before::before{ top:-1px; }
+.queue-row.drop-after::after{ bottom:-1px; }
+
+.queue-row-art{
+  flex:none; width:var(--trk-lead); height:var(--trk-lead); object-fit:cover; border-radius: var(--radius);
+  background: var(--panel-2); border:1px solid var(--line);
+}
+.queue-row-art.no-art{ visibility:hidden; }
+.queue-row-grip{
+  flex:none; width:22px; height:32px; padding:0; border:none; background:none; color: var(--text-dim);
+  display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none;
+}
+.queue-row-grip svg{ width:14px; height:14px; }
+.queue-row-grip:hover{ color: var(--amber); }
+.queue-row-main{ flex:1; min-width:0; }
+.queue-row-title{ font-size: var(--trk-title); font-weight:500; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.queue-row-subtitle{ font-family: var(--font-mono); font-size: var(--trk-sub); font-weight:400; line-height:1.25; margin-top:2px; color: var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.queue-row-chip{ flex:none; min-height:22px; border-radius:11px; padding:0 8px; font-size: var(--fs-2xs); }
+
+.queue-stats{
+  padding: var(--space-2) var(--space-4);
+  display:flex; flex-direction:column; gap: var(--space-2);
+}
+.queue-stats-body{ display:flex; flex-direction:column; gap: var(--space-2); padding-bottom: var(--space-1); }
+.queue-stats-body[hidden]{ display:none; }
+.queue-stats-toggle{
+  display:flex; align-items:center; gap: var(--space-2); width:100%; min-height:28px; padding:0;
+  background:none; border:0; color: var(--text-dim); font: inherit; text-align:left; cursor:pointer;
+}
+.queue-stats-toggle:hover{ color: var(--text); }
+.queue-stats-toggle:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; border-radius:2px; }
+.queue-stats-title{ font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing:0.08em; text-transform:uppercase; }
+.queue-stats-chevron{ display:inline-flex; transition: transform var(--dur-fast); }
+.queue-stats.is-collapsed .queue-stats-chevron{ transform: rotate(-90deg); }
+.queue-stats-summary{ margin-left:auto; font-size: var(--fs-sm); white-space:nowrap; opacity:0; transition: opacity var(--dur-fast); }
+.queue-stats.is-collapsed .queue-stats-summary{ opacity:1; }   /* folded: the header carries the headline numbers */
+.queue-stat-line{ display:flex; align-items:baseline; gap: var(--space-3); font-size: var(--fs-sm); }
+.queue-stat-label{ color: var(--text-dim); flex-shrink:0; width:92px; }
+.queue-stat-value{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.queue-stat-pills{ display:flex; flex-wrap:wrap; gap: var(--space-1); min-width:0; }
+.filter-pill.entity-link:hover, .filter-pill.entity-link:focus-visible{ color: var(--text); text-decoration:none; border-color: var(--kind); }
+.filter-pill.entity-link{ cursor:pointer; border-radius:15px; }   /* .entity-link sets 2px corners: a pill stays a pill */
+.stat-pill{ height:22px; padding:0 8px 0 10px; gap:6px; font-size: var(--fs-xs); max-width:100%; }
+.stat-pill .filter-pill-value{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.stat-pill-count{ font-family: var(--font-mono); font-size: var(--fs-2xs); opacity:0.7; }
+.stat-pill .stat-pill-x{
+  flex:none; width:16px; height:16px; margin:0 -3px 0 0; padding:0; border:0; background:none; color:inherit;
+  font-size:14px; line-height:1; cursor:pointer; opacity:0.55; border-radius:50%;
+}
+.stat-pill .stat-pill-x:hover{ opacity:1; background: rgba(255,255,255,0.12); }
+.queue-stat-more{
+  height:22px; padding:0 10px; border:1px dashed var(--line); border-radius:11px; background:none;
+  color: var(--text-dim); font-size: var(--fs-xs); cursor:pointer; white-space:nowrap;
+}
+.queue-stat-more:hover{ color: var(--text); border-color: var(--text-dim); }
+.queue-stat-more:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+
+.queue-row-number{
+  flex-shrink:0; width:22px; text-align:right;
+  font-size: var(--fs-sm); color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Generic "this plain text can be clicked" affordance — dotted underline
+   that solidifies on hover, matching the rule-list name convention. */
+.clickable-text{
+  cursor:pointer; border-bottom:1px dashed var(--text-dim); padding-bottom:1px;
+}
+.clickable-text:hover{ border-bottom-color: var(--text); color: var(--text); }
+
+.bulk-count--selected.is-active{ color: var(--amber); border-bottom-color: var(--amber); }
+
+/* ==========================================================================
+   Player controls — public. Any view can drop in .p-playpause / .p-favorite
+   / .p-rating and get the same look and behavior as the transport bar.
+   The transport bar adds .player-control to its buttons to pick up the
+   recessed-well treatment; other surfaces (album cards, queue rows) opt out
+   of the well by not adding the class. Layout (position, size, spacing) is
+   the caller's responsibility — this file only ships the visuals.
+   ========================================================================== */
+
+/* ---- Recessed well. Opt-in via .player-control. ---- */
+.player-control.ui-icon-btn,
+.player-control.p-mini-playpause{
+  --btn-bg: rgba(0,0,0,0.28);
+  --btn-border: rgba(255,238,210,0.10);
+  background: var(--btn-bg);
+  box-shadow:
+    inset 2px 2px 4px rgba(0,0,0,0.42),
+    inset -1px -1px 1px rgba(255,238,210,0.12),
+    inset 0 0 0 1px rgba(255,255,255,0.025),
+    0 1px 1px rgba(0,0,0,0.35);
+}
+.player-control.ui-icon-btn:hover:not(:disabled),
+.player-control.p-mini-playpause:hover{
+  background: var(--btn-bg);
+  box-shadow:
+    inset 2px 2px 4px rgba(0,0,0,0.46),
+    inset -1px -1px 1px rgba(255,238,210,0.17),
+    inset 0 0 0 1px rgba(255,255,255,0.035),
+    0 1px 2px rgba(0,0,0,0.4);
+}
+.player-control.ui-icon-btn:active:not(:disabled),
+.player-control.p-mini-playpause:active{
+  background: var(--btn-bg);
+  box-shadow:
+    inset 3px 3px 5px rgba(0,0,0,0.52),
+    inset -1px -1px 1px rgba(255,238,210,0.08),
+    0 0 0 rgba(0,0,0,0);
+}
+
+/* ---- Toggled icon controls (shuffle/repeat): tinted well. ---- */
+.player-control.ui-icon-btn.is-active{
+  --btn-bg: var(--teal-dim);
+  background:
+    linear-gradient(180deg, rgba(255,238,210,0.10), rgba(0,0,0,0.14)),
+    var(--btn-bg);
+  color: var(--teal);
+  border-color: rgba(95,168,160,0.55);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,238,210,0.20),
+    inset -1px -1px 0 rgba(0,0,0,0.55),
+    0 1px 1px rgba(0,0,0,0.35);
+}
+
+/* Glyph-box icon helpers. Rendered as a mask so the icon inherits
+   currentColor and is immune to font metric drift (see .p-collapse). */
+.icon-chevron-down{
+  display:inline-block;
+  width:1em;
+  height:1em;
+  background-color:currentColor;
+  -webkit-mask:var(--icon-chevron-down) center / contain no-repeat;
+          mask:var(--icon-chevron-down) center / contain no-repeat;
+}
+
+/* ---- Favorite heart: flat glyph, no chrome at any state.
+   Two glyphs are rendered (outline + fill) and CSS decides which shows:
+   rest = outline, hover = fill, .is-active = fill. Colors:
+   rest --text-dim, hover --pink, active --red-soft, active+hover --pink. */
+.p-favorite,
+.p-favorite:hover,
+.p-favorite:active,
+.p-favorite:focus,
+.p-favorite:focus-visible,
+.p-favorite.is-active,
+.p-favorite.is-active:hover,
+.p-favorite.is-active:active{
+  background: none;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+.p-favorite{ color: var(--text-dim); }
+.p-favorite:hover,
+.p-favorite.is-active:hover{ color: var(--pink); }
+.p-favorite.is-active{ color: var(--red-soft); }
+
+.p-favorite .p-favorite-icon{ display: none; }
+.p-favorite .p-favorite-outline{ display: block; }
+.p-favorite:hover .p-favorite-outline,
+.p-favorite.is-active .p-favorite-outline{ display: none; }
+.p-favorite:hover .p-favorite-fill,
+.p-favorite.is-active .p-favorite-fill{ display: block; }
+
+/* ---- Rating summary: "4 ★" pill. Shared by album cards and the mini player. ---- */
+.p-rating-summary{
+  display:inline-flex; align-items:center; gap:3px; height:24px; padding:0 6px 0 5px;
+  border-radius:12px; background: rgba(10,9,7,0.72); color: var(--text);
+  font-family: var(--font-mono); font-size: var(--fs-sm); font-weight:600; line-height:1;
+}
+.p-rating-summary-star{ width:12px; height:12px; fill: var(--amber); flex:none; }
+
+/* Entity links (GM.entityLink): artist / album captions that open the detail screen. They keep the caption's own
+   colour and only light up on hover or keyboard focus, so a list of them does not turn into a wall of link blue. */
+.entity-link{ cursor:pointer; border-radius:2px; }
+.entity-link:hover, .entity-link:focus-visible{ color: var(--amber); text-decoration:underline; text-underline-offset:2px; outline:none; }
+.detail-ext-links{ display:inline-flex; align-items:center; gap: var(--space-2); vertical-align:middle; margin-left: var(--space-2); }
+.detail-ext-link{ display:inline-flex; line-height:0; border-radius:4px; opacity:.85; transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease; }
+.detail-ext-link svg{ display:block; }
+.detail-ext-link:hover, .detail-ext-link:focus-visible{ opacity:1; transform: translateY(-1px); outline:none; }
+.detail-ext-link:focus-visible{ box-shadow: 0 0 0 2px var(--amber); }
+.p-rating-summary.is-unrated .p-rating-summary-star{ fill: var(--text-dim); }
+/* Rating picker display (GM.controls.ratingPicker): the summary as a real button; unrated = an empty star. */
+.p-rating-pick{ display:inline-flex; align-items:center; }
+button.p-rating-pick-display{ border:0; cursor:pointer; font-family: var(--font-mono); }
+button.p-rating-pick-display:hover .p-rating-summary-star{ fill: var(--amber); stroke: var(--amber); }
+.p-rating-summary.is-empty .p-rating-summary-star{ fill:none; stroke: var(--text-dim); stroke-width:1.8; stroke-linejoin:round; }
+
+/* ---- Stars: a five-step meter, not five buttons. Same flat treatment
+   as the heart. Lit count comes from .is-rated (track's own rating) and
+   from data-hover-count on the parent (hover preview). ---- */
+.p-rating button{
+  background: none;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  color: var(--line);
+  transition: color var(--dur-fast) ease;
+}
+.p-rating[data-hover-count] button,
+.p-rating button.is-rated{
+  color: var(--amber);
+}
+.p-rating[data-hover-count="1"] button:nth-child(n+2),
+.p-rating[data-hover-count="2"] button:nth-child(n+3),
+.p-rating[data-hover-count="3"] button:nth-child(n+4),
+.p-rating[data-hover-count="4"] button:nth-child(n+5),
+.p-rating[data-hover-count="5"] button:nth-child(n+6){
+  color: var(--line);
+}
+
+/* ---- Play/pause: recessed well, white glyph at rest, amber + glow while
+   .is-playing. Overrides the .player-control well where needed. ---- */
+.play-actions{ display:inline-flex; align-items:center; gap: var(--space-2); flex-shrink:0; }
+
+.p-playpause{
+  --btn-bg: rgba(0,0,0,0.28);
+  color: var(--text);
+  background:
+    linear-gradient(180deg, rgba(255,238,210,0.05), rgba(0,0,0,0.10)),
+    var(--btn-bg);
+  border-color: rgba(255,238,210,0.10);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,238,210,0.14),
+    inset -1px -1px 0 rgba(0,0,0,0.55),
+    0 1px 1px rgba(0,0,0,0.35);
+}
+.p-playpause:hover{
+  color: var(--text);
+  border-color: rgba(255,238,210,0.20);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,238,210,0.24),
+    inset -1px -1px 0 rgba(0,0,0,0.6),
+    0 1px 2px rgba(0,0,0,0.4);
+}
+.p-playpause:active{
+  box-shadow:
+    inset -1px -1px 0 rgba(255,238,210,0.10),
+    inset 1px 1px 0 rgba(0,0,0,0.65),
+    0 0 0 rgba(0,0,0,0);
+}
+.p-playpause.is-playing,
+.p-playpause.is-playing:hover,
+.p-playpause.is-playing:focus-visible{
+  color: var(--amber);
+  border-color: rgba(232,163,61,0.55);
+  box-shadow:
+    inset 2px 2px 4px rgba(0,0,0,0.44),
+    inset -1px -1px 1px rgba(255,238,210,0.12),
+    0 0 0 1px rgba(232,163,61,0.18),
+    0 0 12px rgba(232,163,61,0.35),
+    0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* ---- Shuffle / repeat, on: play-button look, amber glyph. ---- */
+.player-control.p-shuffle.is-active,
+.player-control.p-repeat.is-active{
+  --btn-bg: rgba(0,0,0,0.28);
+  color: var(--amber);
+  background:
+    linear-gradient(180deg, rgba(255,238,210,0.05), rgba(0,0,0,0.10)),
+    var(--btn-bg);
+  border-color: rgba(232,163,61,0.55);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,238,210,0.14),
+    inset -1px -1px 0 rgba(0,0,0,0.55),
+    0 0 0 1px rgba(232,163,61,0.18),
+    0 0 12px rgba(232,163,61,0.35),
+    0 1px 2px rgba(0,0,0,0.4);
+}
+.player-control.p-shuffle.is-active:hover,
+.player-control.p-repeat.is-active:hover{
+  color: var(--amber);
+  border-color: var(--amber);
+  background:
+    linear-gradient(180deg, rgba(255,238,210,0.09), rgba(0,0,0,0.10)),
+    var(--btn-bg);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,238,210,0.24),
+    inset -1px -1px 0 rgba(0,0,0,0.6),
+    0 0 0 1px rgba(232,163,61,0.30),
+    0 0 16px rgba(232,163,61,0.50),
+    0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* ---- Progress bar (0.60) ----
+   Determinate: set --value on the element (GM.ui.progress does it). Indeterminate: add --indeterminate.
+   Reuses the "indeterminate" keyframes above. Tone: --ok (green), --error (red); default is teal. */
+.ui-progress{
+  height: var(--progress-h); border-radius: var(--radius); overflow:hidden;
+  background: var(--bg); border: 1px solid var(--line); position: relative;
+}
+.ui-progress__fill{
+  height:100%; width: var(--value, 0%); background: var(--teal); border-radius: inherit;
+  transition: width 0.2s ease;
+}
+.ui-progress--ok .ui-progress__fill{ background: var(--green); }
+.ui-progress--error .ui-progress__fill{ background: var(--red); }
+.ui-progress--indeterminate .ui-progress__fill{
+  position:absolute; width:30%; animation: indeterminate 1.3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce){
+  .ui-progress--indeterminate .ui-progress__fill{ animation:none; left:0; width:100%; opacity:0.6; }
+}
+
+/* ---- Folder picker (GM.ui.folderPicker): a modal listing sub-folders of the server's disk ---- */
+.folder-picker{ display:flex; flex-direction:column; gap: var(--space-3); min-height:0; }
+.folder-picker-path{ display:flex; gap: var(--space-2); align-items:center; }
+.folder-picker-path .ui-input{ flex:1; min-width:0; font-family: var(--font-mono); }
+.folder-picker-list{
+  display:flex; flex-direction:column; gap: var(--space-1);
+  max-height: 40vh; overflow-y:auto; padding: var(--space-1);
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md);
+}
+.folder-picker-row{ justify-content:flex-start; text-align:left; font-family: var(--font-mono); }
+.folder-picker-empty{ padding: var(--space-3); color: var(--text-dim); font-size: var(--fs-md); }
+.folder-picker-error{ color: var(--red-soft); font-size: var(--fs-md); min-height: 1.4em; }
+/* The hidden attribute must win over the buttons' display. */
+.ui-btn[hidden], .ui-icon-btn[hidden]{ display:none; }
+
+/* Settings > Downloads > YouTube login */
+.dl-login-block{ display:flex; flex-direction:column; gap: var(--space-2); margin: var(--space-2) 0; }
+.dl-login-block[hidden], .dl-login-warn[hidden]{ display:none; }
+.dl-login-warn, .dl-login-result.is-bad{ color: var(--amber); }
+.dl-login-result{ min-height: 1.2em; }
+.dl-login-status{ margin-top: var(--space-2); }
+
+.queue-dj-btn.is-active{ color: var(--amber); border-color: var(--amber); }
+
+/* Now Playing slideshow switch sits at the far right of the header. */
+.queue-art-slideshow-toggle{ margin-left:auto; flex:none; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:var(--radius-sm, 4px); background:rgba(255,255,255,.035); color:var(--text-dim); cursor:pointer; }
+.queue-art-slideshow-toggle.is-active{ color:var(--amber); border-color:rgba(232,163,61,.35); }
+.queue-art-slideshow-toggle:hover{ color:var(--text); }
+.queue-art-empty-caption{ position:absolute; inset:auto 8px 12px; text-align:center; color:var(--text-dim); opacity:.65; font-size:var(--fs-sm); }
+.queue-art-mat.no-art .queue-art-empty-caption{ display:block; }
+
+/* Settings > General: the setup check list. */
+.setup-check-list{ margin-top:8px; display:flex; flex-direction:column; gap:6px; }
+.setup-check-row{ display:flex; gap:8px; align-items:flex-start; font-size: var(--fs-sm, 12px); }
+.setup-check-mark{ flex:none; width:16px; text-align:center; font-weight:700; }
+.setup-check-row.is-ok .setup-check-mark{ color: var(--green, #6bbf7a); }
+.setup-check-row.is-warn .setup-check-mark{ color: var(--amber); }
+.setup-check-row.is-fail .setup-check-mark{ color: var(--red, #c1554a); }
+.setup-check-hint{ color: var(--text-dim); margin-top:2px; }
+
+/* Touch screens: a fingertip is bigger than these icons. The look stays; the area that answers to a tap grows by an
+   invisible margin of the button itself (pagination, the row's ⋯, the player's rating and favourite, the filter ▾, the
+   pull-up tab). Stars sit edge to edge, so theirs grows up and down only: never into the next star. */
+@media (pointer: coarse){
+  .row-menu-btn, .p-mini-gear, .p-mini-rating-btn, .p-mini-favorite, .p-rating button{ position:relative; }
+  .ui-icon-btn--sm::after, .pill-expand::after, .row-menu-btn::after, .p-mini-gear::after, .p-mini-rating-btn::after, .p-mini-favorite::after{
+    content:""; position:absolute; inset:-7px;
+  }
+  .p-rating button::after{ content:""; position:absolute; inset:-8px 0; }
+  .queue-tray-tab::after{ content:""; position:absolute; inset:-20px -8px -4px; }
+  .q-panel-grip::after{ content:""; position:absolute; inset:0 -14px 0 -4px; }   /* the drag handle is 22px wide */
+  .ui-btn--sm{ min-height:40px; }   /* compact text buttons: 32px is a mouse size */
+}
+
+/* Nothing is playing: rating and favourite have no track to act on (player.js switches them off). */
+.p-mini-rating-btn[inert], .p-mini-favorite[inert]{ opacity:0.35; }
+.p-current-track-title.is-idle{ color: var(--text-dim); font-weight: 400; }   /* "Nothing playing" reads as a state, not as a track */
+
+/* Playlist picture dialog (shared/playlist-image.js). */
+.plimg{ min-width: min(560px, 100%); }
+.plimg-top{ display:flex; gap: var(--space-4); align-items:flex-start; }
+.plimg-top-fields{ flex:1; min-width:0; display:flex; flex-direction:column; gap: var(--space-3); }
+.plimg-preview{ position:relative; flex:none; width:112px; aspect-ratio:1; border-radius: var(--radius-lg); overflow:hidden; background: var(--panel-2); border:1px solid var(--line); }
+.plimg-preview img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.plimg-fallback{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:34px; color: var(--text-dim); }
+.plimg-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); grid-auto-rows:max-content; align-content:start; gap: var(--space-2); max-height: 240px; overflow-y:auto; overscroll-behavior:contain; flex:none; }
+.plimg-grid:empty{ display:none; }
+/* Square tiles by the padding trick, content absolutely placed: the tile's height never depends on the picture, so a long
+   list scrolls inside the grid instead of the rows collapsing onto each other. */
+.plimg-thumb{ position:relative; display:block; width:100%; height:0; padding:0 0 100% 0; border:1px solid var(--line); border-radius: var(--radius); overflow:hidden; background: var(--panel-2); cursor:pointer; box-sizing:border-box; }
+.plimg-thumb img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.plimg-thumb:hover, .plimg-thumb:focus-visible{ border-color: var(--amber); outline:none; }
+.plimg-folder-in{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap: var(--space-1); padding: var(--space-2); color: var(--amber); }
+.plimg-folder svg{ width:28px; height:28px; flex:none; }
+.plimg-folder-name{ max-width:100%; font-size: var(--fs-xs); color: var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.plimg-crumbs{ display:flex; flex-wrap:wrap; align-items:center; gap: 2px; font-size: var(--fs-sm); }
+.plimg-crumb{ background:none; border:0; padding: 2px 4px; border-radius: var(--radius-sm); color: var(--amber); cursor:pointer; font: inherit; }
+.plimg-crumb:hover{ text-decoration: underline; }
+.plimg-crumb.is-current{ color: var(--text); cursor: default; text-decoration:none; }
+.plimg-crumb-sep{ color: var(--text-dim); }
+.modal.is-busy{ opacity:.75; pointer-events:none; }
+@media (max-width: 700px){ .plimg-top{ flex-direction:column; } .plimg-preview{ width:96px; } }
+
+/* ---- Icons (v0.75) ----
+   Every icon is an SVG from GM.ui.icons (ui.icon(name, size) / ui.glyph(name)); text characters are not used as icons.
+   Glyphs sized in em follow the font-size of the box that holds them (empty states, cover fallbacks, rating stars). */
+.star-glyph{ width:1em; height:1em; display:block; margin:auto; fill:currentColor; }
+.empty-state .glyph svg, .detail-art-fallback svg, .queue-art-empty svg, .p-art-fallback svg{ display:block; margin:0 auto; }
+.suggest-item--random .suggest-name svg{ vertical-align:-3px; margin-right: var(--space-2); }
+
+/* Artist screen: albums not in the library */
+.missing-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:var(--space-3); margin-bottom:var(--space-3); }
+.missing-card{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.missing-art{ width:100%; aspect-ratio:1; object-fit:cover; }
+.missing-note{ opacity:0.7; font-size:0.85em; }
+.missing-cover{ position:relative; }
+.missing-cover .missing-art{ display:block; }
+.missing-download{ position:absolute; top:6px; right:6px; width:30px; height:30px; display:grid; place-items:center; padding:0; border:0; border-radius:50%; background:var(--amber); color:var(--on-amber); box-shadow:0 1px 6px rgba(0,0,0,0.6); cursor:pointer; }
+.missing-download svg{ width:17px; height:17px; }
+.missing-download.is-busy{ opacity:0.55; cursor:progress; }
+.missing-download.is-queued{ cursor:default; }
+
+/* why Auto DJ picked a track: one line, tap for the breakdown */
+.queue-row-why{ display:block; max-width:100%; margin-top:2px; padding:0; border:0; background:none; text-align:left; font-size:var(--fs-2xs); color:var(--text-muted); cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.queue-row-why.is-open{ white-space:pre-line; }
+
+/* Optional-integration entries stay hidden until the server says the integration exists (js/capabilities.js) */
+[data-requires][hidden]{ display:none !important; }
+
+/* Queue stats: the added elements. Full width, two lines each (type and count, then the name) so names stay readable
+   on a phone; a long list scrolls inside the panel. */
+.queue-element-block{ min-width:0; font-size: var(--fs-sm); }   /* as the "Total tracks" line */
+.queue-elements{ list-style:none; margin:0; padding:0; max-height:30vh; overflow-y:auto; }
+.queue-elements li{ display:grid; grid-template-columns: auto 1fr 40px; column-gap:var(--space-2); align-items:baseline; padding:4px 0; border-top:1px solid var(--line); }
+.queue-elements li:first-child{ border-top:0; }
+.queue-element-kind{ grid-area:1 / 1; color:var(--amber); font-size: var(--fs-2xs); text-transform:uppercase; }
+.queue-element-count{ grid-area:1 / 2; color:var(--text-dim); font-family:var(--font-mono); font-size: var(--fs-2xs); }
+.queue-element-label{ grid-area:2 / 1 / 3 / 3; color:var(--text); min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.queue-element-x{ grid-area:1 / 3 / 3 / 4; align-self:center; width:40px; height:40px; border:0; background:none; color:var(--text-dim); font-size:18px; cursor:pointer; }
+.queue-element-x:hover, .queue-element-x:focus-visible{ color:var(--red); }

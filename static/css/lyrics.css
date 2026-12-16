@@ -1,0 +1,95 @@
+/* Lyrics detail screen (js/details/lyrics.js). The screen itself is the shared detail screen (shell.css); only the lyrics are styled here. */
+.lyr-section{ min-width:0; }
+.lyr-controls{ flex:none; display:flex; align-items:center; justify-content:center; gap: var(--space-2); margin: 0 0 var(--space-3); font-size: var(--fs-sm); color: var(--text-dim); }
+.lyr-controls-label{ margin-right: var(--space-1); }
+.lyr-off-val{ min-width:3.6em; text-align:center; font-family: var(--font-mono); color: var(--text); }
+
+.lyr-lines{ text-align:center; padding: var(--space-2) 0 30vh; }
+.lyr-line{
+  padding: .28em .5em; margin: .08em 0;
+  font-size: clamp(20px, 3.2vw, 32px); line-height:1.25; font-weight:700; letter-spacing:-0.01em;
+  color: var(--text-dim); opacity:.5;
+  transition: color .25s ease, opacity .25s ease, transform .25s ease;
+  border-radius: var(--radius-md);
+}
+.lyr-lines.is-synced .lyr-line{ cursor:pointer; }
+.lyr-lines.is-synced .lyr-line:hover{ opacity:.85; }
+.lyr-line.is-past{ opacity:.38; }
+.lyr-line.is-active{ color: var(--text); opacity:1; transform: scale(1.04); }
+.lyr-line.is-gap{ font-size: clamp(14px, 2vw, 20px); letter-spacing:.3em; opacity:.3; }
+.lyr-line.is-gap.is-active{ color: var(--amber); opacity:.9; }
+.lyr-lines:not(.is-synced) .lyr-line{ opacity:.9; color: var(--text); font-size: clamp(17px, 2.2vw, 24px); font-weight:500; cursor:default; }
+
+.lyr-status{ display:flex; flex-direction:column; align-items:center; gap: var(--space-3); padding: var(--space-5) 0; text-align:center; font-size: var(--fs-lg); color: var(--text-muted); }
+.lyr-status .ui-btn{ min-width: 180px; }
+
+/* ---- Layout (detail-hero--lyrics, set by titleTone in lyrics.js) ----
+   The page itself never scrolls on this screen: the cover and buttons stay put and the lyrics scroll in .lyr-scroll.
+   Desktop: left column = cover, then the buttons; right column = title, "artist · album", timing, the lyrics frame.
+   Phone: no cover; the buttons are a ribbon right under the header, then title, caption, timing, the lyrics frame. */
+.detail-screen[data-kind="lyrics"] .detail-body{ display:flex; flex-direction:column; overflow:hidden; }
+.detail-screen[data-kind="lyrics"] .detail-hero{
+  flex:1 1 auto; min-height:0; width:100%; box-sizing:border-box;
+  align-items:stretch; grid-template-rows:minmax(0, 1fr);
+  padding-bottom: var(--space-2);
+}
+.detail-hero--lyrics .detail-side{ min-height:0; }
+.detail-hero--lyrics .detail-info{ min-height:0; height:100%; gap: var(--space-2); }
+.detail-hero--lyrics .detail-title{ flex:none; }
+
+/* "artist · album": the app's mono, white (not the amber of artist links elsewhere) */
+.detail-hero--lyrics .detail-subtitle,
+.detail-hero--lyrics .detail-subtitle .entity-link{ font-family: var(--font-mono); color:#fff; }
+.detail-hero--lyrics .detail-subtitle{ flex:none; margin-top:0; }
+
+/* the buttons */
+.lyr-actions-section{ flex:none; margin-top:0; }
+.lyr-actions-section > .detail-section-body{ display:block; }
+.lyr-actions{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap: var(--space-2); }
+
+/* the lyrics: a section that fills what is left of the column, with its own scroller */
+.detail-hero--lyrics .lyr-section{ flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
+.detail-hero--lyrics .lyr-section > .detail-section-body{ flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
+.lyr-scroll{
+  flex:1 1 0; min-height:0; position:relative; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.lyr-status{ margin:auto 0; }
+
+@media (max-width: 700px){
+  .detail-hero--lyrics .detail-art{ display:none; }                          /* no cover on the phone */
+  .detail-screen[data-kind="lyrics"] .detail-hero{ gap: var(--space-2); padding: 0 0 var(--space-2); }
+  .detail-hero--lyrics .detail-side, .detail-hero--lyrics .detail-info{ display:contents; }
+  .detail-hero--lyrics .detail-side > .lyr-actions-section{
+    order:-1; width:100%; box-sizing:border-box; padding: var(--space-2) var(--space-3);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line); background: rgba(255,238,210,0.05);
+  }
+  .lyr-actions{ flex-wrap:nowrap; justify-content:space-around; }
+  .detail-hero--lyrics .detail-title,
+  .detail-hero--lyrics .detail-subtitle,
+  .detail-hero--lyrics .lyr-section{ padding-left:10px; padding-right:10px; box-sizing:border-box; }
+  .detail-hero--lyrics .detail-info > .lyr-section{ order:7; flex:1 1 0; min-height:0; }
+}
+
+/* Edit dialog and tap-to-sync */
+.lyr-edit{ width:100%; min-height: 40vh; font-family: var(--font-mono); font-size: var(--fs-sm); line-height:1.5; resize: vertical; box-sizing:border-box; }
+.lyr-tapview{ display:flex; flex-direction:column; align-items:center; gap: var(--space-3); text-align:center; padding: var(--space-3) 0; min-width: min(560px, 100%); }
+.lyr-tap-count{ font-size: var(--fs-sm); color: var(--text-dim); }
+.lyr-tap-cur{ font-size: clamp(22px, 3.4vw, 34px); font-weight:700; line-height:1.25; min-height: 2.6em; display:flex; align-items:center; }
+.lyr-tap-next{ color: var(--text-dim); font-size: var(--fs-md); line-height:1.5; min-height: 4.5em; }
+.lyr-tap-actions{ display:flex; gap: var(--space-2); align-items:center; }
+.lyr-tap-btn{ min-width: 260px; min-height: 52px; font-size: var(--fs-lg); }
+
+/* Library coverage dialog */
+.lyr-cov{ display:grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+.lyr-cov-cell{ padding: var(--space-3); border:1px solid var(--line); border-radius: var(--radius-md); background: var(--panel-2); text-align:center; }
+.lyr-cov-num{ font-size: var(--fs-xl); font-weight:700; }
+.lyr-cov-label{ font-size: var(--fs-sm); color: var(--text-dim); }
+.lyr-cov-progress{ margin: var(--space-3) 0; min-height: 1.4em; font-size: var(--fs-sm); color: var(--text-muted); word-break: break-word; }
+.lyr-cov-body{ min-width: min(520px, 100%); }
+
+@media (max-width: 700px){
+  .lyr-cov{ grid-template-columns: repeat(2, 1fr); }
+  .lyr-tap-btn{ min-width: 100%; }
+}

@@ -1,0 +1,201 @@
+directory: D:/Music_DB
+library: C:/Users/Phil/AppData/Roaming/beets/library.db
+
+import:
+    none_rec_action: asis # Imports unmatched files without altering tags
+    quiet_fallback: asis # in quiet/auto mode: import as-is instead of skipping
+    move: yes # Move files to new location
+    write: yes # Write tags to files
+    incremental: yes # Ignores already processed files
+    quiet: yes # yes for auto
+    resume: no # Never wait on old interrupted imports, just restart clean
+    duplicate_action: skip # Explicitly resolve duplicates without asking
+    log: C:/Users/Phil/AppData/Roaming/beets/beets.log
+
+item_fields:
+    multidisc: "1 if disctotal > 1 else 0"
+    discnum: "f'{disc:02d}'"
+
+paths:
+    default: "%if{$mb_albumid,$albumartist/$year - $album%aunique{}/%if{$multidisc,$discnum-}$track - $title,_NO MATCH/$albumartist/$album/%if{$multidisc,$discnum-}$track - $title}"
+    singleton: "%if{$mb_trackid,Non-Album/$artist/$title,_NO MATCH/Non-Album/$artist/$title}"
+    comp: "%if{$mb_albumid,Various Artists/$year - $album%aunique{}/$track - $title,_NO MATCH/Various Artists/$album/$track - $title}"
+
+replace:
+    '[\\/]': _
+    '^\.': _
+    '[\x00-\x1f]': _
+    '[<>:"\?\*\|]': ''   # Removes invalid characters instead of replacing with '_'
+    '\.$': ''            # Removes trailing dots instead of replacing with '_'
+    '\s+$': ''           # Removes trailing whitespace
+    '^\s+': ''           # Removes leading whitespace
+
+match:
+    strong_rec_thresh: 0.30 # Auto-accept matches up to 0.30 distance
+    medium_rec_thresh: 0.40
+    ignored_media: ["Data CD", "DVD", "DVD-Video", "Blu-ray", "HD-DVD", "VCD", "SVCD", "UMD", "VHS"]
+    preferred:
+        countries: ["US", "CA"]
+        media: ["CD", "Digital Media|File"]
+        original_year: yes
+    distance_weights:
+        missing_tracks: 0.2    # Lax penalty for missing tracks (allows partial album matching)
+        unmatched_tracks: 0.3  # Lax penalty for extra tracks in folder
+        track_title: 0.3       # Reliance on audio fingerprints over existing track titles
+        track_artist: 0.3      # Reliance on audio fingerprints over existing artist tags
+
+plugins:
+  - musicbrainz # plugin for fetching metadata
+  - beatport4
+  - lastgenre
+  - fetchart
+  - chroma
+  - inline
+  - filetote
+  - edit
+
+beatport4:
+    username: your_username
+    password: xxxxx
+    search_limit: 5
+
+musicbrainz:
+    host: musicbrainz.org
+    https: yes
+    extra_tags: [alias, barcode, catalognum, country, label, media, tracks, year]
+    genres: yes
+    genres_tag: genre
+    external_ids:
+        discogs: no
+        bandcamp: no
+        spotify: no
+        deezer: no
+        beatport: yes
+        tidal: no
+    data_source_mismatch_penalty: 0.5
+    search_limit: 5
+
+lastgenre:
+    source: track
+    auto: yes
+    force: yes
+    canonical: yes
+    keep_existing: no
+    min_weight: 10 # Only keep genres that pass a minimum "importance"
+    count: 7 # Limits tags to 3 distinct genres per track to avoid tag clutter
+    whitelist: yes
+    prefer_specific: yes # prefer more specific genres over broad ones like "rock"
+    blacklist: # Remove common Last.fm junk tags
+      - seen live
+      - all
+      - favorite
+      - favorites
+      - awesome
+      - good
+      - best
+      - cool
+      - 2010s
+      - 2020s
+      - my music
+      - under 2000 listeners
+      - experimental music
+      - indie
+      - alternative
+      - electronic music
+      - rock music
+      - music
+
+    ignorelist:
+        bad brains:
+          - hardcore
+          - reggae
+        bérurier noir:
+          - Comedy
+          - Comedy Rock
+
+        '*':
+          - '2011'
+          - Bamf
+          - Donkey
+          - Alternative Dance
+          - Alt-Pop
+          - Mc
+          - Moombahton
+          - P-Funk
+          - Perfect
+          - Poptron
+          - Progressive Pop
+          - Qlimax
+          - Shuffle
+          - Song To Listen When You Are High
+          - Sonic Youth
+          - Wsum 91.7 Fm Madison
+          - Love At First Listen
+          - Oldies
+          - Slayer
+          - Snoop Dogg
+          - Spotify
+          - Coil
+          - The Killers
+          - The Strokes
+          - Loud
+          - 00S
+          - All
+          - Sushi And Surf
+          - '2014'
+          - <3
+          - Amaizing
+          - Kick Ass
+          - Hot Girls
+          - Fuck Yeah
+          - Brilliant
+          - Girls With Guitars
+          - '2013'
+          - 2013 Single
+          - Sexy
+          - '1982'
+          - '1996'
+          - '2006'
+          - '2007'
+          - '2012'
+          - King Of Pop
+          - Thinking About You
+
+          - Alternative Pop/Rock
+          - Alternative/Indie Rock
+          - Club/Dance
+          - Male Vocalist
+          - Slim Shady
+          - Outkast
+          - Pixies
+          - Green Day
+          - Radiohead
+          - Serge Gainsbourg
+          - Michael Jackson
+          - System Of A Down
+          - Nirvana
+          - Special Purpose Artist
+          - Nwobhm
+          - Hard
+          - Hands Up
+          - Fixt Music
+          - Finnish
+          - Moroccan Hardcore
+          - Moroccan Punk
+          - Queens Of The Stone Age
+          - Daft Punk
+          - Arctangent 2025
+          - Lord Of The Rings
+          - Wu-Tang
+          - Interpol
+fetchart:
+    auto: yes
+    min_width: 500
+    enforce_ratio: yes
+
+chroma:
+    auto: yes
+    apikey: xxxxxxxx
+
+filetote:
+    extensions: .jpg .jpeg .png .nfo .cue .log .m3u .sfv .txt

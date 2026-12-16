@@ -1,0 +1,110 @@
+/* Playlists view: a grid of cover cards on top, then the selected playlist under it (header, stats, Library-style table).
+   The table itself (.tracks-table, .track-index, .chip…) is styled by genres.css / components.css; only the
+   grid tweaks, header and the few overrides that belong to this page are here. */
+
+/* ---- Grid: the Albums tab's cards (.album-grid / .album-card, albums.css); only what is specific to playlists is here ---- */
+.pl-sections{ padding-bottom: var(--space-3); }
+.pl-grid{ padding: var(--space-1) var(--page-pad) var(--space-4); }
+.pl-grid[hidden]{ display:none; }
+
+/* Section header: the whole line folds its grid; a hairline separates one section from the next. */
+.pl-section + .pl-section{ border-top: 1px solid var(--line); }
+.pl-section-head{ margin:0; font-size: var(--fs-md); }
+.pl-section-toggle{
+  width:100%; display:flex; align-items:center; gap: var(--space-2); min-height:44px;
+  padding: var(--space-2) var(--page-pad); border:0; background:none; color: var(--text);
+  font: inherit; font-weight:600; text-align:left; cursor:pointer;
+}
+.pl-section-toggle:hover, .pl-section-toggle:focus-visible{ color: var(--amber); }
+.pl-section-chevron{ display:inline-block; transition: transform var(--dur-fast); }
+.pl-section.is-collapsed .pl-section-chevron{ transform: rotate(-90deg); }
+.pl-section-count{ color: var(--text-dim); font-weight:400; }
+.pl-card{ cursor:pointer; }
+.pl-card:focus-visible{ outline:none; }
+.pl-card:focus-visible .album-card-art{ border-color: var(--amber); }
+.pl-card.is-active .album-card-art{ border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber), 0 8px 22px rgba(0,0,0,0.45); }
+.pl-card.is-active .album-card-title-text{ color: var(--amber); }
+
+/* Picture button: top-right of the cover, shown on hover like the Albums card's heart (on touch: after the first tap). */
+.pl-card-image{
+  position:absolute; z-index:2; top:6px; right:6px;
+  width: var(--icon-btn); height:24px;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:0; border:0; background:none; color:#fff; cursor:pointer;
+  opacity:0; transition: opacity var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.pl-card-image svg{ width:18px; height:18px; display:block; filter: drop-shadow(0 0 2px rgba(0,0,0,0.9)); }
+.pl-card:hover .pl-card-image, .pl-card-image:focus-visible{ opacity:1; }
+.pl-card-image:hover{ color: var(--amber); }
+@media (hover: none){
+  .pl-card-image{ pointer-events:none; }
+  .pl-card[data-revealed="true"] .pl-card-image{ opacity:1; pointer-events:auto; }
+}
+
+/* Reorder mode: the cards are drag handles, their own buttons are out of the way. */
+.pl-sections.reordering .pl-card{ cursor:grab; touch-action:none; user-select:none; }
+.pl-sections.reordering .album-card-play, .pl-sections.reordering .pl-card-image{ display:none; }
+.pl-sections.reordering .pl-card:hover .album-card-art::after{ opacity:0; }
+.pl-sections.reordering .pl-card:not(.is-dragging) .album-card-art{ border-style:dashed; }
+.pl-card.is-dragging{ cursor:grabbing; opacity:.6; transform: scale(1.03); z-index:3; }
+
+/* Cover corner badges: bolt = smart playlist, lock = private. Glyph only; the tile's aria-label says it in words. */
+.pl-tile-badges{ position:absolute; left:6px; bottom:6px; display:flex; gap:4px; z-index:1; }
+.pl-badge{
+  width:22px; height:22px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  background: rgba(0,0,0,0.66); color: var(--text); border: 1px solid var(--line);
+}
+.pl-badge svg{ width:13px; height:13px; }
+.pl-badge--smart{ color: var(--amber); }
+.pl-badge--local{ width:auto; padding:0 6px; font-size: var(--fs-2xs); font-family: var(--font-mono); color: var(--amber); }
+
+/* ---- Header ---- */
+.pl-detail{ min-width:0; scroll-margin-top: calc(var(--header-h, 0px) + 8px); }
+.pl-head{
+  display:flex; align-items:center; justify-content:space-between; gap: var(--space-4);
+  padding: var(--space-3) var(--page-pad) var(--space-3); border-top: 1px solid var(--line);
+}
+.pl-head-text{ min-width:0; }
+.pl-title{ margin:0; font-size: var(--fs-xl, 1.25rem); overflow-wrap:anywhere; }
+.pl-sub{ color: var(--text-dim); font-size: var(--fs-md); margin-top:2px; }
+.pl-comment{ margin: var(--space-1) 0 0; color: var(--text-dim); font-size: var(--fs-md); max-width: 70ch; }
+.pl-actions{ display:flex; align-items:center; gap: var(--space-2); flex-shrink:0; }
+/* Glyph-only buttons: a round amber play, round quiet siblings. */
+/* Management buttons (visibility, delete) sit after the playback ones, set apart by a hairline. */
+.pl-manage{ display:flex; align-items:center; gap: var(--space-2); margin-left: var(--space-2); padding-left: var(--space-3); border-left: 1px solid var(--line); }
+/* Smart playlist rules: read-only pills plus one muted line for sort, limit and refresh. */
+.pl-rules{ display:flex; flex-direction:column; gap: var(--space-2); padding: 0 var(--page-pad) var(--space-3); }
+.pl-rules-meta{ color: var(--text-dim); font-size: var(--fs-sm); }
+.pl-note{ color: var(--text-dim); font-size: var(--fs-md); padding: 0 var(--page-pad) var(--space-2); }
+
+/* ---- Stats (queue drawer styles, re-padded for the page) ---- */
+.pl-stats{ padding-left: var(--page-pad); padding-right: var(--page-pad); border-top: 1px solid var(--line); }
+.stat-pill.entity-link:hover, .stat-pill.entity-link:focus-visible{ text-decoration:none; filter: brightness(1.15); }
+
+/* ---- Table: identical to the Library's, minus selection ---- */
+.pl-tracks tbody tr{ cursor:default; }
+.pl-tracks thead th{ top: var(--header-h, 0px); }
+.pl-tracks tbody tr{ scroll-margin-top: calc(var(--header-h, 0px) + 56px); }
+
+@media (max-width: 700px){
+  .pl-head{ flex-wrap:wrap; gap: var(--space-3); }
+  .pl-actions{ width:100%; flex-wrap:wrap; }    /* title block, then the glyph buttons; they wrap rather than widen the page */
+  .pl-manage{ margin-left:auto; padding-left:0; border-left:0; }
+  /* No genre pills on the phone: each row is the two-line Title / Artist — Album (year) card. */
+  .pl-tracks td:nth-child(6){ display:none; }
+  .pl-tracks tbody tr{ scroll-margin-top: calc(var(--header-h, 0px) + 8px); }
+}
+
+/* Remove a track from the playlist on screen (own regular playlists): the trash icon sits left of the ⋯ button. */
+.row-actions{ display:flex; align-items:center; justify-content:flex-end; gap: var(--space-1); }
+.row-remove-btn{
+  display:inline-flex; align-items:center; justify-content:center; padding:4px 6px; border:none; border-radius: var(--radius-sm);
+  background:none; color: var(--text-dim); cursor:pointer; line-height:1;
+}
+.row-remove-btn svg{ width:16px; height:16px; }
+.row-remove-btn:hover, .row-remove-btn:focus-visible{ color: var(--red-soft); background: var(--panel-2); }
+.row-remove-btn[aria-busy="true"]{ opacity:.5; pointer-events:none; }
+
+/* Rename dialog: title and subtitle, one under the other */
+.pl-rename-form{ display:flex; flex-direction:column; gap: var(--space-3); min-width: min(420px, 78vw); }
+.pl-rename-field{ display:flex; flex-direction:column; gap: var(--space-1); }

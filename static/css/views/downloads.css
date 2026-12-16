@@ -1,0 +1,175 @@
+/* Downloads view: the Albums tab's toolbar, then artist-search results and the queue as album-style cards. beets lives in a popover. */
+
+
+
+/* Album search results: the artist's name on top, then the albums as compact rows (the queue rows' look), marked when already in the library */
+.dl-res-note{ margin:0; font-size: var(--fs-md); color: var(--text-dim); }
+.dl-res-note.is-error{ color: var(--red-soft); }
+.dl-res-label{ display:flex; align-items:baseline; justify-content:space-between; gap: var(--space-3); padding: 0 var(--space-1) var(--space-1);
+  font-family: var(--font-mono); font-size: var(--fs-sm); text-transform:uppercase; letter-spacing:0.05em; color: var(--text-dim); }
+.dl-res-group{ display:flex; flex-direction:column; border-top: 1px solid var(--line); }
+.dl-res-own{
+  flex:none; padding: 1px var(--space-2); border-radius: 999px; border: 1px solid var(--green); color: var(--green);
+  font-size: var(--fs-sm);
+}
+.dl-res-own[hidden]{ display:none; }
+.dl-res-own[data-level="similar"]{ border-color: var(--amber); color: var(--amber); }
+
+.dl-dest{ display:flex; align-items:center; gap: var(--space-2); min-width:0; }
+.dl-dest-label{ font-family: var(--font-mono); font-size: var(--fs-sm); text-transform:uppercase; letter-spacing:0.05em; color: var(--text-dim); flex:none; }
+.dl-path{ flex:1 1 8em; min-width:0; font-family: var(--font-mono); font-size: var(--trk-sub); color: var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dl-fact-value{ font-family: var(--font-mono); font-size: var(--fs-md); color: var(--text); margin-right: var(--space-2); }
+
+/* Beets card: status line, two counts as tiles, the actions */
+.dl-stats{ display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.dl-stat{ display:flex; flex-direction:column; gap: 2px; padding: var(--space-2) var(--space-3); border:1px solid var(--line); border-radius: var(--radius-md); background: var(--panel); }
+.dl-stat .dl-fact-value{ margin:0; font-size: var(--fs-xl); line-height:1.1; }
+.dl-beets-actions{ display:flex; align-items:center; gap: var(--space-2); flex-wrap:wrap; }
+.dl-status{ font-size: var(--fs-md); color: var(--text-muted); min-width:0; }
+/* The ⋯ menu hangs in a .view-menu popover (fixed 264px, capped at the screen width): that panel is widened to fit this content,
+   and the content fills it instead of having a width of its own, so on a phone nothing runs past the panel's edge. */
+.view-menu:has(.dl-menu){ width: min(340px, calc(100vw - 24px)); box-sizing:border-box; }
+.dl-menu{ display:flex; flex-direction:column; gap: var(--space-3); width:100%; min-width:0; box-sizing:border-box; }
+.dl-menu > *{ min-width:0; }
+.dl-menu .auto-update-toggle{ white-space:normal; }
+.dl-menu .field-hint{ overflow-wrap:anywhere; }
+.dl-menu .dl-dest{ flex-wrap:wrap; }
+.dl-log{
+  margin:0; padding: var(--space-2); max-height: 10em; overflow:auto;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md);
+  font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-muted); white-space:pre-wrap; word-break:break-word;
+}
+.dl-log[hidden]{ display:none; }
+
+/* Queue */
+.dl-queue-head{ display:flex; align-items:baseline; justify-content:space-between; gap: var(--space-3); padding: 0 var(--trk-pad-x) var(--space-1); }
+.dl-queue-title{
+  margin:0; font-family: var(--font-display); font-weight:700; font-size: var(--fs-xl);
+  text-transform:uppercase; letter-spacing:0.03em;
+}
+.dl-count{ font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-dim); }
+.dl-empty{ color: var(--text-dim); padding: var(--space-4) var(--trk-pad-x); }
+.dl-more{ display:flex; justify-content:center; padding-top: var(--space-3); }
+.dl-more[hidden]{ display:none; }
+
+.dl-job-error{ color: var(--red-soft); font-size: var(--fs-md); word-break:break-word; }
+
+/* What beets did with a finished download */
+.dl-lib-chip{
+  flex:none; padding: 1px var(--space-2); border-radius: 999px; border: 1px solid var(--line);
+  font-size: var(--fs-sm); color: var(--text-dim);
+}
+.dl-lib-chip[data-status="matched"], .dl-lib-chip[data-status="imported"], .dl-lib-chip[data-status="reviewed"]{ color: var(--green); border-color: var(--green); }
+.dl-lib-chip[data-status="no_match"], .dl-lib-chip[data-status="duplicate"]{ color: var(--amber); border-color: var(--amber); }
+.dl-lib-chip[data-status="as_is"]{ color: var(--teal); border-color: var(--teal); }
+.dl-lib-chip[data-status="queued"]{ color: var(--text-dim); border-style: dashed; }
+.dl-lib-chip[data-status="identifying"]{ color: var(--teal); border-color: var(--teal); animation: dl-lib-pulse 1.4s ease-in-out infinite; }
+.dl-lib-chip[data-status="failed"]{ color: var(--red); border-color: var(--red); }
+.dl-lib-chip[data-status="unresolved"]{ color: var(--amber); border-color: var(--amber); }
+@keyframes dl-lib-pulse{ 50%{ opacity: .45; } }
+@media (prefers-reduced-motion: reduce){ .dl-lib-chip[data-status="identifying"]{ animation: none; } }
+.dl-lib-text{ min-width:0; color: var(--text-dim); word-break:break-word; }
+
+
+/* Review dialog: artist and album before a download starts */
+.dl-review{ display:flex; flex-direction:column; gap: var(--space-3); min-width: min(34rem, 80vw); }
+.dl-review-field{ display:flex; flex-direction:column; gap: var(--space-1); }
+.dl-review-label{ font-size: var(--fs-sm); color: var(--text-dim); text-transform: uppercase; letter-spacing: .04em; }
+.dl-review-note{ margin:0; font-size: var(--fs-sm); color: var(--text-dim); }
+.dl-review-tracks{ display:flex; flex-direction:column; gap: 2px; max-height: 12rem; overflow-y:auto; }
+.dl-review-track{ font-size: var(--fs-md); word-break:break-word; }
+
+
+/* NO MATCH folder browser (js/nomatch-browser.js) and the duplicate notice of the download review dialog. */
+.nmb{ display:flex; flex-direction:column; gap: var(--space-2); min-width: min(640px, 100%); }
+.nmb-banner{ display:flex; align-items:center; justify-content:space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border:1px solid var(--line); border-radius: var(--radius-md); background: var(--panel-2); font-size: var(--fs-sm); }
+.nmb-banner[hidden]{ display:none; }
+.nmb-list{ display:flex; flex-direction:column; border:1px solid var(--line); border-radius: var(--radius-md); overflow:hidden; max-height: min(52vh, 480px); overflow-y:auto; overscroll-behavior:contain; }
+.nmb-row{ display:flex; align-items:center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-bottom:1px solid var(--line); }
+.nmb-row:last-child{ border-bottom:0; }
+.nmb-row:hover{ background: var(--panel-2); }
+.nmb-icon{ flex:none; width:22px; height:22px; color: var(--amber); display:inline-flex; }
+.nmb-icon svg{ width:100%; height:100%; }
+.nmb-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.nmb-name{ font-size: var(--fs-md); color: var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; }
+.nmb-name--link{ background:none; border:0; padding:0; cursor:pointer; font: inherit; color: var(--amber); }
+.nmb-name--link:hover{ text-decoration: underline; }
+.nmb-meta{ font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-dim); }
+.nmb-note{ font-size: var(--fs-sm); color: var(--text-muted); }
+.nmb-actions{ flex:none; display:flex; align-items:center; gap: var(--space-2); }
+.nmb-empty{ padding: var(--space-4); text-align:center; color: var(--text-dim); font-size: var(--fs-md); }
+.nmb-loose-title{ font-size: var(--fs-sm); color: var(--text-dim); margin: var(--space-2) 0 var(--space-1); }
+.nmb-files{ display:flex; flex-direction:column; border:1px solid var(--line); border-radius: var(--radius-md); max-height: 200px; overflow-y:auto; overscroll-behavior:contain; }
+.nmb-files[hidden]{ display:none; }
+.nmb-file{ display:flex; justify-content:space-between; gap: var(--space-3); padding: 3px var(--space-2); font-size: var(--fs-sm); border-bottom:1px solid var(--line); }
+.nmb-file:last-child{ border-bottom:0; }
+.nmb-file-name{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nmb-file-size{ flex:none; font-family: var(--font-mono); color: var(--text-dim); }
+.nmb-file--more{ color: var(--text-dim); justify-content:center; }
+.nmb-dest{ word-break: break-all; }
+@media (max-width: 700px){ .nmb-row{ flex-wrap:wrap; } .nmb-actions{ width:100%; justify-content:flex-end; } }
+
+.dl-dup{ display:flex; flex-direction:column; gap: var(--space-2); padding: var(--space-3); border:1px solid var(--amber); border-radius: var(--radius-md); background: var(--panel-2); }
+.dl-dup[hidden]{ display:none; }
+.dl-dup-head{ font-weight:600; color: var(--amber); }
+.dl-dup-match{ display:flex; flex-direction:column; gap: var(--space-1); }
+.dl-dup-title{ display:flex; align-items:center; justify-content:space-between; gap: var(--space-2); color: var(--text); }
+.dl-dup-facts{ font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-dim); }
+
+/* Toolbar: the beets button carries a status dot */
+.dl-beets-btn{ display:inline-flex; align-items:center; gap: var(--space-2); }
+.dl-dot{ width:8px; height:8px; border-radius:50%; background: var(--line); }
+.dl-dot[data-state="busy"]{ background: var(--teal); animation: dl-lib-pulse 1.4s ease-in-out infinite; }
+.dl-dot[data-state="attention"]{ background: var(--amber); }
+.dl-menu-title{ font-family: var(--font-display); font-weight:700; font-size: var(--fs-lg, 16px); text-transform:uppercase; letter-spacing:0.03em; }
+.dl-beets-actions{ flex-wrap:wrap; }
+
+/* Sections: results above the queue */
+.dl-section{ display:flex; flex-direction:column; gap: var(--space-3); margin-bottom: var(--space-5, 24px); min-width:0; }
+.dl-section[hidden]{ display:none; }
+.dl-queue-head{ align-items:center; justify-content:flex-start; gap: var(--space-3); padding-left:0; padding-right:0; }
+.dl-spacer{ flex:1; }
+.dl-res-body{ display:flex; flex-direction:column; gap: var(--space-4); }
+.dl-res-group{ display:flex; flex-direction:column; gap: var(--space-2); border-top:0; }
+.dl-res-label{ padding:0; }
+.dl-grid{ --card-min: 170px; }
+.dl-card-sub{ font-family: var(--font-mono); font-size: var(--trk-sub); color: var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* Search result cards: library marker top-left, download arrow top-right (the artist page's), owned albums dimmed */
+.dl-res-own{ position:absolute; top:6px; left:6px; background: var(--bg); }
+.album-card.is-owned .album-card-art img{ opacity:.45; }
+
+/* Queue ledger: full-width rows, ruled between, no cover */
+.dl-ledger{ display:flex; flex-direction:column; border:1px solid var(--line); border-radius: var(--radius); overflow:hidden; }
+.dl-row{ display:grid; grid-template-columns: minmax(0,2fr) minmax(110px,1fr) minmax(0,2fr) auto; align-items:center; gap: var(--space-3) var(--space-5, 24px); padding: var(--space-4, 16px) var(--space-5, 24px); min-height: 84px; border-top:1px solid var(--line); }
+.dl-row:first-child{ border-top:0; }
+.dl-row:hover{ background: var(--bg-hover, rgba(127,127,127,.08)); }
+.dl-row-main{ min-width:0; display:flex; flex-direction:column; gap:6px; }
+.dl-row .dl-card-sub{ font-size: var(--fs-base, 14px); }
+.dl-row-title{ font-size: var(--fs-lg, 16px); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dl-row-prog{ min-width:0; }
+.dl-row-bar{ --progress-h: 10px; height:10px; }
+.dl-row-status{ display:flex; align-items:center; gap: var(--space-2); min-width:0; }
+.dl-row-status{ gap: var(--space-3); }
+.dl-row-status .dl-lib-chip{ flex:none; padding: 3px var(--space-3); font-size: var(--fs-base, 14px); }
+.dl-row .dl-card-note{ font-size: var(--fs-base, 14px); }
+.dl-job[data-phase="error"]{ box-shadow: inset 3px 0 0 var(--red); }
+.dl-job[data-phase="downloading"]{ box-shadow: inset 3px 0 0 var(--teal); }
+.dl-row .dl-job-error{ grid-column: 1 / -1; font-size: var(--fs-base, 14px); }
+@media (max-width: 700px){
+  .dl-row{ grid-template-columns: minmax(0,1fr) auto; padding: var(--space-3, 12px) var(--space-4, 16px); }
+  .dl-row-prog, .dl-row-status{ grid-column: 1 / -1; }
+}
+
+/* One status chip per card (colors for the beets states are the .dl-lib-chip rules above) */
+.dl-lib-chip[data-status="pending"]{ color: var(--text-dim); border-style: dashed; }
+.dl-lib-chip[data-status="downloading"]{ color: var(--teal); border-color: var(--teal); animation: dl-lib-pulse 1.4s ease-in-out infinite; }
+.dl-lib-chip[data-status="complete"]{ color: var(--green); border-color: var(--green); }
+.dl-lib-chip[data-status="partial"]{ color: var(--amber); border-color: var(--amber); }
+.dl-lib-chip[data-status="error"]{ color: var(--red); border-color: var(--red); }
+.dl-card-note[hidden]{ display:none; }
+.dl-card-note{ font-size: var(--fs-sm); color: var(--text-dim); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word; }
+.dl-job-error{ margin-top:4px; font-size: var(--fs-sm); }
+.dl-job-error[hidden]{ display:none; }
+@media (prefers-reduced-motion: reduce){ .dl-dot, .dl-lib-chip[data-status="downloading"]{ animation:none; } }
+@media (max-width: 700px){ .dl-grid{ --card-min: 140px; } .dl-menu .dl-dest{ flex-wrap:wrap; } }

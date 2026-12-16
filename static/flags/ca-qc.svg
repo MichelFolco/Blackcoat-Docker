@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="flag-icons-ca-qc" viewBox="0 0 640 480">
+  <defs>
+    <g id="fleur" fill="#fff">
+      <path d="M0-52C13-38 17-16 0 8-17-16-13-38 0-52z"/>
+      <path id="fleur-side" d="M-4 14C-6-8-30-30-44-16-54-4-44 16-24 14-14 13-9 18-9 26L-2 24z"/>
+      <use xlink:href="#fleur-side" transform="scale(-1 1)"/>
+      <path d="M-24 22h48v9h-48z"/>
+      <path d="M-9 33C-9 42-15 48-23 50-12 51-3 48 0 41 3 48 12 51 23 50 15 48 9 42 9 33z"/>
+    </g>
+  </defs>
+  <path fill="#0055a4" d="M0 0h640v480H0z"/>
+  <path fill="#fff" d="M288 0h64v480h-64zM0 208h640v64H0z"/>
+  <use xlink:href="#fleur" transform="translate(144 104) scale(1.55)"/>
+  <use xlink:href="#fleur" transform="translate(496 104) scale(1.55)"/>
+  <use xlink:href="#fleur" transform="translate(144 376) scale(1.55)"/>
+  <use xlink:href="#fleur" transform="translate(496 376) scale(1.55)"/>
+</svg>

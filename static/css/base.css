@@ -1,0 +1,47 @@
+/* Base — reset, page-level element defaults, font import. No component or page-specific rules. */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family:var(--font-ui);
+  font-size: 14px;
+  min-height: 100vh;
+  padding-bottom: 90px;
+  transition: padding-bottom 0.22s ease;
+}
+
+/* Ambient glow: the glass panels (toolbar card, tab bar, player) blur whatever is behind them, so the page
+   needs some colour back there. Fixed, non-interactive, behind everything. */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(60vmax 44vmax at 6% -8%,  var(--ambient-amber), transparent 62%),
+    radial-gradient(52vmax 42vmax at 104% 32%, var(--ambient-teal),  transparent 62%),
+    radial-gradient(70vmax 46vmax at 38% 112%, var(--ambient-amber), transparent 64%);
+}
+
+body.player-visible{ padding-bottom: 116px; }
+
+body.player-minimized.player-visible{ padding-bottom: 100px; }
+
+::placeholder{ color: #6b6558; }
+
+input[type=checkbox]{
+  width:16px; height:16px; accent-color: var(--amber);
+  cursor:pointer;
+}
+
+@media (max-width: 700px){
+  /* matches the 16px-font search input height */
+  body{ font-size: 15px; }
+
+  /* Reserve space for the fixed bottom chrome (floating tab bar + docked player). Every distance comes from
+     tokens, so changing --player-dock-gap moves the dock, this padding and everything else together. */
+  body, body.player-visible, body.player-minimized.player-visible{
+    padding-bottom: calc(var(--player-dock-bottom) + max(var(--player-dock-h), var(--player-stack-h, 0px)) + var(--space-8) + env(safe-area-inset-bottom, 0px));
+  }
+}

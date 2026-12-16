@@ -1,0 +1,21 @@
+/* Settings > Beets (js/beets-settings.js). Linked from index.html because the Settings modal lives outside the view root. */
+.beets-heading{ font-family: var(--font-display); font-weight:700; font-size: var(--fs-lg); text-transform:uppercase; letter-spacing:0.03em; margin-top: var(--space-4); }
+.beets-bar{ display:flex; flex-wrap:wrap; gap: var(--space-2); margin: var(--space-2) 0; }
+.beets-path{ font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-dim); word-break:break-all; }
+.beets-sections{ display:flex; flex-direction:column; gap: var(--space-3); margin-top: var(--space-3); }
+.beets-section{
+  border: 1px solid var(--line); border-radius: var(--radius-md);
+  padding: var(--space-3); background: var(--glass-fill-well);
+}
+.beets-section > summary{ cursor:pointer; font-weight:600; display:flex; align-items:center; gap: var(--space-2); }
+.beets-off{ font-size: var(--fs-sm); color: var(--text-dim); font-weight:400; }
+.beets-grid{ display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
+.beets-textarea{
+  width:100%; min-height: 5em; resize: vertical; padding: var(--space-2);
+  font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md);
+}
+.beets-raw{ min-height: 16em; margin-top: var(--space-2); }
+.beets-plugins{ display:flex; flex-wrap:wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0; }
+.beets-actions{ display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-2); margin-top: var(--space-2); }
+@media (max-width: 700px){ .beets-grid{ grid-template-columns: minmax(0, 1fr); } }

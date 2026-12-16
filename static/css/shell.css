@@ -1,0 +1,1406 @@
+/* App shell — header, navigation, persistent player and lightbox. Present in every section. */
+
+header{
+  position: relative;   /* anchors the meter strip; the desktop rule below makes it sticky */
+  padding: 0 var(--page-pad);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--panel), var(--bg));
+  box-shadow: 0 1px 0 var(--amber-glow-soft), 0 10px 30px rgba(232,163,61,0.05);   /* amber hairline glow under the header */
+}
+
+/* The segmented meter is now a 2px edge along the top of the header (it used to be a 4px bar that added height). */
+.meter-strip{
+  position:absolute; top:0; left:0; right:0; height:2px;
+  display:flex; gap:3px; overflow:hidden;
+}
+
+.meter-strip span{
+  flex:1; background: var(--amber-dim);
+}
+
+.meter-strip span.hot{ background: var(--amber); }
+
+h1{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size: 26px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  display:flex; align-items:center; gap:10px;
+}
+
+header h1{ text-transform:none; font-weight:600; letter-spacing:0.02em; }
+
+h1 .app-logo{
+  width:34px; height:34px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+
+.title-block{ display:flex; flex-direction:column; gap:2px; }
+
+.app-version{
+  font-family:var(--font-mono);
+  font-size:11px; font-weight:400; color:var(--text-dim);
+  text-transform:none; letter-spacing:0.02em;
+  margin-left:1px;
+}
+
+h1 .count{
+  font-family:var(--font-mono);
+  font-size:13px; font-weight:400;
+  color: var(--text-dim);
+  text-transform:none; letter-spacing:0;
+}
+
+.header-row{
+  display:flex; align-items:center; justify-content:space-between;
+  min-height: 72px; padding: 10px 0;
+}
+.header-actions{ display:flex; gap: var(--space-2); align-items:center; justify-content:flex-end; }
+/* Round header buttons; the downloads / identify status is a teal pill (the app's "something is running" colour). */
+.header-actions .ui-icon-btn{
+  width:40px; height:40px; border-radius:50%;
+  background: var(--panel); border:1px solid var(--line); color: var(--text);
+}
+.header-actions .ui-icon-btn:hover:not(:disabled){ background: var(--panel-2); border-color: var(--amber-dim); }
+.header-actions #downloadsPill{ height:36px; padding:0 14px; border-radius:999px; font-family: var(--font-mono); font-size: var(--fs-sm); }
+.header-actions #downloadsPill.ui-btn--soft{
+  background: color-mix(in srgb, var(--teal) 14%, transparent);
+  border-color: color-mix(in srgb, var(--teal) 45%, transparent);
+  color: var(--teal);
+}
+
+/* Desktop section tabs in the header: the same six sections as the phone's bottom bar, so the current screen is always
+   visible. (Phone: the bottom bar does this job; the menu tray still lists everything.) */
+.desktop-tabs{
+  display:flex; align-items:center; gap:2px; flex:0 1 auto; justify-content:center; min-width:0;
+  padding:4px; background: var(--panel); border:1px solid var(--line); border-radius:0;   /* the square track */
+}
+.desktop-tab{
+  position:relative; display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 16px; border-radius:0;
+  color: var(--text-muted); text-decoration:none; font-family: var(--font-ui); font-size: var(--fs-base); font-weight:500; white-space:nowrap;
+  transition: color var(--dur-fast) ease, background var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.desktop-tab:hover{ color: var(--text); background: var(--panel-2); }
+.desktop-tab:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+.desktop-tab-icon{ display:inline-flex; width:18px; justify-content:center; font-size:14px; }
+.desktop-tab.active{ color: var(--bg); background: var(--amber); font-weight:600; box-shadow: 0 0 16px var(--amber-glow); }   /* the active section is a lit amber block */
+@media (max-width: 1100px){
+  .desktop-tab:not(.active) .desktop-tab-label{ display:none; }   /* narrow desktop: icons, and the name of the current one */
+  .desktop-tab:not(.active){ padding:0 12px; }
+}
+@media (min-width: 701px){
+  header h1{ font-size: 28px; }
+  /* brand left, capsule truly centred, actions right: the two outer blocks share the free space equally */
+  .title-block, .header-actions{ flex:1 1 0; min-width:0; }
+}
+@media (max-width: 700px){ .desktop-tabs{ display:none; } }
+
+.app-view.hidden{ display:none; }
+
+.nav-backdrop{
+  display:none; position:fixed; inset:0; background: rgba(10,9,7,0.6);
+  z-index: var(--z-nav-backdrop);
+}
+
+.nav-backdrop.show{ display:block; }
+
+.nav-tray{
+  position:fixed; top:0; left:0; bottom:0; width:240px;
+  background: var(--panel); border-right:1px solid var(--line);
+  z-index: var(--z-nav); transform: translateX(-100%);
+  transition: transform 0.2s ease;
+  display:flex; flex-direction:column; padding:8px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.4);
+}
+
+.nav-tray.show{ transform: translateX(0); }
+
+.nav-tray-head{
+  display:flex; align-items:center; gap:10px; padding:14px 12px 18px;
+  font-family:var(--font-display); font-weight:700; font-size:16px;
+  text-transform:uppercase; letter-spacing:0.03em; color: var(--text);
+}
+
+.nav-tray-head .app-logo{ width:24px; height:24px; object-fit:contain; }
+
+.nav-item{
+  display:flex; align-items:center; gap:12px;
+  padding:11px 12px; border-radius: var(--radius);
+  border-left:2px solid transparent;
+  color: var(--text-dim); text-decoration:none;
+  font-size:13px; font-family:var(--font-ui); letter-spacing:0.01em;
+}
+
+.nav-item:hover{ background: var(--panel-2); color: var(--text); }
+
+.nav-item.active{ border-left-color: var(--amber); background: rgba(232,163,61,0.08); color: var(--amber); }
+
+.nav-item-icon{ width:18px; text-align:center; flex-shrink:0; font-size:14px; }
+.nav-icon-svg{ width:1em; height:1em; display:block; margin:0 auto; } /* SVG glyph (Library's tag icon) sized like the text glyphs */
+
+.bottom-tab-bar{
+  /* v0.23: a floating glass dock (rounded, inset from the edges) instead of a full-bleed strip. */
+  display:none; position:fixed; z-index: var(--z-tabbar);
+  left: var(--tabbar-inset); right: var(--tabbar-inset);
+  bottom: calc(var(--tabbar-inset) + env(safe-area-inset-bottom, 0px));
+  padding: 3px; gap:2px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,238,210,0.08), rgba(255,238,210,0.015)), var(--glass-fill-2);
+  -webkit-backdrop-filter: var(--glass-blur-2); backdrop-filter: var(--glass-blur-2);
+  box-shadow: var(--elev-2), 0 20px 44px -18px rgba(232,163,61,0.22);
+}
+
+.bottom-tab{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  padding:4px 0; color: var(--text-dim); text-decoration:none; border-radius: var(--radius);
+  font-family:var(--font-mono); font-size:10px; letter-spacing:0.02em;
+  transition: color var(--dur-fast) ease, background var(--dur) ease, box-shadow var(--dur) ease;
+}
+
+/* Active tab: a lit amber pad under the icon and label, not just a colour change. */
+.bottom-tab.active{
+  color: var(--amber);
+  background: linear-gradient(180deg, rgba(232,163,61,0.24), rgba(232,163,61,0.08));
+  box-shadow: 0 1px 0 rgba(255,238,210,0.20) inset, 0 0 0 1px rgba(232,163,61,0.22), 0 0 20px rgba(232,163,61,0.20);
+}
+
+.bottom-tab.active .bottom-tab-icon{ text-shadow: 0 0 10px var(--amber-glow); }
+.bottom-tab.active .bottom-tab-icon .nav-icon-svg{ filter: drop-shadow(0 0 6px var(--amber-glow)); } /* text-shadow doesn't reach an SVG glyph */
+
+.bottom-tab-icon{ font-size:18px; line-height:1; }
+
+/* ==========================================================================
+   Player bar
+   Three regions sharing one vertical centre line:
+     • art tile    — fixed column
+     • meta block  — flexible column
+     • main block  — transport + seek, internally two rows
+     • actions     — right cluster, aligned to the transport row, NOT to
+                     the bar's overall centre (see .player-actions below)
+   ========================================================================== */
+
+.player-bar{
+  position:fixed; left:50%; bottom:18px; z-index:var(--z-player);
+  width:min(980px, calc(100% - 32px));
+  min-width:0;
+  transform:translate(-50%, calc(100% + 32px));
+  background:
+    linear-gradient(180deg, rgba(255,238,210,0.07), rgba(0,0,0,0.18)),
+    var(--glass-fill-2);
+  -webkit-backdrop-filter: var(--glass-blur-2); backdrop-filter: var(--glass-blur-2);
+  /* Rim light: bright on top, warm amber underneath (a per-side border stands in for the gradient ring,
+     because ::before / ::after are already used by the dock progress line and the sheet title). */
+  border:1px solid rgba(255,238,210,0.14);
+  border-top-color: rgba(255,238,210,0.30);
+  border-bottom-color: rgba(232,163,61,0.26);
+  border-radius:var(--radius-xl);
+  box-shadow:
+    0 1px 0 var(--glass-highlight) inset,
+    0 -1px 0 rgba(0,0,0,0.5) inset,
+    0 14px 36px rgba(0,0,0,.5),
+    0 2px 6px rgba(0,0,0,.35),
+    0 22px 60px -20px rgba(232,163,61,0.24);
+  min-height:72px; padding:8px 10px;
+  display:grid;
+  grid-template-columns:44px minmax(140px,220px) minmax(260px,1fr) auto;
+  grid-template-areas:"art meta main actions";
+  align-items:center; gap:10px;
+  transition:transform var(--dur-slow) var(--ease-out), width var(--dur), height var(--dur), padding var(--dur);
+}
+.player-bar.show{transform:translate(-50%,0)}
+
+/* Album-art bloom: the cover, blown up and blurred, glows through the glass. player.js sets --p-art on
+   the bar whenever a cover loads; the wrapper clips it to the bar's rounded shape (the bar itself can't
+   clip, its volume popup sits outside it). z-index -1 keeps it under the controls but over the bar's fill. */
+.p-backdrop{ position:absolute; inset:0; border-radius:inherit; overflow:hidden; z-index:-1; pointer-events:none; }
+
+.p-backdrop-img{
+  position:absolute; inset:-40%;
+  background: var(--p-art, none) center / cover no-repeat;
+  filter: blur(36px) saturate(1.7);
+  opacity:0; transition: opacity .6s ease;
+}
+
+.player-bar:not(.no-art) .p-backdrop-img{ opacity:0.36; }
+
+.p-backdrop::after{ content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(20,17,13,0.08), rgba(20,17,13,0.42)); }
+
+.player-bar.error{border-color:rgba(193,85,74,.5)}
+.player-bar.error .p-track{color:var(--red)}
+
+/* ---- Shared recessed-well treatment for the actual controls in the bar.
+   The heart (favorite) and the stars are deliberately EXCLUDED here — they
+   are glyphs, not buttons, and get flat treatment further down.
+   Flat --btn-bg only: no specular highlight, no diagonal sheen. The inset
+   box-shadow alone carries the recessed feel. ---- */
+.player-bar .ui-icon-btn:not(.p-favorite),
+.player-bar .p-art{
+  --btn-bg: rgba(0,0,0,0.28);
+  --btn-border: rgba(255,238,210,0.10);
+  background: var(--btn-bg);
+  box-shadow:
+    inset 2px 2px 4px rgba(0,0,0,0.42),
+    inset -1px -1px 1px rgba(255,238,210,0.12),
+    inset 0 0 0 1px rgba(255,255,255,0.025),
+    0 1px 1px rgba(0,0,0,0.35);
+}
+.player-bar .ui-icon-btn:not(.p-favorite):hover:not(:disabled){
+  background: var(--btn-bg);
+  box-shadow:
+    inset 2px 2px 4px rgba(0,0,0,0.46),
+    inset -1px -1px 1px rgba(255,238,210,0.17),
+    inset 0 0 0 1px rgba(255,255,255,0.035),
+    0 1px 2px rgba(0,0,0,0.4);
+}
+.player-bar .ui-icon-btn:not(.p-favorite):active:not(:disabled){
+  background: var(--btn-bg);
+  box-shadow:
+    inset 3px 3px 5px rgba(0,0,0,0.52),
+    inset -1px -1px 1px rgba(255,238,210,0.08),
+    0 0 0 rgba(0,0,0,0);
+}
+
+/* Toggled / active controls: same well, tinted fill. Excludes the heart so
+   the favorite never inherits the teal is-active treatment. */
+.player-bar .ui-icon-btn.is-active:not(.p-favorite){
+  --btn-bg: var(--teal-dim);
+  background:
+    linear-gradient(180deg, rgba(255,238,210,0.10), rgba(0,0,0,0.14)),
+    var(--btn-bg);
+  color: var(--teal);
+  border-color: rgba(95,168,160,0.55);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,238,210,0.20),
+    inset -1px -1px 0 rgba(0,0,0,0.55),
+    0 1px 1px rgba(0,0,0,0.35);
+}
+
+/* ---- Favorite heart: behaves exactly like a star.
+   Flat glyph, no container at any state — no background, no border, no
+   bevel, no ring, no teal. Rest = hollow outline in --text-dim. Hover =
+   solid fill in --pink. Active = solid fill in --red-soft. The glyph swap
+   (hollow ↔ solid) is applied by JS via innerHTML; this CSS only ever
+   changes `color`. ---- */
+.player-bar .p-favorite,
+.player-bar .p-favorite:hover,
+.player-bar .p-favorite:active,
+.player-bar .p-favorite:focus,
+.player-bar .p-favorite:focus-visible,
+.player-bar .p-favorite.is-active,
+.player-bar .p-favorite.is-active:hover,
+.player-bar .p-favorite.is-active:active{
+  background: none;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+.player-bar .p-favorite{ color: var(--text-dim); }
+.player-bar .p-favorite:hover,
+.player-bar .p-favorite.is-active:hover{ color: var(--pink); }
+.player-bar .p-favorite.is-active{ color: var(--red-soft); }
+
+/* ---- Stars: a five-step meter, not five buttons.
+   Same flat, glyph-only treatment as the heart. No chrome at any state.
+   The "lit" count comes from whichever is greater:
+     • the track's own rating (set via .is-rated by JS)
+     • the star currently under the pointer (set via data-hover-count)
+   Hovering star 3 lights stars 1, 2 and 3. ---- */
+.player-bar .p-rating button{
+  background: none;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  color: var(--line);
+  transition: color var(--dur-fast) ease;
+}
+.player-bar .p-rating[data-hover-count] button,
+.player-bar .p-rating button.is-rated{
+  color: var(--amber);
+}
+.player-bar .p-rating[data-hover-count="1"] button:nth-child(n+2),
+.player-bar .p-rating[data-hover-count="2"] button:nth-child(n+3),
+.player-bar .p-rating[data-hover-count="3"] button:nth-child(n+4),
+.player-bar .p-rating[data-hover-count="4"] button:nth-child(n+5),
+.player-bar .p-rating[data-hover-count="5"] button:nth-child(n+6){
+  color: var(--line);
+}
+
+/* Play/pause uses the shared .p-playpause from components.css (same look, size and shape everywhere). */
+
+/* SHUFFLE / REPEAT ON — play-button look, amber glyph */
+.player-bar .player-transport .p-shuffle.is-active:not(.p-favorite),
+.player-bar .player-transport .p-repeat.is-active:not(.p-favorite){
+  --btn-bg: rgba(0,0,0,0.28);
+  color: var(--amber);
+  background:
+    linear-gradient(180deg, rgba(255,238,210,0.05), rgba(0,0,0,0.10)),
+    var(--btn-bg);
+  border-color: rgba(232,163,61,0.55);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,238,210,0.14),
+    inset -1px -1px 0 rgba(0,0,0,0.55),
+    0 0 0 1px rgba(232,163,61,0.18),
+    0 0 12px rgba(232,163,61,0.35),
+    0 1px 2px rgba(0,0,0,0.4);
+}
+.player-bar .player-transport .p-shuffle.is-active:not(.p-favorite):hover,
+.player-bar .player-transport .p-repeat.is-active:not(.p-favorite):hover{
+  color: var(--amber);
+  border-color: var(--amber);
+  background:
+    linear-gradient(180deg, rgba(255,238,210,0.09), rgba(0,0,0,0.10)),
+    var(--btn-bg);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,238,210,0.24),
+    inset -1px -1px 0 rgba(0,0,0,0.6),
+    0 0 0 1px rgba(232,163,61,0.30),
+    0 0 16px rgba(232,163,61,0.50),
+    0 1px 2px rgba(0,0,0,0.4);
+}
+
+.p-art{grid-area:art; position:relative; width:44px; height:44px; flex-shrink:0; border-radius:var(--radius); overflow:hidden; cursor:pointer; border:1px solid var(--glass-border-soft); display:flex;align-items:center;justify-content:center;padding:0; background:linear-gradient(160deg,var(--amber-dim),var(--panel))}
+.p-art:hover{box-shadow:0 0 0 1px var(--amber),0 2px 8px rgba(0,0,0,.4)}
+.p-art-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity var(--dur)}
+.p-art-img[src]{opacity:1}.p-art-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--fs-lg);color:var(--amber)}
+.player-bar:not(.no-art) .p-art-fallback{display:none}
+/* Heart + stars on the art: phone sheet only (see the media query below). */
+
+.player-meta{
+  grid-area:meta; min-width:0;
+  display:flex; flex-direction:column; justify-content:center;
+  gap:1px;
+}
+.player-meta .p-track{
+  font-size:var(--fs-sm); font-weight:600; color:var(--text); line-height:1.2;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.player-meta .p-artist{
+  font-family:var(--font-ui); font-weight:500; font-size:var(--fs-xs);
+  color:var(--amber); line-height:1.2;   /* artist = amber */
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.player-meta .p-album{
+  font-family:var(--font-ui); font-weight:500; font-size:var(--fs-xs);
+  color:var(--green); line-height:1.2;   /* album = green */
+  white-space:nowrap; overflow:hidden;
+  display:flex; align-items:baseline; gap:5px; min-width:0;
+}
+.player-meta .p-album-name{
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;
+}
+.player-meta .p-sep{ color:var(--line); flex-shrink:0; }
+/* Genre pills: hidden in the desktop bar (the track title stays the focus); a wrapped centred row on the phone
+   sheet only (re-enabled in the mobile block). Same .chip as everywhere else, just tighter. */
+.player-meta .p-genres{ display:none; flex-wrap:nowrap; gap:var(--space-1); margin-top:3px; min-width:0; overflow:hidden; }
+.player-meta .p-genres:empty{ display:none; }
+
+.player-main{grid-area:main;min-width:0;display:grid;grid-template-rows:auto auto;gap:5px;align-items:center}
+.player-transport{display:flex;align-items:center;justify-content:center;gap:var(--space-1)}
+.player-transport .ui-icon-btn:not(.p-favorite):not(.p-playpause){color:var(--text-dim)}
+.player-transport .ui-icon-btn:not(.p-favorite):not(.p-playpause):hover,
+.player-actions .ui-icon-btn:not(.p-favorite):hover{color:var(--amber)}
+.player-transport .is-active:not(.p-favorite),
+.player-actions .is-active:not(.p-favorite){color:var(--green);border-color:var(--green-dim);background:var(--green-dim)}
+.player-transport .p-repeat.is-repeat-one::after{content:'1';font-size:var(--fs-2xs);position:absolute;transform:translate(5px,-5px)}
+
+.player-seek{display:flex;align-items:center;gap:var(--space-2);min-width:0}.player-seek .p-time{font-family:var(--font-mono);font-size:var(--fs-2xs);font-weight:500;font-variant-numeric:tabular-nums;color:var(--text-dim);flex-shrink:0;min-width:32px;text-align:center}
+input[type="range"].bar-range{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:4px;border-radius:var(--radius-sm);cursor:pointer;background:linear-gradient(to right,var(--range-color,var(--amber)) 0%,var(--range-color,var(--amber)) var(--fill,0%),var(--range-track,rgba(255,255,255,.12)) var(--fill,0%),var(--range-track,rgba(255,255,255,.12)) 100%)}
+input[type="range"].bar-range::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;background:transparent;border:0;cursor:pointer}input[type="range"].bar-range::-moz-range-thumb{width:12px;height:12px;background:transparent;border:0;cursor:pointer}input[type="range"].bar-range::-moz-range-track{background:transparent;height:4px}
+
+/* Right cluster: two-row rhythm matching .player-main so its children sit
+   on the transport row's centre line, not the bar's overall centre. */
+.player-actions{
+  grid-area:actions;
+  display:grid;
+  grid-template-rows:auto auto;
+  gap:5px;
+  align-items:center;
+  min-width:0;
+  align-self:center;
+}
+.player-actions > *{ grid-row:1; }
+.player-actions .p-rating,
+.player-actions .p-favorite,
+.player-actions .p-vol-btn,
+.player-actions .p-collapse,
+.player-actions .p-close{
+  align-self:center;
+}
+.p-favorite{font-size:18px}
+.p-rating{display:flex;align-items:center;gap:0;padding:0 var(--space-1);white-space:nowrap}
+.player-volume{position:relative;flex-shrink:0;align-self:center}.p-vol-btn{color:var(--text-dim)}.p-vol-btn.active{color:var(--amber);background:var(--amber-glow-soft)}
+.vol-popup{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:0 8px 20px rgba(0,0,0,.4);width:36px;height:136px}.vol-popup.show{display:block}.vol-popup input[type="range"].bar-range{--range-color:var(--teal);position:absolute;left:50%;top:50%;width:104px;height:24px;padding:10px 0;box-sizing:border-box;background-clip:content-box;-webkit-background-clip:content-box;transform:translate(-50%,-50%) rotate(-90deg)}
+.player-bar .p-mini-playpause{display:none}.p-collapse,.p-close{flex-shrink:0}
+/* Retired: no UI path closes the player anymore — it's always visible,
+   minimized or expanded. Kept in the DOM/JS (see player.js) for later use. */
+.p-close{display:none}
+
+.player-bar.minimized{width:auto;min-width:0;height:52px;min-height:52px;padding:0 8px;border-radius:var(--radius-xl);display:flex;gap:0;right:24px;left:auto;transform:translateX(0);overflow:hidden}
+
+/* Inline "Up next" list on the mobile Now Playing sheet. Hidden everywhere else — desktop and the mini
+   dock keep the full Queue drawer (queue-panel.js) behind the queue button. */
+.player-queue{ display:none; }
+.player-bar.minimized.show{transform:translateX(0)}.player-bar.minimized .p-art{width:36px;height:36px}.player-bar.minimized .player-meta,.player-bar.minimized .player-main,.player-bar.minimized .player-actions,.player-bar.minimized .p-collapse,.player-bar.minimized .p-close{display:none}
+/* Mini-player play button: state-dependent, inverse of the main transport
+   button — paused (shows the play/arrow glyph) = amber with glow;
+   playing (shows the pause glyph) = white, no glow. */
+.player-bar.minimized .p-mini-playpause{display:inline-flex;margin-left:6px}   /* the look is the standard .p-playpause */
+/* Mini player extras, left of the play button: rating summary, favorite, next. */
+.p-mini-actions{ display:none; align-items:center; gap:6px; margin-left:6px; }
+.p-mini-plays{ display:none; }   /* the phone dock's ear + play count (see the phone block) */
+.player-bar.minimized .p-mini-actions{ display:flex; }
+.p-mini-rating{ display:flex; align-items:center; }
+.p-mini-rating-btn{ padding:0; border:0; background:none; cursor:pointer; display:inline-flex; align-items:center; }
+.p-mini-rating-btn .p-rating-summary{ background:none; }   /* the collapsed "4★" had a dark pill behind it (made for album-card art) */
+.p-mini-rating-btn[hidden], .p-mini-rating-pop[hidden]{ display:none; }
+.p-mini-rating-pop{ display:inline-flex; align-items:center; height:24px; padding:0 4px; } /* no backdrop: the stars sit straight on the dock */
+.p-mini-rating-pop .p-rating{ display:inline-flex; align-items:center; }
+.p-mini-rating-pop .p-rating button{ font-size: var(--fs-md); padding:1px 2px; cursor:pointer; }
+/* While the five stars are open they overlay the cluster from its right edge, where the heart sits: the heart was drawn over the
+   5th star and took its taps. The strip goes on top, and the rest of the cluster (heart, play count, gear) steps out of the way. */
+.p-mini-rating-pop{ z-index:6; }
+.p-mini-actions.rating-open > :not(.p-mini-rating){ visibility:hidden; pointer-events:none; }
+.p-mini-favorite{ width:28px; height:28px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
+.p-mini-favorite svg{ width:18px; height:18px; display:block; }
+.p-mini-next{ width:32px; height:32px; }
+/* Phone dock (player.js: "Phone dock"): cycling captions and the seven-button row. Hidden everywhere
+   except the minimized bar on a phone; the mobile block below places them. */
+.p-dock-now, .p-dock-btn{ display:none; }
+@media (max-width: 700px){
+  .p-mini-actions{ margin-left:0; gap:4px; }
+  .p-mini-next{ width:36px; height:36px; }
+}
+
+.art-lightbox{
+  display:none;
+  position:fixed; inset:0; z-index: var(--z-lightbox);
+  align-items:center; justify-content:center;
+  background: rgba(10,9,7,0.85);
+  padding: 6vh 24px;
+}
+
+.art-lightbox.show{ display:flex; }
+
+.art-lightbox-img{
+  max-width:min(560px, 100%); max-height:80vh;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px var(--line);
+}
+
+.art-lightbox-close{
+  position:absolute; top:22px; right:24px;
+  background: var(--panel-2); border:1px solid var(--line); color: var(--text);
+  width:34px; height:34px; border-radius:50%; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+
+.art-lightbox-close svg{ width:13px; height:13px; }
+
+.art-lightbox-close:hover{ color: var(--amber); border-color: var(--amber); }
+
+/* Full-screen picture viewer (js/shared/image-viewer.js): it reuses the lightbox shell (.art-lightbox: z-index, close button, the
+   keybind layer's overlay list) and fills the whole window. */
+.image-viewer{ padding:0; background: rgba(8,7,5,0.97); }
+.image-viewer-stage{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.image-viewer-img{ display:block; max-width:100vw; max-height:100vh; width:auto; height:auto; object-fit:contain; user-select:none; -webkit-user-drag:none; }
+.image-viewer-nav{
+  position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+  width: calc(var(--icon-btn) * 1.4); height: calc(var(--icon-btn) * 1.4); border-radius:50%; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  background: rgba(20,17,13,0.55); border:1px solid rgba(255,238,210,0.22); color: var(--text);
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.image-viewer-nav--prev{ left:22px; }
+.image-viewer-nav--next{ right:22px; }
+.image-viewer-nav:hover, .image-viewer-nav:focus-visible{ color: var(--amber); border-color: var(--amber); background: rgba(20,17,13,0.8); }
+.image-viewer-caption, .image-viewer-count{
+  position:absolute; left:0; right:0; z-index:2; text-align:center; pointer-events:none;
+  font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-dim); text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+}
+.image-viewer-caption{ top:24px; padding:0 70px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.image-viewer-count{ bottom:22px; letter-spacing:0.08em; }
+.detail-art.is-zoomable .detail-art-img{ cursor:zoom-in; }
+
+@media (max-width:700px){
+header{padding:0 14px}
+.header-row{min-height:60px; padding:8px 0}
+h1{font-size:18px;gap:6px;flex-wrap:nowrap;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
+h1 .count{font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.header-row{flex-wrap:nowrap;gap:8px}
+.header-row>div{flex-wrap:nowrap;flex-shrink:0}
+.bottom-tab-bar{display:flex}
+.bottom-tab-bar{
+    flex-wrap:nowrap;
+    height: var(--tabbar-h);
+    max-height: var(--tabbar-h);
+    overflow:hidden;
+    transform: translateZ(0);
+    will-change: transform;
+    contain: layout paint;
+  }
+.p-rating{gap:0;padding:0}
+.p-rating button{font-size:14px;padding:2px;min-width:20px;min-height:24px;touch-action:manipulation}
+:root{ --player-dock-h: 96px; --q-head-h: 40px; --q-slide-h: 72px; }
+.player-bar.minimized{
+    left:10px; right:10px; top:auto; width:auto; max-width:none;
+    height: var(--player-dock-h); min-height: var(--player-dock-h); max-height: var(--player-dock-h);
+    bottom: calc(var(--player-dock-bottom) + env(safe-area-inset-bottom, 0px));
+    padding:6px 10px 8px; overflow:visible;
+    display:grid; align-items:center; justify-items:stretch; gap:0;
+    grid-template-columns: repeat(5, minmax(0,1fr));
+    grid-template-rows: 20px 22px 38px;
+    grid-template-areas: none;
+    transform:translateY(0);
+    border-radius: var(--radius);
+    /* Relief: a lit top edge, a shaded bottom edge, an inner shadow and a dark keyline all round, so the frame stands
+       off the page instead of melting into it. */
+    background:
+      linear-gradient(180deg, rgba(255,238,210,0.13), rgba(0,0,0,0.22)),
+      var(--glass-fill-2);
+    border:1px solid rgba(255,238,210,0.30);
+    border-bottom-color: rgba(0,0,0,0.75);
+    border-right-color: rgba(255,238,210,0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255,238,210,0.34),
+      inset 1px 0 0 rgba(255,238,210,0.14),
+      inset 0 -2px 6px rgba(0,0,0,0.55),
+      0 0 0 1px rgba(0,0,0,0.72),
+      0 10px 24px rgba(0,0,0,0.60),
+      0 2px 5px rgba(0,0,0,0.50);
+  }
+.player-bar.minimized:not(.show){ transform:translateY(140%); }
+.player-bar.minimized::before{ /* playback progress: a faint track with an amber fill, along the bottom edge */
+    content:''; position:absolute; left:10px; right:10px; bottom:3px; z-index:2; height:2px; border-radius:1px; pointer-events:none;
+    background: linear-gradient(90deg, var(--amber) var(--mini-progress,0%), rgba(255,238,210,0.16) var(--mini-progress,0%));
+    box-shadow: 0 0 6px rgba(232,163,61,0.35);
+  }
+.queue-tray-tab{
+    display:flex; align-items:flex-start; justify-content:center; position:absolute; left:50%; top:-16px; z-index:3;
+    transform:translateX(-50%); width:58px; height:16px; padding:1px 0 0; cursor:pointer; touch-action:manipulation;
+    color:var(--text-dim); background:#2c2721;
+    border:1px solid rgba(255,238,210,0.30); border-bottom:0; border-radius:10px 10px 0 0;
+    box-shadow: inset 0 1px 0 rgba(255,238,210,0.34), 0 -3px 8px rgba(0,0,0,0.45);
+  }
+.queue-tray-tab:hover{ color:var(--text); }
+.queue-tray-tab:focus-visible{ outline:2px solid var(--amber); outline-offset:1px; }
+.queue-tray-tab svg{ display:block; transition: transform var(--dur-fast); }
+.queue-tray:not(.is-shown) .queue-tray-tab svg{ transform:rotate(180deg); }
+.queue-tray{
+    --tray-avail: calc(100dvh - var(--player-dock-bottom) - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px) - 28px);
+    position:fixed; left:10px; right:10px; z-index:var(--z-player);
+    bottom: calc(var(--player-dock-bottom) + env(safe-area-inset-bottom, 0px));
+    max-height: var(--tray-avail);
+    display:flex; flex-direction:column;
+  }
+.queue-tray.has-up-open{ height: var(--tray-avail); }
+.queue-tray.is-opening .q-panel:not(.is-pinned):not(.q-panel--player){ animation: panel-in .26s cubic-bezier(.2,.8,.2,1) backwards; }
+.queue-tray.is-closing .q-panel:not(.is-pinned):not(.q-panel--player){ animation: panel-out .2s cubic-bezier(.4,0,.8,.4) forwards; }
+.queue-tray.is-closing.to-min .q-panel.is-pinned:not(.q-panel--player){ animation: panel-out .2s cubic-bezier(.4,0,.8,.4) forwards; }
+.queue-tray-tab{ transition: opacity .25s ease, transform .25s ease; }
+.queue-tray.is-idle .queue-tray-tab{ opacity:.55; }
+.queue-tray:not(.is-open) .q-panel[data-panel="now"] .queue-art.is-collapsed .q-panel-head{ display:none; }
+.queue-tray.has-pinned:not(.is-open) .q-panel-grip,
+  .queue-tray.has-pinned:not(.is-open) .q-panel-pin{ display:none; }
+.queue-tray:not(.is-open) .queue-art.is-collapsed .queue-art-expand{ display:inline-flex; }
+}
+/* shared by the phone drawer and the desktop Queue column (scoped to .queue-tray; :where() keeps the specificity the rules had inside the phone media query) */
+:where(.queue-tray) .player-bar.minimized:not(.no-art) .p-backdrop-img{ opacity:0.32; }
+:where(.queue-tray) .player-bar.minimized .p-backdrop::after{ background: linear-gradient(180deg, rgba(14,12,9,0.62), rgba(14,12,9,0.80)); }
+:where(.queue-tray) .player-bar.minimized .p-art{ display:none; }
+:where(.queue-tray) .player-bar.minimized .p-mini-actions{
+    display:flex; position:relative; z-index:3; grid-row:1; grid-column:4 / 6; justify-self:end; align-self:stretch;
+    align-items:center; gap:2px; margin:0;
+  }
+:where(.queue-tray) .player-bar.minimized .p-mini-actions .p-mini-more, :where(.queue-tray) .player-bar.minimized .p-mini-actions .p-mini-next{ display:none; }
+:where(.queue-tray) .player-bar.minimized .p-mini-rating{ display:flex; align-items:center; align-self:stretch; }
+:where(.queue-tray) .player-bar.minimized .p-mini-rating-btn{ height:20px; padding:0 4px; text-shadow:0 1px 3px rgba(0,0,0,0.9); }
+:where(.queue-tray) .player-bar.minimized .p-mini-rating-btn .p-rating-summary{ font-size:var(--fs-sm); color:var(--text); }
+:where(.queue-tray) .player-bar.minimized .p-mini-favorite{ width:24px; height:20px; }
+:where(.queue-tray) .player-bar.minimized .p-mini-favorite svg{ width:16px; height:16px; }
+:where(.queue-tray) .player-bar.minimized .p-mini-rating-pop{
+    position:absolute; right:0; top:-4px; height:28px; padding:0 8px; border-radius: var(--radius);
+    background: #2c2721; box-shadow: 0 2px 10px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,238,210,0.14);
+  }
+:where(.queue-tray) .player-bar.minimized .p-mini-rating-pop .p-rating button{ font-size:18px; padding:0 2px; min-width:26px; min-height:26px; }
+:where(.queue-tray) .player-bar.minimized .p-dock-btn{
+    display:inline-flex; align-items:center; justify-content:center; justify-self:center;
+    grid-row:3; width:100%; max-width:36px; height:34px; padding:0; position:relative; color:var(--text-dim);
+  }
+:where(.queue-tray) .player-bar.minimized .p-dock-btn svg{ width:18px; height:18px; }
+:where(.queue-tray) .player-bar.minimized .p-dock-btn:hover:not(:disabled){ color:var(--amber); }
+:where(.queue-tray) .player-bar.minimized .p-dock-btn.p-dock-prev{ grid-column:2; }
+:where(.queue-tray) .player-bar.minimized .p-mini-playpause{ grid-row:3; grid-column:3; justify-self:center; align-self:center; width:40px; height:38px; margin:0; }
+:where(.queue-tray) .player-bar.minimized .p-dock-btn.p-dock-next{ grid-column:4; }
+:where(.queue-tray) .player-bar.minimized .p-dock-btn.p-dock-details{ grid-column:5; font-size:18px; }
+.queue-tray-stack{
+    display:flex; flex-direction:column; flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    border-radius: var(--radius);
+    background:#2c2721;                                   /* lighter than the page (#171512) and its cards (#201d19) */
+    border:1px solid rgba(255,238,210,0.34); border-bottom-color: rgba(0,0,0,0.75);
+    box-shadow:
+      inset 0 1px 0 rgba(255,238,210,0.34),
+      inset 1px 0 0 rgba(255,238,210,0.14),
+      0 0 0 1px rgba(0,0,0,0.80),
+      0 10px 24px rgba(0,0,0,0.60),
+      0 -10px 30px rgba(0,0,0,0.45);
+  }
+.queue-tray-stack.is-reordering{ user-select:none; touch-action:none; }
+/* idle (the player folded to its card and progress line): the phone drawer and the desktop floating player */
+.queue-tray.is-idle .player-bar.minimized{
+height:calc(var(--player-dock-h) - 39px); min-height:calc(var(--player-dock-h) - 39px); max-height:calc(var(--player-dock-h) - 39px);
+grid-template-rows:76px 0px;
+  }
+.queue-tray.is-idle .p-dock-controls{ opacity:0; visibility:hidden; overflow:hidden; pointer-events:none; }
+.queue-tray .q-panel[hidden]{ display:none !important; }
+.queue-tray .q-panel.is-last{ border-bottom:0; }
+.queue-tray .q-panel--player{ flex:0 0 auto; background:#231f1a; }
+.queue-tray .player-bar, .queue-tray .player-bar.minimized, .queue-tray .player-bar.minimized:not(.show){
+    position:relative; left:auto; right:auto; top:auto; bottom:auto; width:auto; max-width:none;
+    transform:none !important; border:0; border-radius:0; box-shadow:none; background:transparent;
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+body:not(.player-visible) .queue-tray .q-panel--player{ display:none; }
+.queue-tray .player-bar.minimized{ transition: height .28s ease, min-height .28s ease, max-height .28s ease, grid-template-rows .28s ease; }
+.queue-tray .p-dock-controls{ transition: opacity .2s ease; }
+@media (prefers-reduced-motion: reduce){
+    .queue-tray-tab, .queue-tray .player-bar.minimized, .queue-tray .p-dock-controls{ transition:none; }
+  }
+.queue-tray .q-panel{ flex:0 0 auto; position:relative; background:transparent; border-bottom:1px solid rgba(255,238,210,0.12); }
+.queue-tray .q-panel.is-shifting{ transition: transform .18s ease; }
+.queue-tray .q-panel.is-dragging{ z-index:3; background:#352f27; box-shadow:0 8px 24px rgba(0,0,0,0.6), 0 0 0 1px rgba(232,163,61,0.45); }
+.queue-tray .q-panel--up{ flex:1 1 auto; min-height:calc(var(--q-head-h) + 56px); display:flex; flex-direction:column; overflow:hidden; }
+.queue-tray .q-panel--up.is-collapsed{ flex:0 0 auto; min-height:var(--q-head-h); }
+.queue-tray .q-panel--up .queue-scroll{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+.queue-tray .q-panel--up.is-collapsed .queue-scroll{ display:none; }
+.queue-up-peek{ display:none; flex:none; }
+.queue-tray .q-panel--up.is-collapsed .queue-up-peek:not(:empty){ display:block; }
+.queue-up-peek .queue-row{ border-bottom:0; }
+.queue-up-peek .queue-row-number{ display:none; }
+.queue-tray .q-panel-head{
+    display:flex; align-items:center; gap:2px; min-width:0; height:var(--q-head-h); min-height:var(--q-head-h);
+    padding:0 var(--space-4) 0 var(--space-1); user-select:none; -webkit-user-select:none;
+    background: linear-gradient(180deg, rgba(255,238,210,0.07), rgba(255,238,210,0.02));
+  }
+.queue-tray .queue-art .q-panel-head{ padding:0 var(--space-4) 0 var(--space-1); }
+.queue-tray .q-panel-head .queue-stats-toggle, .queue-tray .q-panel-head .queue-up-toggle, .queue-tray .q-panel-head .queue-art-toggle{
+    flex:0 1 auto; min-width:0; width:auto; min-height:28px; padding:0 var(--space-2) 0 0; gap:var(--space-2);   /* only the chevron and the caption fold the panel, not the empty rest of the header */
+    display:flex; align-items:center; background:none; border:0; color:var(--text-dim); font:inherit; text-align:left; cursor:pointer;
+  }
+.queue-tray .queue-art-summary{ cursor:pointer; flex:0 1 auto; }
+.queue-tray .q-panel-head .queue-art-toggle:hover, .queue-tray .q-panel-head .queue-up-toggle:hover{ color:var(--text); }
+.q-panel-grip{
+    flex:none; width:22px; height:32px; padding:0; border:0; background:none; color:var(--text-dim);
+    display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none;
+  }
+.q-panel-grip svg{ width:14px; height:14px; }
+.q-panel-grip:hover, .q-panel.is-dragging .q-panel-grip{ color:var(--amber); }
+.q-panel-pin{
+    flex:none; width:24px; height:32px; padding:0; border:0; background:none; color:var(--text-dim); opacity:.75;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; touch-action:manipulation;
+  }
+.q-panel-pin svg{ width:14px; height:14px; transform:rotate(35deg); transition: transform var(--dur-fast); }
+.q-panel-pin:hover{ color:var(--text); opacity:1; }
+.q-panel-pin.is-pinned{ color:var(--amber); opacity:1; }
+.q-panel-pin.is-pinned svg{ transform:none; }
+.q-panel-pin:focus-visible{ outline:2px solid var(--amber); outline-offset:-2px; }
+.queue-tray .queue-stats, .queue-tray .queue-art, .queue-tray .queue-art.is-collapsed{
+    border:0; border-radius:0; background:transparent; box-shadow:none; position:relative; top:auto; padding:0; gap:0;
+  }
+.queue-tray .queue-stats-body{ padding: var(--space-2) var(--space-4) var(--space-3); }
+.queue-tray .queue-art-summary, .queue-tray .queue-art-caption, .queue-tray .queue-art-dots{ display:none; }
+.queue-tray .queue-art-banner, .queue-tray .queue-art-logo{ display:none !important; }
+.queue-tray .queue-art.is-collapsed .queue-art-kicker{ display:inline; }
+.queue-tray .queue-art-kicker{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.queue-tray .queue-art-kicker-value{ text-transform:none; letter-spacing:0.02em; color:var(--text); }
+.queue-tray .queue-art-toggle{ min-width:0; }
+.queue-tray .queue-art-bg{ top:var(--q-head-h); }
+.queue-tray .queue-art-body{ padding: 6px 8px 8px; }
+.queue-tray .queue-art-stage{ width:100%; max-width:none; margin:0; }
+.queue-tray .queue-art-frame{ cursor:default; padding:6px; }
+.queue-tray .queue-art-genres{ margin-top: var(--space-2); }
+.queue-tray .q-panel--genres{ display:flex; align-items:center; padding:2px 0; }
+.queue-tray .q-panel--genres.is-empty{ display:none !important; }
+.queue-tray .q-panel--genres .queue-art-genres{ flex:1 1 auto; min-width:0; display:flex; justify-content:center; padding:0 4px; }
+.queue-tray .queue-art-genres[hidden]{ display:none; }
+.queue-tray .queue-art.is-collapsed .queue-art-frame{
+    aspect-ratio:auto; height:var(--q-slide-h); padding:0; border:0; background:none; box-shadow:none; border-radius:0;
+  }
+.queue-tray .queue-art.is-collapsed .queue-art-mat{ border-radius: var(--radius-md, 6px); }
+.queue-art-expand{ display:none; position:absolute; top:4px; left:4px; z-index:5; width:26px; height:26px; padding:0; align-items:center; justify-content:center;
+    border:0; border-radius:50%; background:rgba(0,0,0,.45); color:var(--text); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.queue-art-artistname{
+    position:absolute; inset:0; z-index:2; display:block; padding:0 14px; text-align:center; pointer-events:none;
+    line-height:var(--q-slide-h); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    font-family:var(--font-mono); font-size:var(--fs-md); font-weight:400; color:var(--text); text-shadow:0 1px 3px rgba(0,0,0,0.8);
+  }
+.queue-art-artistname[hidden]{ display:none; }
+.queue-tray .queue-art.is-collapsed .queue-art-body{ padding: 6px 8px 8px; }
+.queue-up-title{ font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing:0.08em; text-transform:uppercase; }
+.queue-up-chevron{ display:inline-flex; transition: transform var(--dur-fast); }
+.q-panel--up.is-collapsed .queue-up-chevron{ transform: rotate(-90deg); }
+.queue-tray .queue-head-actions{ display:flex; align-items:center; gap:0; flex:none; margin-left:auto; }
+.queue-tray .queue-head-actions .ui-icon-btn{
+    --btn-bg:transparent; --btn-border:transparent; --btn-hover-bg:transparent; --btn-hover-border:transparent; --btn-fg:var(--text-dim);
+    width:32px; height:32px;
+  }
+.queue-tray .queue-head-actions .ui-icon-btn svg{ width:16px; height:16px; }
+.queue-tray .queue-head-actions .ui-icon-btn:disabled{ opacity:0.35; }
+.queue-tray .queue-head-actions .ui-icon-btn.is-active, .queue-tray .queue-head-actions .queue-dj-btn.is-active{
+    --btn-bg:transparent; --btn-border:transparent; --btn-hover-bg:transparent; --btn-hover-border:transparent;
+    --btn-fg:var(--amber); color:var(--amber); border-color:transparent;
+  }
+.queue-repeat-btn.is-repeat-one::after{ content:'1'; font-size:var(--fs-2xs); position:absolute; transform:translate(7px,-7px); }
+.queue-tray .q-panel--up .queue-row:first-child{ border-top:0; }
+@keyframes panel-in{ from{ transform:translateY(16px); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes panel-out{ from{ transform:none; opacity:1; } to{ transform:translateY(16px); opacity:0; } }
+@media (prefers-reduced-motion: reduce){
+    .queue-tray .q-panel{ animation:none !important; }
+    .queue-tray .q-panel.is-shifting{ transition:none; }
+  }
+
+
+/* ==========================================================================
+   Page scaffold — every section's content area is built from these (GM.ui.page).
+     .page > .page-head (title + actions)? · .page-toolbar? · .page-body
+   The Genre Manager has no .page-head (the app header carries its title) but uses
+   .page-toolbar for its filter row.
+   ========================================================================== */
+
+.page{ display:flex; flex-direction:column; min-width:0; }
+
+.page-head{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: var(--space-3);
+  padding: var(--space-5) var(--page-pad) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--panel), var(--bg));
+}
+
+.page-title{
+  font-family: var(--font-display); font-weight:700; font-size: var(--fs-2xl);
+  text-transform:uppercase; letter-spacing:0.03em; line-height:1.2;
+}
+
+.page-subtitle{ color: var(--text-dim); font-size: var(--fs-md); margin-top:2px; }
+
+.page-actions{ display:flex; align-items:center; gap: var(--space-2); flex-wrap:wrap; }
+
+.page-toolbar{
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+  padding: var(--space-4) var(--page-pad);
+  border-bottom: 1px solid rgba(255,238,210,0.08);
+  background: linear-gradient(180deg, rgba(255,238,210,0.05), rgba(255,238,210,0.01)), var(--glass-fill-1);
+  box-shadow: 0 1px 0 rgba(255,238,210,0.05) inset;
+}
+
+.page-body{ padding: var(--space-5) var(--page-pad) var(--space-8); min-width:0; }
+
+.page-body--flush{ padding:0; }
+
+@media (max-width: 700px){
+  .page-head{ padding: var(--space-4) var(--page-pad) var(--space-3); }
+  .page-toolbar{ padding: var(--space-3) var(--page-pad); gap: var(--space-2); }
+}
+
+/* Developer link in the nav tray (Style guide) */
+
+.nav-item-dev{ margin-top: var(--space-3); border-top: 1px solid var(--line); color: var(--text-dim); }
+
+@media (max-width: 700px){
+  .nav-tray-toggle{ display:none; }
+  /* the bottom tab bar replaces the tray on mobile */
+  .p-close{ display:none; }
+  /* the minimized pill / collapse button cover it on mobile */
+}
+
+/* Desktop: the app header stays pinned so its buttons (reload, rules, settings, nav) are always reachable.
+   On a phone the header scrolls away to save room and only the filter toolbar sticks (see genres.css).
+   --header-h is measured in init.js; the toolbar and the table header sit below it. */
+@media (min-width: 701px){
+  header{ position:sticky; top:0; z-index: var(--z-header); }
+}
+
+/* ==========================================================================
+   Detail screens (GM.detail — static/js/shared/detail.js). One shell for every object kind
+   (album now; track / artist / genre later), styled like the Now Playing sheet: dark frosted scrim with a
+   warm glow at the top, the cover blooming through (.detail-backdrop), a framed cover, centred mono kicker,
+   and glass cards for the content.
+     .detail-screen > .detail-backdrop + .detail-head + .detail-body > .detail-hero > .detail-art + .detail-info
+   Desktop: art on the left, as large as fits, sticky while the right column scrolls. Phone: art fills the
+   width, everything stacks under it. Sits UNDER the player and tab bar (--z-detail); detail.js measures
+   what covers the bottom and sets --detail-bottom-inset so the last rows scroll clear of them.
+   ========================================================================== */
+
+.detail-screen{
+  display:none; position:fixed; inset:0; z-index: var(--z-detail);
+  flex-direction:column; isolation:isolate; overflow:hidden;
+  background:
+    radial-gradient(120% 55% at 50% 0%, rgba(232,163,61,0.16), transparent 62%),
+    linear-gradient(180deg, rgba(26,22,18,0.96), rgba(14,12,9,0.99)), var(--bg);
+}
+.detail-screen.show{ display:flex; }
+/* App logo in the upper-left closes the active details screen. */
+.detail-logo-close{
+  display:flex; align-items:center; justify-content:center; flex:0 0 34px; width:34px; height:34px;
+  padding:0; border:0; border-radius:0; background:none; box-shadow:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.detail-logo-close:hover, .detail-logo-close:active{ background:none; box-shadow:none; }   /* just the app's logo: no button face */
+.detail-logo-close:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; border-radius:4px; }
+.detail-logo-close img{ display:block; width:100%; height:100%; object-fit:contain; }
+@keyframes detail-rise{ from{ transform:translateY(34%); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes detail-sink{ from{ transform:none; opacity:1; } to{ transform:translateY(34%); opacity:0; } }
+@media (prefers-reduced-motion: reduce){
+  .detail-screen.show, .detail-screen.show.is-leaving{ animation:none; }
+  .detail-close .detail-close-chev{ transition:none; }
+}
+.no-transparency .detail-screen{ background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+
+.detail-backdrop{ position:absolute; inset:0; overflow:hidden; z-index:-1; pointer-events:none; }
+.detail-backdrop-img{
+  position:absolute; inset:-15%;
+  background: var(--detail-art, none) center / cover no-repeat;
+  filter: blur(50px) saturate(1.8);
+  opacity:0; transition: opacity .6s ease;
+}
+.detail-backdrop.has-art .detail-backdrop-img{ opacity:0.55; }
+.detail-backdrop::after{ content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(20,17,13,0.08), rgba(20,17,13,0.55)); }
+.no-transparency .detail-backdrop{ display:none; }
+
+.detail-head{
+  background: var(--panel);   /* the panel colour, untouched by the artwork bloom behind the rest of the screen */
+  display:flex; align-items:center; justify-content:space-between; gap: var(--space-3); flex-shrink:0;
+  padding: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--page-pad) var(--space-2);
+}
+.detail-kicker{
+  flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-align:center; font-family: var(--font-mono); font-size: var(--fs-md); line-height:34px;   /* the logo's height: both centre on the header's midline */
+  letter-spacing:0.08em; text-transform:uppercase; color: var(--text-dim);
+}
+.detail-kicker-text{ display:inline-block; }
+.detail-kicker{ text-transform:none; }                       /* only the label is capitals */
+.detail-kicker-label{ text-transform:uppercase; letter-spacing:0.08em; }
+.detail-kicker-title{ letter-spacing:0.02em; }
+.detail-kicker.is-marquee{ text-align:left; }
+.detail-kicker.is-marquee .detail-kicker-text{ animation: queue-marq var(--marq-s, 10s) ease-in-out infinite alternate; }   /* too long to fit: it slides so it can be read */
+@media (prefers-reduced-motion: reduce){ .detail-kicker.is-marquee .detail-kicker-text{ animation:none; } }
+
+.detail-body{ flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+/* Scrollable runway under the content: at least the measured height of the player dock + tab bar, never less
+   than a CSS estimate of them (tab bar + its inset + the dock itself), so the last track is always reachable. */
+.detail-bottom-spacer{ flex:none; height: max(var(--detail-bottom-inset, 0px), calc(var(--player-dock-bottom) + max(var(--player-dock-h), var(--player-stack-h, 0px)) + 28px)); }
+.detail-status{ padding: var(--space-8) var(--page-pad); color: var(--text-dim); text-align:center; }
+
+/* Desktop hero: LEFT column (.detail-side) = cover, heart + rating, genre pills, buttons (+ similar artists);
+   RIGHT column (.detail-info) = title, subtitle, facts, then the content blocks. The cover is sized so the whole
+   left column fits the window without scrolling the page. */
+.detail-hero{
+  --detail-cover: min(44vw, 560px, max(220px, calc(100vh - 340px)));
+  display:grid; align-items:start; gap: var(--space-8);
+  grid-template-columns: var(--detail-cover) minmax(0, 1fr);
+  padding: var(--space-4) var(--page-pad) var(--space-6);
+  max-width: 1400px; margin: 0 auto;
+}
+.detail-side{ min-width:0; display:flex; flex-direction:column; gap: var(--space-3); }
+
+.detail-art{
+  width:100%; aspect-ratio:1; overflow:hidden;
+  border-radius: var(--radius); background: var(--panel);
+  border:1px solid rgba(255,238,210,0.16);
+  box-shadow: 0 30px 60px -12px rgba(0,0,0,0.70), 0 0 70px rgba(232,163,61,0.16);
+  display:flex; align-items:center; justify-content:center;
+}
+.detail-art{ user-select:none; }
+ .detail-art{ position:relative; }
+/* The play/action group lives over the centre of the artwork and only appears on hover or touch reveal. */
+.detail-art > .detail-actions{
+  position:absolute; z-index:5; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:max-content; max-width:calc(100% - 20px); justify-content:center; align-items:center;
+  padding:0; border:0; border-radius:0; background:none;   /* no tray behind the buttons: they sit straight on the picture */
+  opacity:0; visibility:hidden; pointer-events:none; transition:opacity .18s ease, visibility .18s ease;
+}
+:is(.detail-art:hover, .detail-art:focus-within, .detail-art.is-revealed) > .detail-actions{
+  opacity:1; visibility:visible; pointer-events:auto;
+}
+.detail-art.sheet-open > .detail-actions{ opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+.detail-art > .detail-actions .detail-tray{ min-width:min(330px, calc(100vw - 72px)); }
+.detail-art > .detail-actions .detail-tray-side{ flex:0 1 auto; }
+.detail-art > .detail-actions .detail-tray-play{ flex:none; }
+.detail-section-title--toggle{ align-items:center; }
+.detail-section-count{ margin-left:auto; padding-left:12px; color:var(--text-dim); font-size:var(--fs-2xs); font-family:var(--font-mono); letter-spacing:0.02em; text-transform:none; white-space:nowrap; }
+
+/* ---- Artist details: one centred column (detail.js m.layout === 'stack') ----
+   Top to bottom: picture (logo bottom left, flag bottom right, quill top left on hover, heart / stars top right),
+   location line, play tray, genres, counter, albums, pictures, similar artists. */
+.detail-hero--stack{ display:block; max-width:760px; }
+.detail-stack{ display:flex; flex-direction:column; align-items:center; gap: var(--space-3); text-align:center; min-width:0; }
+.detail-stack > *{ max-width:100%; }
+.detail-stack .detail-title{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path: inset(50%); white-space:nowrap; }   /* the header and the picture carry the name; kept for screen readers */
+.detail-stack .detail-art{ width:min(100%, 460px); }
+.detail-stack .detail-art > .detail-actions{ width:max-content; }
+.detail-stack .detail-location, .detail-stack .detail-subtitle{
+  margin:0; font-family: var(--font-mono); font-size: var(--fs-md); letter-spacing:0.04em; color: var(--text); text-align:center;
+}
+.detail-stack .detail-subtitle{ color: var(--text-dim); }
+.detail-stack .detail-section{ width:100%; text-align:left; }
+.detail-stack .detail-genres-section .detail-chips{ justify-content:center; }
+@media (max-width: 700px){
+  .detail-screen:has(.detail-hero--stack) .detail-head{ padding: calc(10px + env(safe-area-inset-top, 0px)) 6px 10px; }   /* equal room above and below: logo and caption sit mid-header */
+  .detail-hero--stack{ padding: var(--space-2) 6px var(--space-3); max-width:none; }
+  .detail-stack{ gap: var(--space-2); }
+  .detail-stack > *:not(.detail-art){ padding-left:0; padding-right:0; box-sizing:border-box; width:100%; }
+  .detail-stack .detail-art{ width:100%; max-width:none; border-radius:var(--radius); }
+  .detail-stack .detail-albums-section .album-grid{ grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}
+
+/* Bottom of the artist picture: the logo (or the name) at the left, as tall as the flag at the right. */
+.detail-frame-scrim{ position:absolute; left:0; right:0; bottom:0; height:38%; z-index:1; pointer-events:none; background: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0)); }
+.detail-frame-logo, .detail-frame-name{ position:absolute; left:10px; bottom:10px; z-index:3; height:30px; max-width:58%; pointer-events:none; }
+.detail-frame-logo{ height: var(--logo-h, 30px); max-height:30%; width:auto; object-fit:contain; object-position:left bottom; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.8)); }
+.detail-frame-name{ display:flex; align-items:flex-end; font-family: var(--font-display); font-weight:700; font-size:22px; line-height:1; color:#fff; text-shadow: 0 1px 6px rgba(0,0,0,0.85); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* On the picture: the ink-and-quill button top left (hover / tap / open only), the flag bottom right (artist), and the
+   text sheet (biography, album description) between. */
+.detail-quill{
+  position:absolute; top:8px; left:8px; z-index:4; width:36px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid rgba(255,255,255,0.28); border-radius:50%; background: rgba(10,9,7,0.7); color:#fff; cursor:pointer;
+  opacity:0; pointer-events:none; transition: opacity var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+:is(.detail-art:hover, .detail-art:focus-within, .detail-art.is-revealed, .detail-art.sheet-open) .detail-quill{ opacity:1; pointer-events:auto; }
+.detail-quill:hover{ border-color: var(--amber); }
+.detail-quill.is-on{ background: var(--amber); color:#1a1308; border-color: var(--amber); }
+.detail-quill:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+.detail-flag{ position:absolute; right:10px; bottom:10px; z-index:3; width:40px; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:0; box-shadow: 0 2px 8px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.35); pointer-events:none; }
+/* Dark and blurred behind the text so it reads on any picture; scrolls by hand, no bar. */
+.detail-sheet{
+  position:absolute; inset:0; z-index:2; overflow-y:auto; padding:80px 20px 24px; text-align:justify; hyphens:auto; -webkit-hyphens:auto;   /* top room: the stars and the heart sit over the text's right corner on hover */
+  background: rgba(0,0,0,0.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color:#fff;
+  scrollbar-width:none; -ms-overflow-style:none; overscroll-behavior:contain;
+}
+.detail-sheet::-webkit-scrollbar{ display:none; }
+.detail-sheet[hidden]{ display:none; }
+.detail-sheet-text{ margin:0; text-align:justify; white-space:pre-line; font-size: var(--fs-md); line-height:1.6; color:#fff; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
+/* The cover dims on hover to show the stars; the open sheet must not be dimmed with it. */
+.detail-art.sheet-open .art-ovl-dim{ opacity:0 !important; }
+/* A dark corner under the heart / stars / rating pill so they read on any cover (as on the Albums tab's cards). */
+.art-ovl:has(.art-ovl-rating-summary)::before, .art-ovl:has(.art-ovl-fav.is-active)::before{
+  content:""; position:absolute; top:0; right:0; width:70%; height:55%; pointer-events:none;
+  background: linear-gradient(225deg, rgba(0,0,0,0.6), rgba(0,0,0,0) 62%);
+}
+/* Heart + stars on the cover, top right: the album cards' layout (views/albums.css), sized for a big cover (detail.js::artControls).
+   Not hovered: rating summary, with the heart to its left when favorited. Hovered (or tapped, on touch): the cover dims,
+   stars on row 1, heart on row 2. The controls are inert until then, except a favorited heart. */
+.art-ovl{ position:absolute; inset:0; z-index:3; pointer-events:none; }
+.art-ovl-dim{ position:absolute; inset:0; background: var(--card-dim); opacity:0; transition: opacity var(--dur-fast) ease; }
+:is(.detail-art:hover, .detail-art.is-revealed) .art-ovl-dim{ opacity:1; }
+.art-ovl-summary{ display:contents; }
+.art-ovl .art-ovl-rating-summary{ position:absolute; top:8px; right:8px; height:28px; padding:0 8px 0 7px; border-radius:14px; font-size: var(--fs-md); pointer-events:none; transition: opacity var(--dur-fast) ease; }
+.art-ovl .art-ovl-rating-summary .p-rating-summary-star{ width:14px; height:14px; }
+:is(.detail-art:hover, .detail-art.is-revealed) .art-ovl-rating-summary{ opacity:0; }
+.art-ovl .p-rating{ position:absolute; top:8px; right:8px; height:32px; display:inline-flex; align-items:center; padding:0; opacity:0; pointer-events:none; transition: opacity var(--dur-fast) ease; }
+.art-ovl .p-rating button{
+  font-size:22px; padding:1px 3px; min-width:30px; min-height:32px; color:#fff;
+  text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 0 3px rgba(0,0,0,0.9);
+}
+.art-ovl .p-rating button.is-rated{ color: var(--amber); }
+.art-ovl .p-rating[data-hover-count="1"] button:nth-child(n+2),
+.art-ovl .p-rating[data-hover-count="2"] button:nth-child(n+3),
+.art-ovl .p-rating[data-hover-count="3"] button:nth-child(n+4),
+.art-ovl .p-rating[data-hover-count="4"] button:nth-child(n+5),
+.art-ovl .p-rating[data-hover-count="5"] button:nth-child(n+6){ color:#fff; }
+:is(.detail-art:hover, .detail-art.is-revealed) .art-ovl .p-rating{ opacity:1; pointer-events:auto; }
+.art-ovl .art-ovl-fav{
+  position:absolute; top:8px; right:8px; width:32px; height:28px; padding:0; display:inline-flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transition: color var(--dur-fast) ease, opacity var(--dur-fast) ease;
+}
+.art-ovl .art-ovl-fav svg{ width:22px; height:22px; display:block; filter: drop-shadow(0 0 2px rgba(0,0,0,0.9)); }
+.art-ovl .art-ovl-fav.is-active{ opacity:1; pointer-events:auto; }
+.detail-art:not(:hover):not(.is-revealed) .art-ovl.has-rating .art-ovl-fav{ right: calc(8px + 46px + 4px); }   /* the summary pill is about 46px wide */
+:is(.detail-art:hover, .detail-art.is-revealed) .art-ovl .art-ovl-fav{ top:44px; opacity:1; pointer-events:auto; }
+.detail-art-img{ width:100%; height:100%; object-fit:cover; display:block; -webkit-user-drag:none; }
+.detail-art-fallback{ display:none; font-size:96px; color: var(--text-dim); }
+.detail-hero.no-art .detail-art-fallback{ display:block; }
+
+.detail-info{ min-width:0; display:flex; flex-direction:column; gap: var(--space-4); }
+.detail-title{
+  margin:0; font-family: var(--font-display); font-weight:700; line-height:1.05;
+  font-size: 40px; overflow-wrap:anywhere;
+}
+/* Artist and album captions: the app's mono, plain text colour (no amber / green); links underline on hover. */
+.detail-subtitle{ font-family: var(--font-mono); font-size: var(--fs-lg); color: var(--text); margin-top:-6px; }
+.detail-subtitle .entity-link{ color: inherit; font-family: inherit; }
+.detail-subtitle .entity-link:hover{ text-decoration:underline; }
+.detail-title--album{ color: var(--green); }              /* "Thriller (1983)": album = green */
+.detail-subtitle--meta{ font-size: var(--fs-base); margin-top:-10px; }   /* the album's label, one line under the artist and year */
+
+.detail-annot{ display:flex; align-items:center; gap: var(--space-4); flex-wrap:wrap; }
+.detail-screen .p-rating-summary{ background:none; padding:0 2px; font-size: var(--fs-base); }   /* "4★" sits straight on the glass */
+.detail-screen .p-rating-summary-star{ width:14px; height:14px; }
+.detail-rating .p-rating button{ font-size:24px; min-width:34px; min-height:34px; }   /* header setter: big, easy to hit */
+.detail-fav{ width:38px; height:38px; }
+.detail-fav svg{ width:24px; height:24px; }
+
+.detail-chips{ display:flex; flex-wrap:wrap; gap: var(--space-2); }
+.detail-actions{ display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-2); }
+.detail-side-section{ margin-top: var(--space-2); }
+.detail-action{ display:inline-flex; align-items:center; justify-content:center; } /* glyph-only small icon buttons, same as the player's transport */
+.detail-action svg{ display:block; }
+
+/* Glass card: the same raised-object treatment as the Now Playing transport card. */
+.detail-facts, .detail-tracks{
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,238,210,0.09), rgba(255,238,210,0.02)), var(--glass-fill-1);
+  border:1px solid rgba(255,238,210,0.13);
+  box-shadow: var(--elev-1);
+  -webkit-backdrop-filter: var(--glass-blur-1); backdrop-filter: var(--glass-blur-1);
+}
+.detail-facts{
+  margin:0; padding: var(--space-3) var(--space-4);
+  display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-3) var(--space-5);
+}
+.detail-facts dt{ font-size: var(--fs-2xs); text-transform:uppercase; letter-spacing:0.08em; font-family: var(--font-mono); color: var(--text-dim); }
+.detail-facts dd{ margin:2px 0 0; font-size: var(--fs-base); }
+
+.detail-section-title{
+  margin:0 0 var(--space-2); font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight:400;
+  letter-spacing:0.08em; text-transform:uppercase; color: var(--text-dim);
+}
+
+/* Album details, desktop: the same one centred column as the artist screen and the phone (detail.js stack layout). The artist
+   and label captions sit under the cover like the phone's, the title is the header's, and the whole track list shows (the page
+   scrolls, the list does not). */
+.detail-hero--album.detail-hero--stack .detail-subtitle{ color: var(--text); }
+.detail-hero--album.detail-hero--stack .detail-subtitle--meta{ font-size: var(--fs-xs); color: var(--text-dim); margin-top: calc(var(--space-2) * -1); }
+.detail-hero--stack .detail-tracks{ max-height:none; overflow:visible; }
+
+/* Album track list (unnumbered; play button, title, heart, stars) */
+.detail-tracks{ display:flex; flex-direction:column; padding: var(--space-1) 0; }
+/* Desktop: the album's track list has a fixed height (bottom edge near the cover's) and scrolls inside itself. */
+@media (min-width: 701px){
+  .detail-tracks{ max-height: max(220px, calc(var(--detail-cover) - 150px)); overflow-y:auto; overscroll-behavior:contain; }
+}
+.detail-disc{ padding: var(--space-3) var(--space-4) var(--space-1); font-size: var(--fs-2xs); font-family: var(--font-mono); text-transform:uppercase; letter-spacing:0.08em; color: var(--text-dim); }
+.detail-track{
+  display:flex; align-items:center; gap: var(--space-3); padding: 8px var(--space-4);
+  border-bottom:1px solid rgba(255,238,210,0.08); transition: background var(--dur-fast);
+}
+.detail-track:last-child{ border-bottom:none; }
+.detail-track:hover{ background: rgba(255,238,210,0.05); }
+.detail-track.playing-row{ background: var(--amber-glow-soft); }
+/* One line per track, at every width: the title (and dimmed artist) truncates, the annotations never wrap. */
+.detail-track{ flex-wrap:nowrap; }
+.detail-track-main{ flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left; }
+.detail-track-artist{ font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-dim); }
+.detail-track-annot{ display:flex; align-items:center; gap: var(--space-2); flex:none; margin-left:auto; }
+.detail-track-annot .p-favorite{ width:30px; height:30px; }
+.detail-track-rate{ display:inline-flex; justify-content:flex-end; min-width:34px; }
+.detail-track-rate .p-rating button{ font-size:16px; min-width:22px; min-height:28px; }   /* the row's setter stays on the one line */   /* keeps hearts aligned when a track is unrated */
+
+@media (max-width: 700px){
+  .detail-head{ padding: calc(10px + env(safe-area-inset-top, 0px)) 6px 10px; }
+  /* Phone: one column. The two wrappers dissolve and `order` restores: cover, title, subtitle, heart + rating,
+     genre pills, buttons, facts, content blocks, similar artists. */
+  .detail-hero{ display:flex; flex-direction:column; gap: var(--space-4); padding: var(--space-2) 6px var(--space-4); text-align:center; }
+  .detail-side, .detail-info{ display:contents; }
+  .detail-hero > .detail-side > *, .detail-hero > .detail-info > *{ width:100%; }
+  .detail-art{ order:0; }
+  .detail-title{ order:1; }
+  .detail-subtitle{ order:2; }
+  .detail-annot{ order:3; }
+  .detail-side > .detail-chips{ order:4; }
+  .detail-actions{ order:5; }
+  .detail-facts{ order:6; }
+  .detail-info > .detail-section{ order:7; }
+  .detail-side > .detail-side-section{ order:8; margin-top:0; }
+  .detail-annot, .detail-chips, .detail-actions{ justify-content:center; }
+  .detail-title{ font-size: 28px; }
+  .detail-track{ padding: 8px var(--space-3); }
+}
+
+/* ---- Album track list: the queue's track cards with heart, stars and a ⋯ on every track ---- */
+.detail-track-card{ padding: var(--trk-pad-y) var(--trk-pad-x); gap: var(--trk-gap); }
+.detail-track-card .queue-row-title{ text-align:left; overflow:hidden; white-space:nowrap; }
+.detail-track-title-text{ display:inline-block; }
+.detail-track-card .queue-row-title.is-marquee .detail-track-title-text{ animation: queue-marq var(--marq-s, 10s) ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce){ .detail-track-card .queue-row-title.is-marquee .detail-track-title-text{ animation:none; } }
+/* Stars, heart and ⋯ on the right of the card, evenly spaced; the heart is drawn at the stars' size. */
+.detail-track-card .detail-track-annot{ display:flex; align-items:center; gap:6px; flex:none; margin-left:auto; }
+.detail-track-card .detail-track-annot .p-favorite{ width:28px; height:28px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
+.detail-track-card .detail-track-annot .p-favorite svg{ width:16px; height:16px; }
+.detail-track-card .detail-track-rate{ display:inline-flex; align-items:center; justify-content:flex-end; min-height:28px; }
+.detail-track-card .detail-track-rate .p-rating button, .detail-track-card .detail-track-rate .p-rating-pick-display{ font-size:16px; }
+.detail-track-card .detail-track-rate .p-rating button{ min-width:22px; min-height:28px; padding:0 1px; }
+.detail-track-more{ width:28px; height:28px; padding:0; font-size:18px; line-height:1; }
+.detail-track-card.playing-row{ background: var(--trk-playing-bg); }
+.detail-track-card.playing-row .queue-row-title{ color: var(--amber); }
+.detail-track-card .queue-row-subtitle .entity-link{ color: inherit; }
+
+/* ---- Collapsible section captions (Tracks, Genres) ---- */
+.detail-section-title--toggle{ margin:0; display:flex; justify-content:flex-start; text-align:left; }
+.detail-section-toggle{ display:inline-flex; align-items:center; gap:6px; padding:0; background:none; border:0; color:inherit; font:inherit; letter-spacing:inherit; text-transform:inherit; cursor:pointer; }
+.detail-section-toggle:hover{ color: var(--text); }
+.detail-section-toggle:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; border-radius:2px; }
+.detail-section-chevron{ display:inline-flex; transition: transform var(--dur-fast); }
+.detail-section-title.is-folded .detail-section-chevron{ transform: rotate(-90deg); }
+.detail-section-body[hidden]{ display:none; }
+
+/* ---- The album's play control: a big centred play button; the first press opens a tray on each side ---- */
+.detail-actions--tray{ display:block; }
+.detail-tray{ display:flex; align-items:center; justify-content:center; gap: var(--space-3); width:100%; }
+.detail-tray-side{ flex:1 1 0; display:flex; gap: var(--space-2); min-width:0; opacity:0; pointer-events:none; transform: translateX(var(--tray-shift, 0)); transition: opacity .25s ease, transform .25s ease; }
+.detail-tray-side--left{ justify-content:flex-end; --tray-shift: 28px; }
+.detail-tray-side--right{ justify-content:flex-start; --tray-shift: -28px; }
+.detail-tray.is-open .detail-tray-side{ opacity:1; pointer-events:auto; transform:none; }
+.detail-tray-play{ flex:none; }   /* the standard square play button (components.css), unchanged */
+@media (prefers-reduced-motion: reduce){ .detail-tray-side{ transition:none; } }
+
+/* ---- Album details on a phone: the cover edge to edge, the two caption lines right under it, no padding to spare ---- */
+@media (max-width: 700px){
+  .detail-screen:has(.detail-hero--album) .detail-head{ padding: calc(10px + env(safe-area-inset-top, 0px)) 6px 10px; }
+  .detail-hero--album{ padding: var(--space-2) 6px var(--space-3); gap: var(--space-2); }
+  .detail-hero--album > .detail-side > *:not(.detail-art), .detail-hero--album > .detail-info > *{ padding-left:0; padding-right:0; box-sizing:border-box; }
+  .detail-hero--album .detail-art{ border-radius:var(--radius); width:100%; }
+  .detail-hero--album .detail-title{ display:none; }     /* the header already says "Album: Thriller (1983)" */
+  .detail-hero--album .detail-subtitle{
+    order:1; margin:0; text-align:center; font-family: var(--font-mono); font-size: var(--fs-md); font-weight:400; color: var(--text); letter-spacing:0.04em;
+  }
+  .detail-hero--album .detail-subtitle--meta{ order:2; font-size: var(--fs-xs); font-weight:400; color: var(--text-dim); }
+  .detail-hero--album .detail-actions{ order:3; }
+  .detail-side > .detail-genres-section{ order:4; margin-top:0; }
+}
+
+/* Artist screen: full-width block under the hero (the album grid), biography, similar-artist chips. */
+.detail-below{ max-width:1400px; margin:0 auto; padding: 0 var(--page-pad) var(--space-6); }
+.detail-bio{
+  border-radius: var(--radius); padding: var(--space-4);
+  background: linear-gradient(180deg, rgba(255,238,210,0.09), rgba(255,238,210,0.02)), var(--glass-fill-1);
+  border:1px solid rgba(255,238,210,0.13); box-shadow: var(--elev-1);
+  -webkit-backdrop-filter: var(--glass-blur-1); backdrop-filter: var(--glass-blur-1);
+}
+.detail-bio-text{ margin:0; line-height:1.55; white-space:pre-line; text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+.detail-bio-text.is-clamped{ display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden; }
+.detail-bio-foot{ margin-top: var(--space-2); text-align:left; }
+.detail-bio-more{ background:none; border:0; padding:0; color: var(--teal); cursor:pointer; font: inherit; font-size: var(--fs-sm); }
+.detail-bio-more:hover{ color: var(--amber); }
+.detail-bio-empty{ margin:0; color: var(--text-dim); font-size: var(--fs-sm); }
+.detail-similar{ cursor:pointer; color: var(--amber); border-color: var(--amber-dim); background: color-mix(in srgb, var(--amber) 12%, transparent); }
+.detail-similar:hover{ color: var(--text); border-color: var(--amber); background: var(--amber-dim); }
+/* Full-screen detail screens: pills sit on a blurred cover, so they get a near-opaque tinted fill for readable text. */
+/* One pill look on every full-screen screen: the detail screens and the phone Now Playing sheet share size and fill. */
+.detail-screen .chip{ background: color-mix(in srgb, var(--teal) 24%, rgb(14,12,9)); border-color: var(--teal); }
+.detail-screen .chip.detail-similar{ background: color-mix(in srgb, var(--amber) 24%, rgb(14,12,9)); border-color: var(--amber-dim); }
+.detail-screen .chip.detail-similar:hover{ background: var(--amber-dim); border-color: var(--amber); }
+.detail-screen .chip.detail-similar-missing{ cursor:pointer; color: var(--text); background: rgb(14,12,9); border: 1px dashed var(--amber-dim); }
+.detail-screen .chip.detail-similar-missing:hover{ border-color: var(--amber); color: var(--amber); }
+
+.detail-album-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); }
+.detail-album-tile{
+  display:flex; flex-direction:column; gap:4px; min-width:0; padding:0; border:0; background:none;
+  color: inherit; font: inherit; text-align:left; cursor:pointer;
+}
+.detail-album-cover{
+  position:relative; aspect-ratio:1; overflow:hidden; display:flex; align-items:center; justify-content:center;
+  border-radius: var(--radius); background: var(--panel);
+  border:1px solid rgba(255,238,210,0.13); box-shadow: var(--elev-1);
+  transition: transform var(--dur-fast), box-shadow var(--dur-fast);
+}
+.detail-album-cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+.detail-album-cover .detail-art-fallback{ font-size:48px; }
+.detail-album-cover.no-art .detail-art-fallback{ display:block; }
+.detail-album-tile:hover .detail-album-cover, .detail-album-tile:focus-visible .detail-album-cover{
+  transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.5), 0 0 24px rgba(232,163,61,0.14);
+}
+.detail-album-tile:focus-visible{ outline:none; }
+.detail-album-name{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.detail-album-meta{ font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@media (max-width: 700px){
+  .detail-below{ padding: 0 14px var(--space-4); }
+  .detail-album-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .detail-bio-foot{ text-align:left; }
+}
+
+/* Mini player: a long title/artist scrolls back and forth (player.js: attachMarquee). The scroll runs on the
+   element's own scrollLeft, so the ellipsis is dropped while it moves. */
+.player-bar .is-marquee{ text-overflow: clip; }
+
+/* Pictures from the artist's folder (js/details/artist.js, shared/detail.js). Without them none of this applies. */
+.detail-backdrop.has-fanart .detail-backdrop-img{ inset:-2%; filter: blur(3px) saturate(1.1); opacity:0.5; }
+.detail-banner{ display:block; width:100%; max-height:170px; object-fit:cover; border-radius: var(--radius); margin: 0 0 var(--space-3); box-shadow: var(--elev-1); }
+.detail-logo{ display:block; max-width:min(100%, 520px); max-height:130px; object-fit:contain; object-position:left center; margin: 0 0 var(--space-2); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.55)); }
+.detail-info.has-logo .detail-title{ position:absolute; width:1px; height:1px; overflow:hidden; clip: rect(0 0 0 0); white-space:nowrap; }
+.detail-pics{ display:grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-3); }
+.detail-pic{ padding:0; border:0; background: var(--glass-fill-1); border-radius: var(--radius); overflow:hidden; cursor:zoom-in; aspect-ratio:16 / 9; }
+.detail-pic img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .2s ease; }
+.detail-pic:hover img, .detail-pic:focus-visible img{ transform: scale(1.04); }
+.detail-pic-full{ display:block; max-width:min(88vw, 1100px); max-height:68vh; object-fit:contain; margin:0 auto; border-radius: var(--radius); }
+@media (max-width: 700px){
+  .detail-banner{ order:0; }
+  .detail-logo{ order:0; object-position:center; margin-left:auto; margin-right:auto; }
+}
+
+/* Mobile bottom tabs are icon-only to preserve vertical space. */
+@media (max-width: 700px){ .bottom-tab > span:not(.bottom-tab-icon){ display:none; } .bottom-tab{ gap:0; padding:0; } .bottom-tab-icon{ font-size:20px; } .bottom-tab-icon .nav-icon-svg{ width:20px; height:20px; } }
+
+/* v0.70.28 mobile player refresh: track card, balanced control clusters, visible duration. */
+@media (max-width:700px){
+:root{ --player-dock-h: 132px; }
+}
+/* shared by the phone drawer and the desktop Queue column (scoped to .queue-tray; :where() keeps the specificity the rules had inside the phone media query) */
+:where(.queue-tray) .player-bar.minimized{
+    height:var(--player-dock-h); min-height:var(--player-dock-h); max-height:var(--player-dock-h);
+    grid-template-columns:minmax(0,1fr); grid-template-rows:76px 42px; gap:2px;
+    padding:8px 10px 7px;
+  }
+:where(.queue-tray) .player-bar.minimized:not(.no-art) .p-backdrop-img{opacity:.52; filter:blur(var(--dock-art-blur, 0px)) saturate(1.45) contrast(1.08);}
+:where(.queue-tray) .player-bar.minimized .p-backdrop::after{background:linear-gradient(180deg,rgba(14,12,9,.35),rgba(14,12,9,.56));}
+:where(.queue-tray) .player-bar.minimized .p-dock-now{grid-row:1;grid-column:1;display:grid;grid-template-rows:minmax(0,1fr) 12px;min-width:0;position:relative;}
+:where(.queue-tray) .player-bar.minimized .p-current-track{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;padding:0 2px 2px;position:relative;}
+:where(.queue-tray) .player-bar.minimized .p-current-track-copy{min-width:0;flex:1 1 auto;overflow:hidden;padding-right:0;}
+:where(.queue-tray) .player-bar.minimized .p-current-track-title, :where(.queue-tray) .player-bar.minimized .p-current-track-subtitle{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000;}
+:where(.queue-tray) .player-bar.minimized .p-current-track-title{font-size:var(--fs-base);font-weight:650;line-height:23px;color:var(--text);}
+:where(.queue-tray) .player-bar.minimized .p-current-track-subtitle{font-family:var(--font-mono);font-size:var(--fs-sm);line-height:19px;color:var(--text);}
+:where(.queue-tray) .player-bar.minimized .p-scroll{display:inline-block;white-space:nowrap;padding-right:8px;}
+:where(.queue-tray) .player-bar.minimized .p-current-track-title.is-marquee, :where(.queue-tray) .player-bar.minimized .p-current-track-subtitle.is-marquee{ text-overflow:clip; }
+:where(.queue-tray) .player-bar.minimized .is-marquee > .p-scroll{ animation:dockTextMarquee var(--dock-marquee-s,9s) ease-in-out infinite alternate; will-change:transform; }
+@keyframes dockTextMarquee{0%,14%{transform:translateX(0)}86%,100%{transform:translateX(calc(-1 * var(--dock-overflow,0px)))}}
+@media (prefers-reduced-motion: reduce){ :where(.queue-tray) .player-bar.minimized .is-marquee > .p-scroll{ animation:none; } }
+:where(.queue-tray) .player-bar.minimized .p-dock-link{ display:inline; padding:0; margin:0; border:0; background:none; font:inherit; color:inherit; text-shadow:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+:where(.queue-tray) .player-bar.minimized .p-dock-link:active{ color:var(--amber); }
+:where(.queue-tray) .player-bar.minimized .p-dock-link:focus-visible{ outline:2px solid var(--amber); outline-offset:1px; border-radius:2px; }
+:where(.queue-tray) .player-bar.minimized .p-dock-link[hidden], :where(.queue-tray) .player-bar.minimized .p-dock-sep[hidden]{ display:none; }
+:where(.queue-tray) .player-bar.minimized .p-dock-sep{ color:inherit; opacity:0.7; }
+:where(.queue-tray) .player-bar.minimized .p-mini-actions{position:relative;display:flex;align-items:center;align-self:flex-end;order:-1;flex:0 0 auto;gap:4px;margin:0;z-index:3;}
+:where(.queue-tray) .player-bar.minimized .p-mini-actions .p-mini-next, :where(.queue-tray) .player-bar.minimized .p-mini-actions .p-mini-more{display:none;}
+:where(.queue-tray) .player-bar.minimized .p-mini-plays{ display:inline-flex; align-items:center; gap:4px; margin-right:4px; font-family:var(--font-mono); font-size:12px; line-height:1; color:var(--text-dim); white-space:nowrap; pointer-events:none; text-shadow:0 1px 2px rgba(0,0,0,0.8); }
+:where(.queue-tray) .player-bar.minimized .p-mini-plays[hidden]{ display:none; }
+:where(.queue-tray) .player-bar.minimized .p-mini-plays svg{ flex:none; }
+:where(.queue-tray) .player-bar.minimized .p-mini-rating-btn{height:26px;padding:0 3px;}
+:where(.queue-tray) .player-bar.minimized .p-mini-favorite{width:27px;height:27px;}
+:where(.queue-tray) .player-bar.minimized .p-dock-progress-row{display:flex;align-items:center;gap:7px;min-width:0;height:12px;}
+:where(.queue-tray) .player-bar.minimized .p-dock-progress{height:3px;flex:1;min-width:0;border-radius:3px;background:linear-gradient(90deg,var(--amber) var(--dock-progress,0%),rgba(255,238,210,.24) var(--dock-progress,0%));box-shadow:0 0 5px rgba(232,163,61,.22);}
+:where(.queue-tray) .player-bar.minimized .p-dock-duration{font:11px var(--font-mono);color:var(--text-dim);line-height:13px;min-width:31px;text-align:right;}
+:where(.queue-tray) .player-bar.minimized .p-dock-controls{grid-row:2;grid-column:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-width:0;}
+:where(.queue-tray) .player-bar.minimized .p-dock-utility, :where(.queue-tray) .player-bar.minimized .p-dock-transport, :where(.queue-tray) .player-bar.minimized .p-dock-right{display:flex;align-items:center;min-width:0;gap:5px;}
+:where(.queue-tray) .player-bar.minimized .p-dock-utility{justify-content:flex-start;}
+:where(.queue-tray) .player-bar.minimized .p-dock-transport{justify-content:center;gap:10px;}
+:where(.queue-tray) .player-bar.minimized .p-dock-right{justify-content:flex-end;}
+:where(.queue-tray) .player-bar.minimized .p-dock-glyph{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:32px;padding:0;color:var(--text-dim);}
+:where(.queue-tray) .player-bar.minimized .p-dock-glyph, :where(.queue-tray) .player-bar.minimized .p-dock-glyph:hover:not(:disabled), :where(.queue-tray) .player-bar.minimized .p-dock-glyph:active:not(:disabled), :where(.queue-tray) .player-bar.minimized .p-dock-glyph:focus, :where(.queue-tray) .player-bar.minimized .p-dock-glyph.is-active, :where(.queue-tray) .player-bar.minimized .p-dock-glyph.is-active:hover:not(:disabled){background:none !important;border-color:transparent !important;box-shadow:none !important;}
+:where(.queue-tray) .player-bar.minimized .p-dock-glyph:focus-visible{outline:2px solid var(--amber);outline-offset:-2px;border-radius:var(--radius);}
+:where(.queue-tray) .player-bar.minimized .p-dock-glyph svg{width:18px;height:18px;}
+:where(.queue-tray) .player-bar.minimized .p-dock-glyph.is-active{color:var(--amber);}
+:where(.queue-tray) .player-bar.minimized .p-dock-glyph.p-dock-details{font-size:20px;}
+:where(.queue-tray) .player-bar.minimized .p-dock-transport .p-dock-btn, :where(.queue-tray) .player-bar.minimized .p-dock-transport .p-mini-playpause{ background:linear-gradient(180deg, rgba(255,238,210,0.05), rgba(0,0,0,0.10)), #26211b !important; --btn-bg:#26211b; }
+:where(.queue-tray) .player-bar.minimized .p-dock-transport .p-mini-playpause{ display:inline-flex !important; align-items:center; justify-content:center; flex:0 0 auto; position:static; width:46px; height:40px; margin:0; }
+:where(.queue-tray) .player-bar.minimized .p-dock-transport .p-mini-playpause svg{ width:22px; height:22px; }
+:where(.queue-tray) .player-bar.minimized .p-dock-btn{grid-row:auto;grid-column:auto;width:29px;max-width:29px;height:32px;padding:0;}
+:where(.queue-tray) .player-bar.minimized .p-dock-btn svg{width:18px;height:18px;}
+:where(.queue-tray) .player-bar.minimized .p-dock-btn.p-dock-details{font-size:20px;}
+:where(.queue-tray) .player-bar.minimized::before{display:none;}
+
+/* shared by the phone drawer and the desktop Queue column (scoped to .queue-tray; :where() keeps the specificity the rules had inside the phone media query) */
+:where(.queue-tray) .player-bar .p-dock-grip{ position:absolute; left:0; top:6px; width:22px; height:76px; z-index:4; }
+:where(.queue-tray) .player-bar.minimized .p-current-track{ padding-left:16px; }
+.p-dock-controls{display:none;}
+.p-dock-grip{ display:none; }
+
+/* shared by the phone drawer and the desktop Queue column (scoped to .queue-tray; :where() keeps the specificity the rules had inside the phone media query) */
+:where(.queue-tray) .player-bar .p-dock-grip{ display:flex; }
+
+/* Album / artist cards: the small action buttons beside the play button. The artist screen's album cards have two trays (identify,
+   library | queue, play next); the Albums and Artists tabs have one, on the right (add to queue, play next). */
+:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card-tray{ position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:0 6px; pointer-events:none; opacity:0; transition: opacity var(--dur-fast) ease; }
+:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card-tray-side{ display:flex; flex-direction:column; gap:4px; }
+:is(#albumGrid, #artistGrid) .album-card-tray-side:only-child{ margin-left:auto; }
+:is(#albumGrid, #artistGrid) .album-card-tray{ padding-top:30px; }          /* centred a little lower, clear of the heart under the stars */
+:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card-act{ width:26px; height:26px; padding:0; pointer-events:none; background:linear-gradient(180deg, rgba(255,238,210,0.05), rgba(0,0,0,0.10)), #26211b !important; }
+:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card-act svg{ width:15px; height:15px; }
+:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card:hover .album-card-tray,
+:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card[data-revealed="true"] .album-card-tray{ opacity:1; }
+:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card:hover .album-card-act,
+:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card[data-revealed="true"] .album-card-act{ pointer-events:auto; }
+
+/* Phone drawer gear (Mode 3 switch), first in the top-right cluster, left of the play count. A plain button: the glyph is the
+   only content (no shared icon-button chrome, no text). */
+.p-mini-gear{ display:none; }
+
+/* Add to playlist, in the same cluster right after the lyrics glyph: the same plain glyph (the picker's own button is an icon button,
+   so its face is cleared here). The full bar's button keeps the plain muted colour. */
+.p-playlist-btn{ color: var(--text-dim); }
+.p-mini-playlist{ display:none; }
+.player-bar.minimized .p-mini-actions .p-mini-playlist{
+  display:inline-flex; align-items:center; justify-content:center; flex:none; width:27px; height:27px; min-width:0; padding:0; margin:0;
+  border:0; border-radius:0; background:none; box-shadow:none; font-size:0; line-height:0; color:var(--text-dim); opacity:.9;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)); cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.player-bar.minimized .p-mini-actions .p-mini-playlist svg{ display:block; width:18px; height:18px; flex:none; overflow:visible; }
+.player-bar.minimized .p-mini-actions .p-mini-playlist:hover, .player-bar.minimized .p-mini-actions .p-mini-playlist:focus-visible{ color:var(--amber); opacity:1; background:none; }
+
+/* Auto DJ and full screen buttons of the minimized dock (phone and desktop): same plain icon as the gear. */
+.p-mini-lyrics.is-busy{ color:var(--amber); }
+.p-mini-lyrics{ display:none; }
+.player-bar.minimized .p-mini-actions .p-mini-lyrics{
+  display:inline-flex; align-items:center; justify-content:center; flex:none; width:27px; height:27px; padding:0; margin:0;
+  border:0; background:none; box-shadow:none; font-size:0; line-height:0; color:var(--text-dim); opacity:.9;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)); cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.player-bar.minimized .p-mini-actions .p-mini-lyrics svg{ display:block; width:18px; height:18px; flex:none; overflow:visible; }
+.player-bar.minimized .p-mini-actions .p-mini-lyrics:hover, .player-bar.minimized .p-mini-actions .p-mini-lyrics:focus-visible{ color:var(--amber); opacity:1; }
+@media (max-width:700px){
+  .player-bar.minimized .p-mini-actions .p-mini-gear{
+    display:inline-flex; align-items:center; justify-content:center; flex:none; width:27px; height:27px; padding:0; margin:0;
+    border:0; background:none; box-shadow:none; font-size:0; line-height:0; color:var(--text-dim); opacity:.9;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)); cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  }
+  .player-bar.minimized .p-mini-actions .p-mini-gear svg{ display:block; width:18px; height:18px; flex:none; overflow:visible; }
+  .player-bar.minimized .p-mini-actions .p-mini-gear.is-active{ color:var(--amber); opacity:1; }
+}
+
+/* Drawer slideshow, open: the details screen's card layout on the artist portrait (logo, flag, rating) and the album's rating on the cover. */
+.queue-art-ovl{ position:absolute; inset:0; z-index:4; pointer-events:none; }
+.queue-art-ovl .art-ovl-fav{ pointer-events:none !important; }
+.queue-art-ovl .art-ovl.has-rating .art-ovl-fav{ right: calc(8px + 46px + 4px); }   /* the heart sits left of the rating pill, as on the card */
+
+/* Volume bar. On the phone the volume lives in the popup above its button; on desktop it is a bar that is always visible next to
+   the speaker button (the button mutes), with the position in percent. The keys, the wheel and the bar all move the same position:
+   the gain is the position squared (player.js), so the quiet end is fine-grained. */
+.vol-readout{ display:none; }
+@media (min-width: 701px){
+  .player-volume{ display:flex; align-items:center; gap:4px; }
+  .player-volume .vol-popup{
+    display:flex; align-items:center; gap:8px; position:static; transform:none; width:auto; height:auto;
+    background:none; border:0; box-shadow:none; border-radius:0;
+  }
+  .player-volume .vol-popup input[type="range"].bar-range{ position:static; transform:none; width:104px; height:24px; flex:none; }
+  .vol-readout{ display:inline-block; min-width:3.4ch; text-align:right; font-family:var(--font-mono); font-size:var(--fs-sm); color:var(--text-dim); font-variant-numeric:tabular-nums; }
+}
+@media (min-width: 701px) and (max-width: 1100px){
+  .player-volume .vol-popup input[type="range"].bar-range{ width:72px; }
+  .vol-readout{ display:none; }
+}
+
+/* Volume indicator for the collapsed desktop player (player.js: maybeShowVolHud) */
+.vol-hud{ position:fixed; left:50%; bottom:96px; transform:translate(-50%, 8px); z-index: var(--z-toast, 1100); display:flex; align-items:center; gap:10px;
+  padding:8px 14px; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--panel); color:var(--text);
+  box-shadow:0 8px 20px rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:opacity .15s ease, transform .15s ease; }
+.vol-hud.show{ opacity:1; transform:translate(-50%, 0); }
+.vol-hud-icon{ display:inline-flex; width:18px; height:18px; color:var(--teal); }
+.vol-hud-icon svg{ width:18px; height:18px; }
+.vol-hud-bar{ position:relative; width:140px; height:4px; border-radius:2px; background:rgba(255,238,210,.16); overflow:hidden; }
+.vol-hud-bar > span{ display:block; height:100%; background:var(--teal); }
+.vol-hud-num{ min-width:3.4ch; text-align:right; font-family:var(--font-mono); font-size:var(--fs-sm); color:var(--text-muted); font-variant-numeric:tabular-nums; }
+
+/* Click / drag to seek on the thin progress lines. Desktop: a hit strip over the line along the bottom of the collapsed player.
+   Phone: the dock's progress line gets a taller touch area than its 3px. */
+.p-mini-seek{ display:none; }
+@media (min-width: 701px){
+  .player-bar.minimized .p-mini-seek{ display:block; position:absolute; left:10px; right:10px; bottom:0; height:12px; z-index:3; cursor:pointer; touch-action:none; }
+  .player-bar.minimized:has(.p-mini-seek:hover)::before{ height:4px; bottom:2px; border-radius:2px; }
+}
+.p-dock-progress{ position:relative; cursor:pointer; touch-action:none; }
+.p-dock-progress::after{ content:''; position:absolute; left:0; right:0; top:-7px; bottom:-7px; }
+
+/* Player background from the artist's picture (player.js: setCoverArt). The banner is drawn wide and nearly sharp, the logo whole in
+   the middle; both dimmer than the soft cover glow so the controls stay readable. The glow shows even when the cover is missing. */
+.player-bar.bloom-pick .p-backdrop-img{ opacity:0.34; }
+.player-bar.bloom-banner .p-backdrop-img{ inset:0; background-size: 100% auto; filter: blur(2px) saturate(1.15); opacity:0.42; }
+.player-bar.bloom-logo .p-backdrop-img{ inset:8% 4%; background-size: contain; filter: none; opacity:0.3; }

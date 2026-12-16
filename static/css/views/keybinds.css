@@ -1,0 +1,243 @@
+/* Keyboard shortcuts view — settings tab + keybind manager.
+   Reuses the existing settings modal shell, so it only adds the tab strip
+   and the keybind capture rows. */
+
+/* ---- Tab strip inside the Settings modal ---- */
+
+.settings-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.settings-tabs::-webkit-scrollbar { display: none; }
+
+/* Overflow cue: when tabs are cut off, an edge fade plus an arrow button marks the hidden side.
+   The wrapper classes .has-left / .has-right are set by settings.js from the scroll position. */
+.settings-tabs-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.settings-tabs-wrap .settings-tabs { scroll-behavior: smooth; }
+
+.settings-tabs-arrow {
+  position: absolute;
+  top: 0;
+  bottom: 1px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  appearance: none;
+  border: none;
+  padding: 0;
+  color: var(--amber);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) ease;
+  z-index: 1;
+}
+
+.settings-tabs-arrow--left {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: 6px;
+  background: linear-gradient(to right, var(--panel) 45%, rgba(32, 29, 25, 0));
+}
+
+.settings-tabs-arrow--right {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 6px;
+  background: linear-gradient(to left, var(--panel) 45%, rgba(32, 29, 25, 0));
+}
+
+.settings-tabs-arrow svg { width: 18px; height: 18px; }
+.settings-tabs-arrow--left svg { transform: scaleX(-1); }
+
+.settings-tabs-wrap.has-left .settings-tabs-arrow--left,
+.settings-tabs-wrap.has-right .settings-tabs-arrow--right {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.settings-tabs-wrap.has-right .settings-tabs-arrow--right svg {
+  animation: settings-tabs-hint 1.6s ease-in-out infinite;
+}
+
+@keyframes settings-tabs-hint {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-tabs-wrap .settings-tabs { scroll-behavior: auto; }
+  .settings-tabs-wrap.has-right .settings-tabs-arrow--right svg { animation: none; }
+}
+
+.settings-tab {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.settings-tab:hover { color: var(--text); }
+
+.settings-tab.active {
+  color: var(--amber);
+  border-bottom-color: var(--amber);
+}
+
+.settings-tabpanel { display: none; }
+
+.settings-tabpanel.active { display: contents; }
+
+/* ---- Keybind capture row ---- */
+
+.keybind-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.keybind-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.keybind-row:last-child { border-bottom: none; }
+
+.keybind-row.is-conflict { background: rgba(193, 85, 74, 0.08); }
+
+.keybind-meta { min-width: 0; }
+
+.keybind-label {
+  font-size: 13.5px;
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.keybind-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.keybind-capture {
+  appearance: none;
+  min-width: 96px;
+  height: var(--control-h-sm);
+  padding: 0 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.keybind-capture:hover { border-color: var(--amber); color: var(--amber); }
+
+.keybind-capture.is-listening {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: var(--amber-dim);
+  animation: pulse 0.9s infinite ease-in-out;
+}
+
+.keybind-capture.is-unset { color: var(--text-dim); font-style: italic; }
+
+.keybind-clear {
+  width: var(--icon-btn-sm);
+  height: var(--icon-btn-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.keybind-clear:hover { color: var(--red); border-color: var(--red); }
+
+.keybind-clear:disabled { opacity: 0.3; cursor: default; }
+
+.keybind-clear:disabled:hover { color: var(--text-dim); border-color: transparent; }
+
+/* ---- Conflict banner ---- */
+
+.keybind-warning {
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-top: 8px;
+  border: 1px solid var(--red);
+  border-radius: var(--radius);
+  background: rgba(193, 85, 74, 0.10);
+  color: var(--red-soft);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.keybind-warning.show { display: flex; }
+
+.keybind-warning-icon { flex-shrink: 0; }
+
+/* ---- Footer actions specific to the keybinds tab ---- */
+
+.keybind-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+  .settings-tabs { padding: 0 18px; }
+  .keybind-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+  }
+  .keybind-capture { grid-column: 2; grid-row: 1; }
+  .keybind-clear { grid-column: 2; grid-row: 2; justify-self: end; }
+}

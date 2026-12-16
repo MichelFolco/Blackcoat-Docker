@@ -1,0 +1,274 @@
+/* Albums view — grid of album cards.
+   Card overlays come from the shared controls module and inherit the public
+   .p-favorite / .p-rating / .p-playpause visuals from components.css. This
+   file only positions them over the art tile and handles reveal-on-hover.
+   Hovered (or tapped, on touch), top-right, stacked:
+     row 1: stars strip
+     row 2: heart
+   Not hovered: one row, top-right: heart (only when favorited) to the LEFT of
+   the rating summary (only when rated). Tick (select) is top-left. Play is
+   centered. The Now Playing art on the phone sheet follows the same layout
+   (css/shell.css, .p-art-controls). */
+
+/* =========================================================================
+   Grid + card shell
+   ========================================================================= */
+
+.album-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min, 160px), 1fr));
+  gap: var(--space-4);
+}
+
+.album-card{ display:flex; flex-direction:column; min-width:0; }
+
+.album-card-art{
+  position:relative; width:100%; aspect-ratio: 1 / 1;
+  background: var(--panel); border:1px solid var(--line); border-radius: var(--radius-md);
+  overflow:hidden;
+}
+
+.album-card-art img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+.album-card-art.no-art::before{
+  content:""; position:absolute; inset:0;
+  background-color: var(--amber-dim);
+  -webkit-mask: var(--icon-note) center / 40px no-repeat;
+          mask: var(--icon-note) center / 40px no-repeat;
+}
+
+.album-card-info{ padding: var(--space-2) 2px 0; min-width:0; }
+
+.album-card-title{
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  min-width: 0;
+}
+
+.album-card-title-text{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.album-card-year{
+  flex: 0 0 auto;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+
+.album-card-artist{
+  font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-dim);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+/* =========================================================================
+   Overlay positioning + reveal.
+   Row 1 (top-right): stars (hover) / rating summary (not hovered, if rated)
+   Row 2 (top-right): heart (hover, or always when favorited)
+   Top-left: select tick (hover, or always while selecting)
+   Center: play (hover / focus)
+   ========================================================================= */
+
+.album-card-fav,
+.album-card-rating,
+.album-card-rating-summary,
+.album-card-play{
+  position: absolute;
+  z-index: 1;
+}
+
+/* Hover dim — a translucent wash over the art so the controls read on any
+   cover. Sits under the controls (z-index: 0), above the img. */
+.album-card-art::after{
+  content:"";
+  position:absolute; inset:0;
+  background: var(--card-dim);
+  opacity:0;
+  transition: opacity var(--dur-fast) ease;
+  pointer-events:none;
+  z-index: 0;
+}
+.album-card:hover .album-card-art::after{ opacity:1; }
+
+/* ---- Select tick: top-left, row 1 ---- */
+.album-card-select{
+  position:absolute; z-index:2; top:6px; left:6px;
+  width:22px; height:22px; border-radius:6px;
+  display:inline-flex; align-items:center; justify-content:center;
+  background: rgba(10,9,7,0.55); border:1.5px solid rgba(255,255,255,0.65);
+  color:transparent; cursor:pointer; opacity:0;
+  transition: opacity var(--dur-fast) ease, background var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.album-card-select svg{ width:13px; height:13px; }
+
+.album-card:hover .album-card-select,
+.album-grid.selecting .album-card-select{ opacity:1; }
+
+.album-card-select[aria-pressed="true"]{
+  opacity:1; background: var(--amber); border-color: var(--amber); color: var(--on-amber);
+}
+
+.album-card.is-selected .album-card-art{
+  outline: 2px solid var(--amber); outline-offset: -2px;
+  box-shadow: 0 0 0 4px rgba(232,163,61,0.14);
+}
+
+/* ---- Stars: top-right, row 1 ---- */
+.album-card-art .p-rating{
+  top: 6px;
+  right: 6px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+.album-card-art .p-rating button{
+  font-size: var(--fs-sm);
+  padding: 1px 2px;
+  cursor: pointer;
+  color: #fff;
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0 0 3px rgba(0,0,0,0.9);
+}
+.album-card-art .p-rating[data-hover-count] button,
+.album-card-art .p-rating button.is-rated{
+  color: var(--amber);
+}
+.album-card-art .p-rating[data-hover-count="1"] button:nth-child(n+2),
+.album-card-art .p-rating[data-hover-count="2"] button:nth-child(n+3),
+.album-card-art .p-rating[data-hover-count="3"] button:nth-child(n+4),
+.album-card-art .p-rating[data-hover-count="4"] button:nth-child(n+5),
+.album-card-art .p-rating[data-hover-count="5"] button:nth-child(n+6){
+  color: #fff;
+}
+
+/* ---- Heart: top-right, row 2 (under the stars) ---- */
+.album-card-art .p-favorite{
+  top: 32px;
+  right: 6px;
+  width: var(--icon-btn);
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0;
+  transition: color var(--dur-fast) ease, opacity var(--dur-fast) ease;
+}
+.album-card-art .p-favorite svg{
+  width: 18px; height: 18px; display: block;
+  filter: drop-shadow(0 0 2px rgba(0,0,0,0.9));
+}
+.album-card-art .p-favorite .p-favorite-icon{ width: 18px; height: 18px; }
+
+/* ---- Rating summary (non-hover, single star + number) ----
+   Same slot as the stars strip — right-aligned, row 1. Visible when the
+   album has a rating and the card is not hovered. Purely a display; clicks
+   pass through to the card (pointer-events: none). */
+.album-card-rating-summary{
+  top: 6px;
+  right: 6px;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity var(--dur-fast) ease;
+}
+.album-card:hover .album-card-rating-summary{ opacity: 0; }
+
+/* ---- Not hovered / not tapped: the favorited heart moves up to the summary's row, to its left ----
+   The summary pill ("4 ★") is about 36px wide; an unrated album has no pill, so the heart takes the corner. */
+.album-card:not(:hover):not([data-revealed="true"]) .album-card-art .p-favorite{ top: 6px; }
+.album-card:not(:hover):not([data-revealed="true"]) .album-card-art:has(.album-card-rating-summary) .p-favorite{
+  right: calc(6px + 36px + 2px);
+}
+
+/* ---- Reveal rules ---- */
+.album-card:hover .album-card-fav,
+.album-card-art .p-favorite:focus-visible,
+.album-card-art .p-favorite.is-active{
+  opacity: 1;
+}
+.album-card:hover .album-card-rating,
+.album-card-art .p-rating:focus-within{
+  opacity: 1;
+}
+
+/* ---- Play: centered over the art ---- */
+.album-card-art .p-playpause{
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+
+  --btn-bg: rgba(0, 0, 0, 0.6);            /* ← tune well opacity here */
+
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease,
+              transform var(--dur-fast) ease;
+}
+.album-card:hover .album-card-play,
+.album-card-art .p-playpause:focus-visible{
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (max-width: 700px){
+  .album-grid{ grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-3); }
+}
+
+.album-grid + .pagination-bar{ margin-top: var(--space-5); }
+
+/* =========================================================================
+   Touch fallback: there's no real hover, so the reveal-on-hover rules above
+   never fire. Controls are hidden AND inert (pointer-events: none) by
+   default — invisible but still tappable would let a mis-tap silently
+   favorite/rate/play. A first tap on the card (handled in albums.js) sets
+   data-revealed="true", which is what actually shows/enables them here.
+   A control that's already meaningfully "on" (favorited, or already rated)
+   stays visible and usable without needing that reveal tap first — same as
+   the hover-capable behavior above, which shows those unconditionally.
+   The rating summary stays visible, since there is no hover to hide it.
+   ========================================================================= */
+@media (hover: none){
+  .album-card-art .p-favorite,
+  .album-card-art .p-rating,
+  .album-card-art .p-playpause{
+    pointer-events: none;
+  }
+  .album-card-art .p-favorite.is-active,
+  .album-card-art .p-rating:not([data-rating="0"]){
+    pointer-events: auto;
+  }
+
+  .album-card[data-revealed="true"] .album-card-fav,
+  .album-card[data-revealed="true"] .album-card-rating{
+    opacity: 1;
+  }
+  .album-card[data-revealed="true"] .album-card-play{
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .album-card[data-revealed="true"] .p-favorite,
+  .album-card[data-revealed="true"] .p-rating,
+  .album-card[data-revealed="true"] .p-playpause{
+    pointer-events: auto;
+  }
+
+  /* No hover state on touch: the summary stays put. */
+  .album-card-rating-summary{ opacity: 1; }
+}
+
+/* The toolbar (search, pills, View menu) and the selection line are the shared GM.ui.filterToolbar / GM.ui.selectionBar;
+   their styles live in components.css and genres.css, so nothing toolbar-related is defined here. */

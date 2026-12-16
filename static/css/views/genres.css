@@ -1,0 +1,818 @@
+/* Genre Manager section — styles that belong only to the Genre Manager page and its panels. */
+
+
+/* Pill ribbon: the active filters, one horizontally scrolling line under the search box. */
+
+.pill-ribbon{
+  display:flex; align-items:center; gap: var(--space-2);
+  padding: 6px var(--page-pad); background: transparent; border-top:1px solid rgba(255,238,210,0.08);
+}
+
+.pill-ribbon[hidden]{ display:none; }
+.pill-expand{ display:none; flex:none; }   /* phone only */
+.pill-expand[hidden]{ display:none !important; }   /* and only while there are filters to open up */
+
+.pill-ribbon-scroll{ display:flex; flex:1 1 auto; min-width:0; gap:6px; padding:2px 0; overflow-x:auto; scrollbar-width:thin; }
+
+.pill-clear-all{ flex:none; }
+.pill-clear-all[hidden]{ display:none; }
+
+.pill-save{ flex:none; }
+
+.pill-save[hidden]{ display:none; }
+
+.pill-save .toolbar-btn-icon{ color: var(--amber); }
+
+@media (max-width: 700px){
+  .pill-save-label{ display:none; }              /* the bolt alone on a phone; the title says the rest */
+}
+
+/* A pill's text is a button (click or Enter/Space opens the condition editor); the x beside it removes the pill. */
+.filter-pill-body{
+  display:inline-flex; align-items:center; gap:6px; min-width:0; height:100%; padding:0;
+  background:none; border:0; color:inherit; font:inherit; text-align:left; cursor:pointer;
+}
+span.filter-pill-body{ cursor:default; }
+.filter-pill-add{
+  flex:none; width:22px; height:22px; margin-left:-4px; padding:0; border:0; background:none; border-radius:50%;
+  color: var(--text-dim); font-size: var(--fs-lg); line-height:1; cursor:pointer; opacity:0;
+}
+.filter-pill:hover .filter-pill-add, .filter-pill:focus-within .filter-pill-add,
+.filter-pill.is-scoped .filter-pill-add, .filter-pill-add:focus-visible{ opacity:1; }
+.filter-pill-add:hover{ color: var(--kind); background: color-mix(in srgb, var(--kind) 18%, transparent); }
+.filter-pill-add:focus-visible{ outline:2px solid var(--amber); outline-offset:1px; }
+.filter-pill.is-scoped{ border-color: var(--kind); }
+@media (pointer: coarse){
+  .filter-pill-add{ opacity:1; width:28px; height:28px; }   /* no hover on touch: always visible, a bigger target */
+}
+.filter-pill-body:focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius: var(--radius-xl); }
+.pill-ribbon .filter-pill:hover{ border-color: var(--kind); }
+
+/* Always-visible match counter at the right end of the ribbon ("1,234 tracks" / "56 albums"). */
+.result-count{ flex:none; margin-left:auto; padding:2px 0; font-size: var(--fs-sm); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space:nowrap; }
+.result-count:empty{ display:none; }
+@media (max-width: 700px){ .result-count{ white-space:normal; text-align:right; } }   /* "· 2 rules apply on save" may need a second line */
+
+/* Genre-tag visibility (phone only): "Show genre tags" in the View menu toggles body.hide-genre-pills
+   (see the 700px block below and init.js). Desktop always shows the Genres column. */
+
+.tracks-table{ table-layout:fixed; }
+
+.tracks-table td.track-name,
+.tracks-table td.meta{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.tracks-table th:nth-child(1), .tracks-table td:nth-child(1){ width:34px; }
+
+.tracks-table th:nth-child(2), .tracks-table td:nth-child(2){ width:32%; }
+
+.tracks-table th:nth-child(3), .tracks-table td:nth-child(3){ width:15%; }
+
+.tracks-table th:nth-child(4), .tracks-table td:nth-child(4){ width:18%; }
+
+.tracks-table th:nth-child(5), .tracks-table td:nth-child(5){ width:6%; }
+
+.tracks-table th:nth-child(7), .tracks-table td:nth-child(7){ width:34px; }
+
+.track-meta-mobile{ display:none; }
+
+/* One title size for every track list (tokens.css --trk-title: 14px, 15px on the phone). */
+.tracks-table td.track-name{ font-size: var(--trk-title); }
+
+.genre-chips{ display:flex; flex-wrap:wrap; gap:5px; }
+
+/* ---- Toolbar: one card, three tiers (find / selection / pending). Tiers share a surface and hairline dividers. ---- */
+
+.mobile-sticky-tools{
+  /* v0.23: the toolbar is a floating glass card. The blur sits on a ::before backing layer, NOT on the card
+     itself, because backdrop-filter on an ancestor would re-anchor position:fixed children (suggestion popup). */
+  position:relative; isolation:isolate; overflow:hidden;
+  margin: var(--space-4) var(--page-pad) 0;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, rgba(255,238,210,0.07), rgba(255,238,210,0.015)), var(--glass-fill-1);
+  box-shadow: var(--elev-1);
+}
+
+.mobile-sticky-tools::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  -webkit-backdrop-filter: var(--glass-blur-1); backdrop-filter: var(--glass-blur-1);
+}
+
+.mobile-sticky-tools .page-toolbar{ border-bottom:none; background:transparent; box-shadow:none; }
+
+/* Neutral toolbar buttons (Genres, View) get a faint glass sheen; tinted / primary / ghost ones keep their own tone. */
+.view-menu-row--tags{ display:none; } /* the Genres column always shows on desktop */
+
+.mobile-sticky-tools .ui-btn:not([class*="--"]){
+  background: rgba(255,238,210,0.05); border-color: rgba(255,238,210,0.14);
+}
+.mobile-sticky-tools .ui-btn:not([class*="--"]):hover:not(:disabled){ background: rgba(255,238,210,0.09); }
+
+/* Edit mode: shown above the commit banner while a saved smart playlist's rules are loaded in the Library. */
+.libedit-banner[hidden]{ display:none; }
+.libedit-banner{
+  background: linear-gradient(90deg, color-mix(in srgb, var(--amber) 16%, transparent), color-mix(in srgb, var(--amber) 4%, transparent)), var(--panel);
+  border-top: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+.libedit-banner-inner{ padding: 8px var(--page-pad); display:flex; align-items:center; gap: var(--space-2); }
+.libedit-banner-inner .msg{
+  flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-family: var(--font-mono); font-size: var(--fs-md); color: var(--text);
+}
+.libedit-name{ color: var(--amber); font-weight:600; }
+.libedit-dirty{ color: var(--text-dim); }
+.libedit-banner .ui-btn--sm{ flex:0 0 auto; }
+
+/* A rule kept as written (made outside this app): dashed, removable, not editable. */
+.filter-pill--opaque{ border-style:dashed; }
+.filter-pill--opaque .filter-pill-body{ cursor:default; }
+
+.commit-banner{
+  max-height: 0;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(232,163,61,0.24), rgba(232,163,61,0.08));
+  transition: max-height 0.2s ease;
+}
+
+.commit-banner.show{ max-height: 72px; border-top: 1px solid rgba(232,163,61,0.40); }
+
+.commit-banner-inner{
+  padding: 8px var(--page-pad);
+  display:flex; align-items:center; gap: var(--space-2);
+}
+
+.commit-banner-inner .msg{
+  flex:1 1 auto; min-width:0;
+  font-family:var(--font-mono);
+  font-size: var(--fs-md);
+  color: var(--amber);
+  display:flex; align-items:center; gap: var(--space-2);
+}
+
+.commit-banner-inner .msg::before{
+  content:""; flex:none; width:8px; height:8px; border-radius:50%; background: var(--amber);
+  box-shadow: 0 0 0 0 rgba(232,163,61,0.5); animation: pending-pulse 2s ease-out infinite;
+}
+
+@keyframes pending-pulse{ 70%,100%{ box-shadow: 0 0 0 7px rgba(232,163,61,0); } }
+
+@media (prefers-reduced-motion: reduce){ .commit-banner-inner .msg::before{ animation:none; } }
+
+/* Long wording / label on desktop; the short ones are swapped in on a phone (see the 700px block). */
+.commit-msg-short, .lbl-short{ display:none; }
+
+/* The selection line is a .selection-panel (components.css): collapsed to nothing until something is selected. */
+.bulk-bar{ min-width:0; }
+
+.bulk-bar.show .bulk-count--selected{
+  padding:2px 10px; border-radius:999px; font-weight:600;
+  background: rgba(232,163,61,0.18); border:1px solid rgba(232,163,61,0.38);
+}
+
+/* Selection line: [select page] [N selected ✕ · M matches] ...... [Edit tags] */
+
+.bulk-bar-top{
+  display:flex;
+  align-items:center;
+  gap: var(--space-3);
+  flex-wrap:nowrap;
+  white-space:nowrap;
+}
+
+.results-tools{ margin-left:auto; display:flex; align-items:center; gap:var(--space-2); flex-shrink:0; min-width:0; }
+
+.bulk-counts{ display:inline-flex; align-items:center; min-width:0; flex:0 1 auto; } /* just the selected pill; the match total lives in the ribbon counter */
+/* A long count ("123,456 selected") shortens with an ellipsis instead of running over the Edit tags button; the clear X never shrinks. */
+.bulk-info{ overflow:hidden; }
+.bulk-count{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.clear-sel-x{ flex:none; }
+
+.bulk-count--selected.is-active{ text-decoration:underline; }
+
+.select-all-on-page{
+  display:flex; align-items:center; gap: var(--space-2);
+  color: var(--text); cursor:pointer; user-select:none;
+  font-size: var(--fs-md);
+  flex-shrink:0;
+}
+
+.select-all-on-page input{
+  width:18px; height:18px; accent-color: var(--amber); cursor:pointer;
+}
+
+/* Four-state box (GM.ui.selectionBox): none · some (dash) · page (check) · all matches (hamburger).
+   Drawn with background SVGs because the native box has no "hamburger"; the stroke colours below are the
+   --amber / --bg token values (a data: URI cannot read CSS variables). */
+.select-all-on-page input.select-tristate{
+  -webkit-appearance:none; appearance:none; box-sizing:border-box; flex-shrink:0;
+  border:1.5px solid var(--text-dim); border-radius:4px; background-color:transparent;
+  background-repeat:no-repeat; background-position:center; background-size:100% 100%;
+}
+.select-all-on-page input.select-tristate:hover{ border-color: var(--amber); }
+.select-all-on-page input.select-tristate:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+.select-all-on-page input.select-tristate[data-state="some"]{
+  border-color: var(--amber);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9h8' stroke='%23e8a33d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.select-all-on-page input.select-tristate[data-state="page"],
+.select-all-on-page input.select-tristate[data-state="all"]{ background-color: var(--amber); border-color: var(--amber); }
+.select-all-on-page input.select-tristate[data-state="page"]{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.5l3 3 6-6.5' fill='none' stroke='%23171512' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.select-all-on-page input.select-tristate[data-state="all"]{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 5.5h9M4.5 9h9M4.5 12.5h9' stroke='%23171512' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.bulk-info{
+  color: var(--amber);
+  font-family:var(--font-mono);
+  font-size: var(--fs-md);
+  white-space:nowrap;
+  display:flex;
+  align-items:center;
+  gap: var(--space-2);
+  min-width:0;
+}
+
+.clear-sel-x{
+  display:none;
+  align-items:center; justify-content:center;
+  width: var(--icon-btn-sm); height: var(--icon-btn-sm);
+  flex:none; padding:0;
+  background:none; border:1px solid var(--line); border-radius: var(--radius);
+  color: var(--text-dim); font-size: var(--fs-sm); font-weight:700; line-height:1; cursor:pointer;
+}
+
+.clear-sel-x.show{ display:inline-flex; }
+
+.clear-sel-x:hover{ color: var(--red-soft); border-color: var(--red); }
+
+
+.genre-edit-panel{
+  display:none;
+  background: var(--panel);
+  border: 1px solid var(--amber-dim);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+
+.genre-edit-panel.show{ display:block; }
+
+/* Dedicated mass tag editor drawer. Its body is the only scrolling surface
+   while the editor is open; the page/track list is locked by GM.ui.scrollLock. */
+.ui-drawer--tag-edit{ max-width:620px; }
+.tag-edit-drawer-body{
+  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+}
+.ui-drawer--tag-edit .genre-edit-panel{
+  display:block; border:none; border-radius:0; padding:18px 22px 24px; background:transparent;
+}
+@media (max-width:560px){
+  .ui-drawer--tag-edit .genre-edit-panel{ padding:14px 16px 24px; }
+}
+
+.genre-edit-title{
+  font-family:var(--font-mono); font-size: var(--fs-sm);
+  text-transform:uppercase; letter-spacing:0.06em; color: var(--amber);
+  margin-bottom: var(--space-2);
+}
+
+.genre-edit-hint{
+  color:var(--text-dim); font-size:var(--fs-xs); margin:-4px 0 12px;
+}
+
+.genre-edit-hint strong{ color:var(--text); font-weight:600; }
+
+.tag-edit-fields{
+  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:8px 18px; margin-bottom:12px;
+}
+
+.tag-edit-row{ display:grid; grid-template-columns:92px minmax(0,1fr); gap:8px; align-items:center; min-width:0; }
+
+.tag-edit-label{
+  color:var(--text-dim); font-family:var(--font-mono); font-size:var(--fs-xs);
+  text-transform:uppercase; letter-spacing:.04em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+.tag-edit-control{ display:flex; align-items:center; gap:8px; min-width:0; }
+
+.tag-edit-control > input[type=text]{
+  flex:1 1 auto; min-width:0; height:var(--control-h);
+  background:var(--bg); border:1px solid var(--line); color:var(--text);
+  border-radius:var(--radius); padding:0 9px; font-size:var(--fs-sm); font-family:var(--font-ui);
+}
+
+.tag-edit-control > input[type=text]:focus{ outline:none; border-color:var(--amber); }
+
+.tag-edit-control > input[type=text]::placeholder{ color:var(--text-dim); opacity:.7; }
+
+.tag-edit-apply{
+  display:flex; align-items:center; gap:4px; flex:0 0 auto;
+  color:var(--text-dim); font-family:var(--font-mono); font-size:10px; text-transform:uppercase;
+  cursor:pointer; user-select:none;
+}
+
+.tag-edit-apply input{ accent-color:var(--amber); margin:0; }
+
+.genre-edit-section-title{
+  font-family:var(--font-mono); font-size:var(--fs-xs); text-transform:uppercase;
+  letter-spacing:.06em; color:var(--amber-dim); border-bottom:1px solid var(--line);
+  padding-bottom:5px; margin:2px 0 10px;
+}
+
+.tag-edit-save{ margin-right:auto; }
+
+/* ---- Add / Remove genre fields: token-input pillboxes ----
+   Each box holds its pills, then the text input, then the +/− button, all as
+   flex children so a wrapped row of pills carries the input/button down with
+   it — nothing inside a field can push past the field's own width. */
+
+.genre-edit-field{ margin-bottom: var(--space-2); }
+
+.genre-edit-field-label{
+  font-family:var(--font-mono); font-size: var(--fs-xs);
+  text-transform:uppercase; letter-spacing:0.06em; color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.genre-edit-pillbox{
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  min-height: var(--control-h); max-width:100%;
+  padding: 4px 6px;
+  background: var(--bg); border:1px solid var(--line); border-radius: var(--radius);
+}
+
+.genre-edit-pillbox:focus-within{ border-color: var(--amber); }
+
+.genre-edit-input{
+  flex:1 1 80px; min-width:70px; max-width:100%;
+  background:none; border:none; color: var(--text);
+  font-size: var(--fs-md); font-family:var(--font-ui);
+  padding:4px 2px; outline:none;
+}
+
+.genre-edit-pillbox .ui-icon-btn{ flex:0 0 auto; font-size: var(--fs-xl); font-weight:700; }
+
+.genre-edit-pill{
+  display:inline-flex; align-items:center; gap:4px; flex:0 0 auto;
+  max-width:100%; overflow:hidden;
+  font-family:var(--font-mono); font-size: var(--fs-xs); letter-spacing:0.02em;
+  padding:3px 4px 3px 8px; border-radius: var(--radius-sm); background:none;
+  white-space:nowrap;
+}
+
+.genre-edit-pill-label{ overflow:hidden; text-overflow:ellipsis; }
+
+.genre-edit-pill--add{ border:1px dashed var(--amber); color: var(--amber); }
+
+.genre-edit-pill--remove{ border:1px dashed var(--red); color: var(--red); text-decoration:line-through; opacity:0.85; }
+
+.genre-edit-pill-x{
+  flex:none; width:16px; height:16px; border:none; background:none; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:inherit; opacity:0.75; font-size: var(--fs-sm); line-height:1; cursor:pointer;
+}
+
+.genre-edit-pill-x:hover{ opacity:1; background: rgba(255,255,255,0.08); }
+
+.genre-edit-actions{
+  display:flex; gap: var(--space-2); align-items:center; margin-top:6px;
+}
+
+/* ---- Add / Remove popups: same fixed-position pattern as the filter-bar
+   suggest popup, so the sticky toolbar's overflow can't clip them. ---- */
+
+.genre-edit-popup{
+  display:none; position:fixed; z-index: calc(var(--z-drawer) + 1);
+  background: var(--panel-2); border:1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+  overflow-y:auto; overscroll-behavior:contain; padding:4px 0;
+}
+
+.genre-edit-popup.show{ display:block; }
+
+.genre-edit-popup-action{
+  padding: 9px 12px; border-bottom:1px solid var(--line); cursor:pointer;
+  font-family:var(--font-mono); font-size: var(--fs-xs);
+  text-transform:uppercase; letter-spacing:0.05em;
+}
+
+.genre-edit-popup-action--add{ color: var(--amber); }
+
+.genre-edit-popup-action--remove{ color: var(--red); }
+
+.genre-edit-popup-action:hover, .genre-edit-popup-action.is-active{ background: var(--amber-glow-soft); }
+
+.genre-edit-popup-create{
+  padding: 9px 12px; border-bottom:1px solid var(--line); cursor:pointer;
+  color: var(--teal); font-size: var(--fs-md);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+.genre-edit-popup-create:hover, .genre-edit-popup-create.is-active{ background: var(--amber-glow-soft); }
+
+.genre-edit-popup-item{
+  display:flex; align-items:center; min-height:32px; padding:7px 12px;
+  font-size: var(--fs-md); color: var(--text); cursor:pointer;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+.genre-edit-popup-item:hover, .genre-edit-popup-item.is-active{ background: var(--panel); }
+.genre-edit-popup-item.is-active{ box-shadow: inset 2px 0 0 var(--amber); }
+
+.genre-edit-popup-empty{
+  padding: 14px 12px; color: var(--text-dim); font-size: var(--fs-md);
+}
+
+@media (max-width: 700px){
+  .genre-edit-popup-item{ min-height:44px; align-items:center; }
+}
+
+th.play-col{ width:34px; }
+
+td.play-col{ padding-right:0; }
+
+tr.playing-row{ background: rgba(232,163,61,0.06); }
+
+tr.playing-row .track-name{ color: var(--amber); }
+
+.detail-body{
+  padding: 16px 22px 28px; overflow-y:auto; min-height:0; flex:1;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.detail-loading, .detail-error{
+  color: var(--text-dim); font-size:14px; padding: 30px 0; text-align:center;
+}
+
+.detail-error{ color: var(--red-soft); }
+
+.detail-section{ margin-bottom: 22px; }
+
+.detail-section-title{
+  font-family:var(--font-mono); font-size:12px;
+  text-transform:uppercase; letter-spacing:0.07em; color: var(--amber-dim);
+  margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--line);
+}
+
+.detail-row{
+  display:flex; gap:14px; padding: 6px 0; font-size:13.5px;
+  align-items:flex-start;
+}
+
+.detail-row .detail-key{
+  flex: 0 0 118px; color: var(--text-dim);
+}
+
+.detail-row .detail-val{
+  flex:1; color: var(--text); word-break:break-word;
+}
+
+.detail-row .detail-val.mono{ font-family:var(--font-mono); font-size:13px; }
+
+.detail-row.editable .detail-val{ padding:0; }
+
+.detail-row.editable input[type=text]{
+  width:100%; background: var(--bg); border:1px solid var(--line); color: var(--text);
+  padding: 7px 9px; border-radius: var(--radius); font-size:13.5px;
+  font-family:var(--font-ui);
+}
+
+.detail-row.editable input[type=text]:focus{ outline:none; border-color: var(--amber); }
+
+.detail-row.editable input[type=text].field-error{ border-color: var(--red); }
+
+.detail-field-error{ color: var(--red); font-size:12px; margin-top:4px; }
+
+.detail-edit-actions{
+  display:flex; align-items:center; gap:12px; padding-top:6px;
+}
+
+.detail-save-status{ font-size:13px; color: var(--text-dim); }
+
+.detail-save-status.ok{ color: var(--teal); }
+
+.detail-save-status.err{ color: var(--red); }
+
+.detail-path-row{ display:flex; gap:8px; align-items:flex-start; }
+
+.ui-btn.detail-copy-btn.copied{ border-color: var(--teal); color: var(--teal); }
+
+.detail-advanced-toggle{
+  background:none; border:none; color: var(--text-dim);
+  font-family:var(--font-mono); font-size:12px;
+  text-transform:uppercase; letter-spacing:0.05em;
+  cursor:pointer; padding: 6px 0; display:flex; align-items:center; gap:6px;
+}
+
+.detail-advanced-toggle:hover{ color: var(--text); }
+
+.detail-advanced-toggle .chevron{ transition: transform 0.15s ease; display:inline-block; }
+
+.detail-advanced-toggle.open .chevron{ transform: rotate(90deg); }
+
+.detail-advanced-body{ display:none; margin-top:8px; }
+
+.detail-advanced-body.show{ display:block; }
+
+.genre-panel-filter{
+  padding: 14px 22px; border-bottom: 1px solid var(--line); flex-shrink:0;
+}
+
+.genre-panel-filter .search-box{ margin:0; }
+
+.genre-panel-body{
+  overflow-y:auto; min-height:0; flex:1;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.genre-panel-table{ width:100%; border-collapse:collapse; }
+
+.genre-panel-table thead th{
+  text-align:left;
+  padding: 10px 22px;
+  font-family:var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top:0; background: var(--panel);
+  cursor:pointer; user-select:none;
+  white-space:nowrap;
+}
+
+.genre-panel-table thead th:hover{ color: var(--amber); }
+
+.genre-panel-table thead th.count-col{ text-align:right; }
+
+.genre-panel-table .sort-arrow{ display:inline-block; margin-left:4px; opacity:0.7; }
+
+.genre-panel-table tbody tr{
+  border-bottom: 1px solid var(--line);
+  cursor:pointer;
+  transition: background 0.12s;
+}
+
+.genre-panel-table tbody tr:hover{ background: var(--panel-2); }
+
+.genre-panel-table tbody tr.active-genre{ background: rgba(232,163,61,0.1); }
+
+.genre-panel-table td{
+  padding: 9px 22px; font-size: 13.5px; color: var(--text);
+}
+
+.genre-panel-table td.count-col{ text-align:right; color: var(--text-dim); font-family:var(--font-mono); }
+
+.genre-panel-empty{
+  color: var(--text-dim); font-size:14px; padding: 30px 22px; text-align:center;
+}
+
+.genre-panel-actions{
+  display:none; gap:10px; padding: 14px 22px;
+  border-top: 1px solid var(--line); flex-shrink:0;
+}
+
+.genre-panel-actions.show{ display:flex; }
+
+.genre-panel-table tbody tr.panel-selected{
+  background: rgba(232,163,61,0.16);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.danger-icon{
+  font-size: 26px; color: var(--red); flex-shrink:0;
+  filter: drop-shadow(0 0 6px rgba(193,85,74,0.6));
+}
+.danger-icon svg{ width:1em; height:1em; display:block; }
+
+.danger-lead{ font-size:14.5px; line-height:1.55; color: var(--text); }
+
+.danger-lead strong{ color: var(--red); }
+
+.danger-note{ font-size:13px; line-height:1.5; color: var(--text-dim); }
+
+.ignore-genre-section{
+  border: 1px solid var(--line); border-radius: var(--radius-md);
+  padding: 12px 14px; background: var(--panel);
+  display:flex; flex-direction:column; gap:8px;
+}
+
+.ignore-genre-selectall, .ignore-genre-row{
+  display:flex; align-items:flex-start; gap:8px;
+  font-size:13px; cursor:pointer; user-select:none;
+}
+
+.ignore-genre-selectall{ font-weight:600; }
+
+.ignore-genre-selectall em{ font-weight:400; color: var(--text-dim); font-style:normal; }
+
+.ignore-genre-selectall input, .ignore-genre-row input{ margin-top:2px; flex-shrink:0; }
+
+.ignore-genre-list{
+  display:flex; flex-direction:column; gap:6px; padding-left: 2px;
+  max-height: 190px; overflow-y: auto; padding-right: 4px;
+}
+
+.ignore-genre-list.single{ padding-left:0; max-height:none; overflow-y:visible; }
+
+.ignore-genre-list::-webkit-scrollbar{ width: 8px; }
+
+.ignore-genre-list::-webkit-scrollbar-track{ background: transparent; }
+
+.ignore-genre-list::-webkit-scrollbar-thumb{
+  background: var(--line); border-radius: var(--radius-md);
+}
+
+.ignore-genre-list::-webkit-scrollbar-thumb:hover{ background: var(--text-dim); }
+
+.ignore-genre-list{ scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+.ignore-genre-hint{ font-size:11px; opacity:0.75; }
+
+@media (max-width: 700px){
+  /* The pending strip is the third tier of the toolbar (it used to be a fixed bar above the tab bar), so it
+     scrolls and sticks with the search and selection rows. Buttons keep full-size touch targets. */
+  .libedit-banner-inner{ padding: 6px var(--page-pad); flex-wrap:nowrap; }
+  .libedit-banner .ui-btn--sm{ min-height: var(--control-h); }
+  .commit-banner-inner{ padding: 6px var(--page-pad); flex-wrap:nowrap; }
+  .commit-banner-inner .msg{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .commit-banner .ui-btn--sm{ flex:0 0 auto; min-height: var(--control-h); }
+  .commit-msg-long, .lbl-long{ display:none; }
+  .commit-msg-short, .lbl-short{ display:inline; }
+  .mobile-sticky-tools{
+    position:sticky; top:0; z-index: var(--z-toolbar);
+    /* On a phone the card runs edge to edge and sticks to the top: no margin, corners or rim, a drop shadow instead. */
+    margin:0; border-radius:0;
+    border-bottom:1px solid rgba(255,238,210,0.12);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.38);
+  }
+  .mobile-sticky-tools.glass-edge::after{ display:none; }
+  /* --sticky-tools-h is measured from the toolbar in init.js, so a scrolled-to row clears it however tall it is now. */
+  .tracks-table tr{ scroll-margin-top: calc(var(--sticky-tools-h, 130px) + 8px); }
+  .filter-tools-body{ max-height:75vh; overflow-y:auto; }
+  .pill-expand{ display:inline-flex; }
+  /* Phone ribbon, two rows: the pills get the whole width of the first row (a pill is never squeezed by the buttons and the
+     counter), the second row holds the counter on the left and Save / Clear on the right. The expand arrow stays beside the pills. */
+  .pill-ribbon{ flex-wrap:wrap; row-gap:2px; column-gap:var(--space-2); }
+  .pill-ribbon-scroll{ order:1; flex:1 0 100%; min-width:0; }
+  .pill-ribbon:has(> .pill-expand) > .pill-ribbon-scroll{ flex:1 1 calc(100% - 38px); }
+  .pill-expand{ order:2; }
+  .result-count{ order:3; flex:1 1 auto; margin-left:0; text-align:left; }
+  .pill-save{ order:4; }
+  .pill-clear-all{ order:5; }
+  .pill-ribbon .filter-pill{ max-width:92%; }   /* a long value shortens only when it cannot fit the whole row */
+  .pill-ribbon.is-expanded{ align-items:flex-start; }
+  .pill-ribbon.is-expanded .pill-ribbon-scroll{ flex-wrap:wrap; overflow-x:visible; }
+  .bulk-bar-top{ gap:10px; }
+  .select-all-on-page span{ display:none; } /* checkbox only on phones; the label is its tooltip / aria-label */
+  .select-all-on-page{ min-width:32px; justify-content:center; }
+  .bulk-info{ flex:1 1 auto; }
+  .bulk-counts{ font-size: var(--fs-sm); line-height:1.25; }
+  .toolbar-btn-label{ display:none; }
+  .edit-tags-btn, .bulk-playlist-btn, .bulk-origin-btn{ padding:0; width: var(--icon-btn); }
+  .view-btn{ padding: 0 var(--space-3); gap:6px; }
+  .view-menu-row--tags{ display:flex; }
+  .filter-bar .view-btn-label{ display:none; } /* room for the search field: the menu shows the active sort */
+  .tag-edit-fields{ grid-template-columns:1fr; gap:7px; }
+  .tag-edit-row{ grid-template-columns:82px minmax(0,1fr); }
+  .tag-edit-apply{ font-size:9px; }
+  .genre-edit-field{ margin-bottom: var(--space-1); }
+  .tracks-table thead{ display:none; }
+  .tracks-table tbody, .tracks-table tr{ display:block; width:100%; }
+  /* Bug 2: the row must never grow past a fixed height. flex-wrap:wrap is
+     still needed so the genre chips (td 6) can take their own full-width
+     line, but the title cell gets a zero flex-basis so it always shares
+     line 1 with the play cell and the menu button — it shrinks and
+     ellipsizes rather than forcing the flex line to wrap. overflow:hidden
+     on the row means nothing inside can add height either. */
+  .tracks-table tr{
+          display:flex; flex-wrap:wrap; align-items:center;
+          padding:var(--trk-pad-y) var(--trk-pad-x); gap:2px var(--trk-gap);
+          border-bottom:1px solid var(--line);
+          min-width:0; overflow:hidden;
+        }
+  .tracks-table td{ display:block; padding:0; border:none; vertical-align:middle; }
+  .tracks-table td:nth-child(3),
+        .tracks-table td:nth-child(4),
+        .tracks-table td:nth-child(5){ display:none; }
+  .tracks-table td.play-col{ order:1; flex:0 0 auto; }
+  .track-index{ width:44px; height:44px; }
+  .tracks-table td.track-name{
+          order:2; flex:1 1 0; min-width:0; max-width:100%;
+          line-height:1.25;
+          white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+          width:auto;
+        }
+  .track-meta-mobile{
+          display:block; font-family:var(--font-mono);
+          font-size:var(--trk-sub); font-weight:400; color:var(--text-dim);
+          line-height:1.25; max-width:100%; min-width:0;
+          white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+          margin-top:2px;
+        }
+  .tracks-table td:nth-child(7){
+          order:3;
+          flex:0 0 auto;
+          margin-left:auto;
+          display:flex; align-items:center; justify-content:flex-end;
+          width:auto; padding:0;
+        }
+  .tracks-table td:nth-child(7) .row-menu-btn{
+          font-size:20px;
+          padding:4px 8px;
+          color:var(--text-dim);
+          background:none;
+          border:none;
+          line-height:1;
+          display:inline-flex; align-items:center; justify-content:center;
+        }
+  .tracks-table td:nth-child(6){
+          order:4; flex-basis:100%; width:100%; margin-top:6px;
+        }
+  .tracks-table .genre-chips{ gap:5px; }
+  .tracks-table .chip{ font-size:12px; padding:4px 9px; }
+  /* Genre-tag visibility toggle: when off, the genre cell is removed and
+         each track card becomes 2 lines: Track number - Title / Artist - Album (year). */
+  body.hide-genre-pills .tracks-table td:nth-child(6){ display:none; }
+  body.hide-genre-pills .track-meta-mobile{
+          display:block; margin-top:2px; font-size:11px;
+          white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+        }
+}
+
+@media (max-width: 560px){
+  .detail-body{ padding: 14px 18px 24px; }
+  .detail-row .detail-key{ flex-basis:100px; }
+  .genre-panel-filter{ padding: 12px 18px; }
+  .genre-panel-table thead th, .genre-panel-table td{ padding: 9px 18px; }
+}
+
+/* ---- Buttons in this section: only what the shared .ui-btn / .ui-icon-btn don't cover ---- */
+
+.genre-panel-actions .ui-btn{ flex:1; }
+
+/* ---- Track table: row interaction and the trailing actions column belong to THIS table only.
+   (They used to be bare th/td/tr rules that leaked into every table in the app.) ---- */
+
+.tracks-table th:last-child, .tracks-table td:last-child{
+  width: 34px; flex-shrink: 0; text-align: right; padding-left: 0;
+}
+
+.tracks-table tbody tr{ cursor:pointer; scroll-margin-top: 16px; }
+/* The previous page stays up while the next one loads (table.js): dimmed and inert, so nothing is picked that is about to go. */
+.tracks-table tbody.is-loading{ opacity:0.5; pointer-events:none; transition: opacity .12s; }
+
+.tracks-table tbody tr:hover{ background: var(--panel); }
+
+.tracks-table tbody tr.selected{
+  background: rgba(232,163,61,0.16);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.sort-control .ui-icon-btn{ font-size: var(--fs-xs); }
+
+/* ---- Loading / empty / error message rows ----
+   These are a single cell spanning the whole table, so they must opt out of the per-column and
+   first/last-cell width rules above. Without this, on a phone (where rows are flex) the message was
+   squeezed into a 34px-wide sliver at the left edge of the screen. */
+
+.tracks-table tbody tr.state-row{ cursor:default; }
+
+.tracks-table tbody tr.state-row:hover{ background:none; }
+
+.tracks-table td.state-cell{ width:100%; flex:1 1 100%; padding:0; text-align:center; }
+
+@media (max-width: 700px){
+  .tracks-table tr.state-row{ padding:0; border-bottom:none; }
+}
+/* Tag Editor: keep the primary editing controls together at the top. */
+.tag-edit-controls-section{
+  padding-bottom:12px;
+  margin-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.tag-edit-controls-section .genre-edit-title{ margin-bottom:5px; }
+.tag-edit-controls-section .genre-edit-hint{ margin-bottom:9px; }
+.tag-edit-save:disabled{ opacity:.45; cursor:not-allowed; }
+.tag-edit-save.is-active{ border-color:var(--amber-dim); color:var(--amber); }
+
+/* ---- Desktop: pin the filter toolbar under the pinned app header ----
+   Shared by the Genres and Albums tabs (both use .mobile-sticky-tools). The gap above the card comes from
+   padding on the container rather than a margin, because a sticky element's margin would leave a see-through
+   strip above it once it is pinned. */
+@media (min-width: 701px){
+  #view-genres, #view-root > .page:has(> .mobile-sticky-tools:first-child){ padding-top: var(--space-4); }
+  .mobile-sticky-tools{
+    position:sticky; top: var(--header-h, 0px); z-index: var(--z-toolbar);
+    margin-top: 0;
+  }
+  /* The column header pins below both bars instead of hiding behind them. */
+  .tracks-table thead th{ top: calc(var(--header-h, 0px) + var(--sticky-tools-h, 0px)); }
+  /* Rows scrolled into view (current track) clear the header, toolbar and column header. */
+  .tracks-table tbody tr{ scroll-margin-top: calc(var(--header-h, 0px) + var(--sticky-tools-h, 0px) + 56px); }
+}

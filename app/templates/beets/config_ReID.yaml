@@ -1,0 +1,77 @@
+
+directory: /music
+library: /app/data/beets/library.db
+
+import:
+    none_rec_action: asis
+    quiet_fallback: asis
+    move: no
+    write: yes
+    incremental: no
+    quiet: no
+    resume: no
+    duplicate_action: skip
+    log: /app/data/beets/beets.log
+
+item_fields:
+    multidisc: "1 if disctotal > 1 else 0"
+    discnum: "f'{disc:02d}'"
+
+paths:
+    default: "%if{$mb_albumid,$albumartist/$year - $album%aunique{}/%if{$multidisc,$discnum-}$track - $title,_NO MATCH/$albumartist/$album/%if{$multidisc,$discnum-}$track - $title}"
+    singleton: "%if{$mb_trackid,Non-Album/$artist/$title,_NO MATCH/Non-Album/$artist/$title}"
+    comp: "%if{$mb_albumid,Various Artists/$year - $album%aunique{}/$track - $title,_NO MATCH/Various Artists/$album/$track - $title}"
+
+replace:
+    '[\\/]': _
+    '^\.': _
+    '[\x00-\x1f]': _
+    '[<>:"\?\*\|]': ''
+    '\.$': ''
+    '\s+$': ''
+    '^\s+': ''
+
+match:
+    strong_rec_thresh: 0.10
+    medium_rec_thresh: 0.40
+    ignored_media: ["Data CD", "DVD", "DVD-Video", "Blu-ray", "HD-DVD", "VCD", "SVCD", "UMD", "VHS"]
+    preferred:
+        countries: ["US", "CA"]
+        media: ["CD", "Digital Media|File"]
+        original_year: yes
+    distance_weights:
+        missing_tracks: 0.2
+        unmatched_tracks: 0.3
+        track_title: 0.3
+        track_artist: 0.3
+        tracks: 0.3
+
+plugins:
+  - musicbrainz
+  - fetchart
+  - inline
+  - filetote
+  - edit
+
+musicbrainz:
+    host: musicbrainz.org
+    https: yes
+    extra_tags: [alias, barcode, catalognum, country, label, media, tracks, year]
+    genres: yes
+    genres_tag: genre
+    external_ids:
+        discogs: no
+        bandcamp: no
+        spotify: no
+        deezer: no
+        tidal: no
+    data_source_mismatch_penalty: 0.5
+    search_limit: 5
+
+fetchart:
+    auto: yes
+    min_width: 500
+    enforce_ratio: yes
+
+filetote:
+    extensions: .jpg .jpeg .png .nfo .cue .log .m3u .sfv .txt

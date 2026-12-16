@@ -1,0 +1,55 @@
+/* Queue tab, desktop (and the floating player panel, last block): the phone drawer's panels in Mode 3, in two columns (see js/queue-panel.js mountDesk). Left: stats, art and
+   genres. Right: Up next. The panels' own rules (heads, rows, art frame) are in shell.css under .queue-tray, shared with the
+   phone; this file is only the page layout and the few things the columns do differently. The player is the standard floating
+   bar, not a panel here. */
+@media (min-width: 701px){
+  :root{ --queue-desk-w: clamp(380px, 32vw, 460px); }
+  .queue-desk{ display:grid; grid-template-columns: var(--queue-desk-w) minmax(0, 1fr); gap: var(--space-5); align-items:start; width:100%; min-width:0; }
+  .queue-desk-left, .queue-desk-right{ position:sticky; top: calc(var(--header-h, 0px) + var(--space-4)); min-width:0; }
+
+  .queue-tray--desk{
+    --q-head-h: 40px; --q-slide-h: 72px;
+    position:relative; display:flex; flex-direction:column; min-width:0;
+    border-radius: var(--radius); box-shadow: 0 10px 28px rgba(0,0,0,.45);
+  }
+  /* Left: as tall as its panels, never taller than the window (then the stack scrolls). */
+  .queue-tray--desk-left{ max-height: calc(100dvh - var(--header-h, 0px) - var(--space-4) * 2); }
+  /* Right: one card as tall as the window; the list scrolls inside it. Room under it for the floating player panel. */
+  .queue-tray--desk-right{ height: calc(100dvh - var(--header-h, 0px) - var(--space-4) * 2 - 150px); min-height: 320px; }
+  .queue-tray--desk .queue-tray-stack{ flex:1 1 auto; }
+
+  /* The slideshow: the full column width at one fixed height, whatever the window or the picture (the phone's frame is a ratio). */
+  .queue-tray--desk .queue-art-stage{ width:100%; }
+  .queue-tray--desk .queue-art-frame{ aspect-ratio:auto; height:300px; }
+
+  .queue-tray--desk .q-panel-pin{ display:none; }                          /* pins only matter for the phone's closed drawer */
+  .queue-tray--desk-right .q-panel-grip,
+  .queue-tray--desk-right .queue-up-chevron{ display:none; }               /* the one panel here neither moves nor folds */
+  .queue-tray--desk-right .q-panel--up .q-panel-head{ padding-left: var(--space-4); }
+
+  /* The floating player panel (queue-panel.js buildFloat): the phone's mini player, bottom centre, on every tab. */
+  .queue-tray--float{
+    --player-dock-h: 132px;
+    position:fixed; left:50%; bottom: var(--space-4); transform: translateX(-50%); z-index: var(--z-player);
+    width: min(440px, calc(100vw - 32px)); display:flex; flex-direction:column;
+  }
+  .queue-tray--float .queue-tray-stack{ overflow:hidden; }
+  .queue-tray--float .player-bar.minimized{
+    display:grid; align-items:center; justify-items:stretch; overflow:visible; grid-template-areas:none;
+    opacity:1; pointer-events:auto;
+  }
+  .queue-tray--float .player-bar.minimized .p-mini-gear{ display:none; }   /* the drawer's edit mode is phone-only */
+}
+
+/* Auto DJ settings panel (shell borrowed from .fa-*) */
+.dj-panel{ width:min(520px,100%); }
+.dj-body{ padding-bottom:14px; }
+.dj-body.is-busy{ opacity:.6; pointer-events:none; }
+.dj-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 12px; }
+.dj-seg{ display:flex; flex-wrap:wrap; gap:4px; }
+.dj-seg .fa-btn[aria-pressed="true"]{ border-color:#e0a030; background:rgba(224,160,48,.22); }
+.dj-hint{ margin:6px 0; font-size:12px; color:var(--text-muted); }
+.dj-slider{ display:grid; grid-template-columns:110px minmax(0,1fr) 3ch; align-items:center; gap:10px; min-height:34px; }
+.dj-slider input{ width:100%; accent-color:#e0a030; }
+.dj-slider output{ text-align:right; font-variant-numeric:tabular-nums; }
+.dj-slider.is-off{ opacity:.5; }

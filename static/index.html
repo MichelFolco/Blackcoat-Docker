@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackcoat</title>
+<meta name="theme-color" content="#171512">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/icon-16.png">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/shell.css">
+<link rel="stylesheet" href="/assets/css/views/genres.css">
+<link rel="stylesheet" href="/assets/css/views/rules.css">
+<link rel="stylesheet" href="/assets/css/views/keybinds.css">
+<link rel="stylesheet" href="/assets/css/views/queue.css">
+<link rel="stylesheet" href="/assets/css/views/albums.css">
+<link rel="stylesheet" href="/assets/css/views/artists.css">
+<link rel="stylesheet" href="/assets/css/views/nomatch.css">
+<link rel="stylesheet" href="/assets/css/views/beets-settings.css">
+<link rel="stylesheet" href="/assets/css/views/devices.css">
+</head>
+<body>
+
+<div class="nav-backdrop" id="navBackdrop"></div>
+<nav class="nav-tray" id="navTray" aria-label="Main navigation">
+  <div class="nav-tray-head">
+    <img class="app-logo" src="/assets/logo.png" alt="" aria-hidden="true">
+    <span>Blackcoat</span>
+  </div>
+  <a class="nav-item" href="#genres" data-view="genres">
+    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+    <span>Tracks</span>
+  </a>
+  <a class="nav-item" href="#albums" data-view="albums">
+    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span>
+    <span>Albums</span>
+  </a>
+  <a class="nav-item" href="#artists" data-view="artists">
+    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2z"/></svg></span>
+    <span>Artists</span>
+  </a>
+  <a class="nav-item" href="#queue" data-view="queue">
+    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M18 14.5v5l4-2.5z" fill="currentColor"/></svg></span>
+    <span>Queue</span>
+  </a>
+  <a class="nav-item" href="#playlists" data-view="playlists">
+    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11"/><path d="M3 12h7"/><path d="M3 18h5"/><circle cx="16" cy="18" r="2.5"/><path d="M18.5 18V6l3 1.5"/></svg></span>
+    <span>Playlists</span>
+  </a>
+  <a class="nav-item" href="#downloads" data-view="downloads">
+    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></span>
+    <span>Downloads</span>
+  </a>
+  <a class="nav-item" href="#audiomuse" data-view="audiomuse" data-requires="audiomuse" hidden>
+    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2"/></svg></span>
+    <span>AudioMuse</span>
+  </a>
+  <a class="nav-item nav-item-dev" href="#styleguide" data-view="styleguide">
+    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+    <span>Style guide</span>
+  </a>
+</nav>
+
+<nav class="bottom-tab-bar glass-edge" id="bottomTabBar" aria-label="Main navigation">
+  <a class="bottom-tab" href="#genres" data-view="genres">
+    <span class="bottom-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+    <span>Tracks</span>
+  </a>
+  <a class="bottom-tab" href="#albums" data-view="albums">
+    <span class="bottom-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span>
+    <span>Albums</span>
+  </a>
+  <a class="bottom-tab" href="#artists" data-view="artists">
+    <span class="bottom-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2z"/></svg></span>
+    <span>Artists</span>
+  </a>
+  <a class="bottom-tab" href="#playlists" data-view="playlists">
+    <span class="bottom-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11"/><path d="M3 12h7"/><path d="M3 18h5"/><circle cx="16" cy="18" r="2.5"/><path d="M18.5 18V6l3 1.5"/></svg></span>
+    <span>Playlists</span>
+  </a>
+  <a class="bottom-tab" href="#downloads" data-view="downloads">
+    <span class="bottom-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></span>
+    <span>Downloads</span>
+  </a>
+  <a class="bottom-tab" href="#audiomuse" data-view="audiomuse" data-requires="audiomuse" hidden>
+    <span class="bottom-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2"/></svg></span>
+    <span>AudioMuse</span>
+  </a>
+</nav>
+
+<header>
+  <div class="meter-strip" id="meterStrip"></div>
+  <div class="header-row">
+    <div class="title-block"><h1><img class="app-logo" src="/assets/logo.png" alt="" aria-hidden="true">Blackcoat</h1><div class="app-version" id="appVersion">Version —</div></div>
+    <nav class="desktop-tabs" aria-label="Sections">
+      <a class="desktop-tab" href="#genres" data-view="genres" title="Tracks"><span class="desktop-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span class="desktop-tab-label">Tracks</span></a>
+      <a class="desktop-tab" href="#albums" data-view="albums" title="Albums"><span class="desktop-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span><span class="desktop-tab-label">Albums</span></a>
+      <a class="desktop-tab" href="#artists" data-view="artists" title="Artists"><span class="desktop-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2z"/></svg></span><span class="desktop-tab-label">Artists</span></a>
+      <a class="desktop-tab" href="#queue" data-view="queue" title="Queue"><span class="desktop-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M18 14.5v5l4-2.5z" fill="currentColor"/></svg></span><span class="desktop-tab-label">Queue</span></a>
+      <a class="desktop-tab" href="#playlists" data-view="playlists" title="Playlists"><span class="desktop-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11"/><path d="M3 12h7"/><path d="M3 18h5"/><circle cx="16" cy="18" r="2.5"/><path d="M18.5 18V6l3 1.5"/></svg></span><span class="desktop-tab-label">Playlists</span></a>
+      <a class="desktop-tab" href="#downloads" data-view="downloads" title="Downloads"><span class="desktop-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></span><span class="desktop-tab-label">Downloads</span></a>
+      <a class="desktop-tab" href="#audiomuse" data-view="audiomuse" data-requires="audiomuse" hidden title="AudioMuse"><span class="desktop-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2"/></svg></span><span class="desktop-tab-label">AudioMuse</span></a>
+    </nav>
+    <div class="header-actions">
+      <button class="ui-btn ui-btn--soft ui-btn--sm" id="downloadsPill" type="button" hidden aria-live="polite"></button>
+      <button class="ui-icon-btn" id="reloadLibraryHeaderBtn" title="Reload the library cache" aria-label="Reload the library cache"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+      <button class="ui-icon-btn" id="openSettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button class="ui-icon-btn nav-tray-toggle" id="navTrayToggle" title="Navigate" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="modal-overlay" id="settingsOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Settings</h2>
+      <button class="modal-close ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm" id="closeSettings" title="Close">×</button>
+    </div>
+
+    <div class="settings-tabs-wrap" id="settingsTabsWrap">
+    <div class="settings-tabs" role="tablist" id="settingsTabs">
+      <button class="settings-tab active" role="tab" data-tab="general" aria-selected="true">General</button>
+      <button class="settings-tab" role="tab" data-tab="playback" aria-selected="false">Playback</button>
+      <button class="settings-tab" role="tab" data-tab="appearance" aria-selected="false">Appearance</button>
+      <button class="settings-tab" role="tab" data-tab="downloads" aria-selected="false">Downloads</button>
+      <button class="settings-tab" role="tab" data-tab="devices" aria-selected="false">Devices</button>
+      <button class="settings-tab" role="tab" data-tab="beets" aria-selected="false">Beets</button>
+      <button class="settings-tab" role="tab" data-tab="keybinds" aria-selected="false">Keyboard</button>
+    </div>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="settings-tabpanel active" id="settingsGeneralPanel" role="tabpanel">
+
+        <div class="field-group">
+          <label class="field-label" for="musicRoot">Music root folder</label>
+          <div class="field-hint">Folder containing your audio files.</div>
+          <div class="field-row">
+            <input type="text" id="musicRoot" placeholder="D:\Music_DB">
+            <button class="ui-btn btn-validate" data-field="musicRoot">Test</button>
+          </div>
+          <div class="field-status" id="statusMusicRoot"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="backupRoot">Backup folder</label>
+          <div class="field-hint">Originals are copied here before any tag is written.</div>
+          <div class="field-row">
+            <input type="text" id="backupRoot" placeholder="D:\Music-Backups">
+            <button class="ui-btn btn-validate" data-field="backupRoot">Test</button>
+          </div>
+          <div class="field-status" id="statusBackupRoot"></div>
+          <div class="field-row">
+            <span class="field-hint" id="backupInfoStat">—</span>
+            <button class="ui-btn ui-btn--sm ui-btn--muted ui-btn--hover-danger" id="deleteAllBackupsBtn" disabled>Delete all backups</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">File types to scan</label>
+          <div class="field-hint">Audio files to include.</div>
+          <div class="ext-chips" id="extChips"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Navidrome auto-scan</label>
+          <div class="field-sublabel">Navidrome address</div>
+          <div class="field-row">
+            <input type="text" id="navidromeUrl" placeholder="http://100.x.x.x:4533">
+          </div>
+          <div class="field-sublabel">Path to navidrome.db</div>
+          <div class="field-row">
+            <input type="text" id="navidromeDbPath" placeholder="C:\\ProgramData\\Navidrome\\navidrome.db">
+          </div>
+          <div class="field-row" style="align-items:flex-end;">
+            <div style="flex:1;min-width:0;">
+              <div class="field-sublabel">User name</div>
+              <input type="text" id="navidromeUsername" style="width:100%;">
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div class="field-sublabel">Password</div>
+              <input type="password" id="navidromePassword" style="width:100%;">
+            </div>
+            <button class="ui-btn btn-validate" id="btnTestNavidrome" style="flex:0;">Test</button>
+          </div>
+          <div class="field-status" id="statusNavidrome"></div>
+          <div class="field-row" style="margin-top:8px;">
+            <label class="auto-update-toggle">
+              <input type="checkbox" id="navidromeAutoScanToggle">
+              <span>Auto-scan after every write to files</span>
+            </label>
+            <label class="auto-update-toggle">
+              <input type="checkbox" id="navidromeFullScanToggle">
+              <span>Full scan (default: quick)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="lastfmApiKey">Last.fm API key</label>
+          <div class="field-hint">Optional. Fills in album descriptions Navidrome could not find. Since 1 December 2026 Last.fm only accepts keys from accounts with Last.fm Pro; without Pro, leave this empty.</div>
+          <div class="field-row">
+            <input type="password" id="lastfmApiKey" autocomplete="off" spellcheck="false" style="width:100%;">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="audiomuseToken">AudioMuse API token</label>
+          <div class="field-hint">Only needed when AudioMuse has sign-in enabled: the API_TOKEN set in AudioMuse.</div>
+          <div class="field-row">
+            <input type="password" id="audiomuseToken" autocomplete="off" spellcheck="false" style="width:100%;">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="fanartApiKey">Fanart.tv project API key</label>
+          <div class="field-hint">Needed to get artist pictures. Register at fanart.tv/get-an-api-key.</div>
+          <div class="field-row">
+            <input type="password" id="fanartApiKey" autocomplete="off" spellcheck="false" style="width:100%;">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="fanartClientKey">Fanart.tv personal API key</label>
+          <div class="field-hint">Optional. Shows newer pictures sooner.</div>
+          <div class="field-row">
+            <input type="password" id="fanartClientKey" autocomplete="off" spellcheck="false" style="width:100%;">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="listenbrainzToggle">ListenBrainz</label>
+          <div class="field-hint">Optional. Similar artists on artist pages, and sorting by listener count. Only MusicBrainz ids (recordings and artists) are sent to ListenBrainz. No token is needed for similar artists. Tracks need that id tagged; after updating, reload the library once so it is read.</div>
+          <div class="field-row">
+            <label class="auto-update-toggle">
+              <input type="checkbox" id="listenbrainzToggle">
+              <span>Use ListenBrainz</span>
+            </label>
+          </div>
+          <div class="field-row">
+            <input type="password" id="listenbrainzToken" autocomplete="off" spellcheck="false" placeholder="User token (only if ListenBrainz asks for one)" style="width:100%;">
+          </div>
+          <div class="field-row">
+            <button class="ui-btn" id="listenbrainzFetchBtn" type="button">Fetch popularity now</button>
+          </div>
+          <div class="field-status" id="listenbrainzStatus"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reloadLibraryBtn">Library cache</label>
+          <div class="field-row">
+            <button type="button" class="ui-btn ui-btn--soft ui-btn--sm" id="reloadLibraryBtn" title="Reload the app library cache"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>Reload library cache</span></button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="discoveryArtistMinTracks">Discovery: minimum artist track count</label>
+          <div class="field-hint">Artists with fewer tracks are left out of the empty-search suggestions.</div>
+          <div class="field-row">
+            <input type="number" id="discoveryArtistMinTracks" min="0" step="1" style="max-width:120px;">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="discoveryAlbumMinTracks">Discovery: minimum album track count</label>
+          <div class="field-hint">Albums with fewer tracks (singles) are left out of the same suggestions.</div>
+          <div class="field-row">
+            <input type="number" id="discoveryAlbumMinTracks" min="0" step="1" style="max-width:120px;">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Setup check</label>
+          <div class="field-hint">The first three must be green; download tools are optional.</div>
+          <div class="field-row"><button class="ui-btn btn-validate" id="btnSetupCheck" style="flex:0;">Run check</button></div>
+          <div id="setupCheckList" class="setup-check-list" aria-live="polite"></div>
+        </div>
+
+      </div>
+
+      <div class="settings-tabpanel" id="settingsPlaybackPanel" role="tabpanel">
+        <div class="field-hint">Applies to this device only, except library measurement.</div>
+
+        <div class="settings-group-title">Loudness</div>
+
+        <div class="field-group">
+          <label class="auto-update-toggle">
+            <input type="checkbox" id="debugNormalizeLoudness">
+            <span>Loudness normalization</span>
+          </label>
+          <div class="field-hint" id="debugNormalizeHint">Evens out volume between tracks. Can stop playback on Android Firefox when the screen turns off. Turning it off needs a page reload.</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="debugNormalizeTarget">Normalization: target loudness (LUFS)</label>
+          <div class="field-hint">Loudness each track is brought to. -16 suits most listening; lower for more headroom, higher for louder playback. Needs ffmpeg on the server.</div>
+          <div class="field-row">
+            <input type="number" id="debugNormalizeTarget" min="-30" max="-8" step="1" style="max-width:120px;">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="debugNormalizeMode">Normalization: track or album</label>
+          <div class="field-hint">Track: each track is levelled. Album: one gain per album, keeping its internal dynamics (needs all tracks measured). Auto: album while an album plays in order, otherwise track.</div>
+          <div class="field-row">
+            <select id="debugNormalizeMode" class="ui-input" style="max-width:260px;">
+              <option value="auto">Auto</option>
+              <option value="track">Track</option>
+              <option value="album">Album</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="auto-update-toggle">
+            <input type="checkbox" id="debugLoudnessScan">
+            <span>Measure the whole library in the background</span>
+          </label>
+          <div class="field-hint">Measures every track in the background, starting 90 seconds after app start. Only new tracks are processed. Needs ffmpeg.</div>
+          <div class="field-row">
+            <button type="button" class="ui-btn ui-btn--soft ui-btn--sm" id="debugLoudnessScanNow">Measure now</button>
+          </div>
+          <div class="field-hint" id="debugLoudnessScanStatus"></div>
+        </div>
+
+        <div class="settings-group-title">Notifications</div>
+
+        <div class="field-group" id="uiNowPlayingToastGroup">
+          <label class="auto-update-toggle">
+            <input type="checkbox" id="uiNowPlayingToast">
+            <span>Now playing toast over games (this PC)</span>
+          </label>
+          <div class="field-hint">Shows cover, title, album and artist bottom-right for a few seconds, over windowed or borderless games. Windows only.</div>
+          <div class="field-row">
+            <button type="button" class="ui-btn ui-btn--soft ui-btn--sm" id="uiNowPlayingTest">Show a test toast</button>
+          </div>
+          <div class="field-hint" id="uiNowPlayingStatus"></div>
+        </div>
+
+      </div>
+
+      <div class="settings-tabpanel" id="settingsAppearancePanel" role="tabpanel">
+        <div class="field-hint">Applies to this device only.</div>
+
+        <div class="settings-group-title">Effects</div>
+
+        <div class="field-group">
+          <label class="auto-update-toggle">
+            <input type="checkbox" id="debugDisableTransparency">
+            <span>Disable transparency effects</span>
+          </label>
+          <div class="field-hint">Replaces the frosted-glass blur with solid panels. Can help on slower devices.</div>
+        </div>
+
+        <div class="settings-group-title">Mobile player</div>
+
+        <div class="field-group">
+          <label class="auto-update-toggle">
+            <input type="checkbox" id="uiPlayerAutoMinimize" checked>
+            <span>Mobile player: auto minimize</span>
+          </label>
+          <div class="field-hint">Folds the player to its card and progress line after a few idle seconds. Tap to restore.</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="uiDockArtBlur">Mobile player background blur: <span id="uiDockArtBlurValue">0 px</span></label>
+          <div class="field-hint">Blur of the cover art behind the mobile player. 0 is sharp.</div>
+          <div class="field-row">
+            <input type="range" id="uiDockArtBlur" min="0" max="40" step="1" value="0" style="width:100%;">
+          </div>
+        </div>
+
+        <div class="settings-group-title">Visualizer</div>
+
+        <div class="field-group">
+          <label class="field-label" for="vizPrefMode">Visual</label>
+          <div class="field-row">
+            <select id="vizPrefMode" class="ui-input" style="max-width:260px;">
+              <option value="spectrum">Spectrum</option>
+              <option value="milkdrop">Milkdrop</option>
+              <option value="ambient">Ambient</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="vizPrefPreset">Milkdrop: new preset every</label>
+          <div class="field-row">
+            <select id="vizPrefPreset" class="ui-input" style="max-width:260px;">
+              <option value="0">Track change only</option>
+              <option value="20">20 seconds</option>
+              <option value="40">40 seconds</option>
+              <option value="60">1 minute</option>
+              <option value="120">2 minutes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="vizPrefFps">Frame rate</label>
+          <div class="field-hint">Auto: 30 on touch devices and with calm motion, otherwise 60.</div>
+          <div class="field-row">
+            <select id="vizPrefFps" class="ui-input" style="max-width:260px;">
+              <option value="auto">Auto</option>
+              <option value="30">30</option>
+              <option value="60">60</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="auto-update-toggle">
+            <input type="checkbox" id="vizPrefPictures">
+            <span>Artist pictures as backdrop</span>
+          </label>
+          <label class="auto-update-toggle">
+            <input type="checkbox" id="vizPrefLogo">
+            <span>Artist logo</span>
+          </label>
+          <label class="auto-update-toggle">
+            <input type="checkbox" id="vizPrefLyrics">
+            <span>Lyrics over the visualizer</span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label class="auto-update-toggle">
+            <input type="checkbox" id="vizPrefCalm">
+            <span>Reduce flashing and motion</span>
+          </label>
+          <div class="field-hint">No Milkdrop, beat pulse or zoom. Follows the system setting until changed here.</div>
+        </div>
+
+      </div>
+
+      <div class="settings-tabpanel" id="settingsDownloadsPanel" role="tabpanel"></div>
+
+      <div class="settings-tabpanel" id="settingsDevicesPanel" role="tabpanel"></div>
+
+      <div class="settings-tabpanel" id="settingsBeetsPanel" role="tabpanel"></div>
+
+      <div class="settings-tabpanel" id="settingsKeybindsPanel" role="tabpanel"></div>
+
+    </div>
+    <div class="modal-foot">
+      <span class="save-status" id="saveStatus"></span>
+      <div class="actions">
+        <button class="ui-btn" id="cancelSettings">Cancel</button>
+        <button class="ui-btn ui-btn--primary" id="saveSettings">Validate &amp; Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="view-genres" class="app-view page">
+
+
+<div class="modal-overlay modal-overlay--danger" id="deleteGenreOverlay">
+  <div class="modal modal--danger">
+    <div class="modal-head">
+      <span class="danger-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v5"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></span>
+      <h2>Delete genre from library</h2>
+    </div>
+    <div class="modal-body">
+      <p class="danger-lead">You're about to remove <strong id="deleteGenreNames"></strong> from
+        <strong id="deleteGenreCount"></strong> across your <em>entire</em> library — not just the
+        current filter.</p>
+      <p class="danger-note" id="deleteGenreCapNote"></p>
+      <p class="danger-note">This stages the removal like any other edit — nothing is written until
+        you hit <strong>Write to files</strong> — but once written, it touches every one
+        of those files.</p>
+      <div class="ignore-genre-section" id="ignoreGenreSection">
+        <label class="ignore-genre-selectall" id="ignoreGenreSelectAllRow">
+          <input type="checkbox" id="ignoreGenreSelectAll">
+          <span>Also add to Last.fm ignore list <em>(applies to every artist)</em></span>
+        </label>
+        <div class="ignore-genre-list" id="ignoreGenreList"></div>
+        <p class="danger-note ignore-genre-hint">Written immediately to your beets config.yaml —
+          not staged, and not undone by Cancel on a later step.</p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="ui-btn" id="deleteGenreCancel">Cancel</button>
+      <button class="ui-btn ui-btn--danger-solid ui-btn--caps" id="deleteGenreConfirm">Yes, remove it</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay modal-overlay--danger" id="deleteBackupsOverlay">
+  <div class="modal modal--danger">
+    <div class="modal-head">
+      <span class="danger-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v5"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></span>
+      <h2>Delete all backups</h2>
+    </div>
+    <div class="modal-body">
+      <p class="danger-lead">You're about to permanently delete <strong id="deleteBackupsStat"></strong> from the backup folder.</p>
+      <p class="danger-note">These backups let you undo writes to files. Once deleted, past writes cannot be undone. Your music library is not touched.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="ui-btn" id="deleteBackupsCancel">Cancel</button>
+      <button class="ui-btn ui-btn--danger-solid ui-btn--caps" id="deleteBackupsConfirm">Yes, delete everything</button>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="mobile-sticky-tools glass-edge" id="mobileStickyTools">
+  <div class="filter-tools-body" id="filterToolsBody">
+    <div class="controls page-toolbar filter-bar">
+      <div class="search-box" id="searchBox">
+        <input id="searchInput" type="text" placeholder="Search or filter…" autocomplete="off" autocapitalize="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="suggestPopup" aria-autocomplete="list">
+        <button class="clear-x" id="clearSearch" title="Clear">×</button>
+      </div>
+      <button class="ui-btn" id="openGenreBrowser" title="Browse and manage all genres">Genres</button>
+      <button class="ui-btn toolbar-btn--collapse" id="openRuleList" type="button" title="Genre rules" aria-label="Genre rules"><svg class="toolbar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg><span class="toolbar-btn-label">Rules</span></button>
+      <button class="ui-btn view-btn" id="viewMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="viewMenu" title="Sort and view options">
+            <svg class="toolbar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="14" cy="6" r="2"/><path d="M4 6h8M16 6h4"/>
+              <circle cx="8" cy="12" r="2"/><path d="M4 12h2M10 12h10"/>
+              <circle cx="17" cy="18" r="2"/><path d="M4 18h11M19 18h1"/>
+            </svg>
+            <span class="view-btn-label" id="viewBtnLabel">Added</span>
+            <span class="view-btn-dir" id="viewBtnDir" aria-hidden="true">▼</span>
+          </button>
+    </div>
+
+    <div class="pill-ribbon" id="pillRibbon">
+      <div class="pill-ribbon-scroll" id="pillRibbonScroll" aria-label="Active filters (all must match)"></div>
+      <button type="button" class="ui-icon-btn ui-icon-btn--sm pill-expand" id="pillExpand" aria-expanded="false" aria-controls="pillRibbonScroll" title="Show all filters" aria-label="Show all filters">▾</button>
+      <span class="result-count" id="resultCount" aria-live="polite"></span>
+      <button class="ui-btn ui-btn--sm ui-btn--ghost pill-save" id="saveSmartPlaylistBtn" type="button" title="Save this filter as a smart playlist" aria-label="Save this filter as a smart playlist" hidden><svg class="toolbar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg><span class="pill-save-label">Save as playlist</span></button>
+      <button type="button" class="ui-btn ui-btn--sm ui-btn--ghost pill-clear-all" id="pillClearAll" title="Remove all filters" hidden>Clear</button>
+    </div>
+
+    <div class="bulk-bar selection-panel" id="bulkBar">
+      <div class="bulk-bar-top selection-panel-inner">
+        <label class="select-all-on-page" title="Select every track on this page">
+          <input type="checkbox" id="selectAllMobile" class="select-tristate" aria-label="Select all tracks on this page">
+          <span>Select page</span>
+        </label>
+        <span class="bulk-info" id="bulkInfo">
+          <span class="bulk-counts" id="bulkInfoText"><span class="bulk-count">0 selected</span></span>
+          <button class="clear-sel-x" id="clearSelectionInline" title="Clear selection" aria-label="Clear selection">✕</button>
+        </span>
+        <div class="results-tools">
+          <button class="ui-btn ui-btn--tint edit-tags-btn pill-toggle-btn" id="pillToggleBtn" title="Edit selected tags" aria-label="Edit selected tags">
+            <svg class="toolbar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+              <circle cx="7" cy="7" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="toolbar-btn-label">Edit tags</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="libedit-banner" id="libEditBanner" role="region" aria-label="Editing a smart playlist" hidden>
+      <div class="libedit-banner-inner">
+        <span class="msg" id="libEditMsg">Editing playlist</span>
+        <button type="button" class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--hover-danger" id="libEditDiscard">Discard</button>
+        <button type="button" class="ui-btn ui-btn--sm" id="libEditSaveNew">Save as new</button>
+        <button type="button" class="ui-btn ui-btn--sm ui-btn--primary" id="libEditSave">Save</button>
+      </div>
+    </div>
+
+    <div class="commit-banner" id="commitBanner">
+      <div class="commit-banner-inner">
+        <span class="msg" id="commitMsg">0 changes pending</span>
+        <button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--hover-danger" id="discardBtn">Discard</button>
+        <button class="ui-btn ui-btn--sm ui-btn--primary" id="commitBtn"><span class="lbl-long">Write to files</span><span class="lbl-short">Write</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view-menu" id="viewMenu" role="dialog" aria-label="Sort and view options">
+  <div class="view-menu-title">Sort by</div>
+  <div class="view-menu-seg" id="sortFieldSeg">
+    <button type="button" class="view-menu-opt" data-sort="added">Added</button>
+    <button type="button" class="view-menu-opt" data-sort="track">Title</button>
+    <button type="button" class="view-menu-opt" data-sort="track_no">Track #</button>
+    <button type="button" class="view-menu-opt" data-sort="artist">Artist</button>
+    <button type="button" class="view-menu-opt" data-sort="album">Album</button>
+    <button type="button" class="view-menu-opt" data-sort="year">Year</button>
+    <button type="button" class="view-menu-opt" data-sort="random">Random</button>
+  </div>
+  <button type="button" class="view-menu-more" id="sortMoreBtn" aria-expanded="false" aria-controls="sortMoreSeg">More sort options<span class="view-menu-more-caret" aria-hidden="true">▾</span></button>
+  <div class="view-menu-seg" id="sortMoreSeg" hidden>
+    <button type="button" class="view-menu-opt" data-sort="rating">Rating</button>
+    <button type="button" class="view-menu-opt" data-sort="plays">Play count</button>
+    <button type="button" class="view-menu-opt" data-sort="popularity" title="Listeners on ListenBrainz (Settings turns it on)">Popularity</button>
+    <button type="button" class="view-menu-opt" data-sort="album_added">Album added</button>
+  </div>
+  <div class="view-menu-seg" id="sortDirSeg">
+    <button type="button" class="view-menu-opt" data-dir="-1">▼ Descending</button>
+    <button type="button" class="view-menu-opt" data-dir="1">▲ Ascending</button>
+  </div>
+  <button type="button" class="view-menu-row" id="groupAlbumsBtn" role="switch" aria-checked="false" title="Group by album in disc and track order; the sort orders the albums.">
+    <svg class="toolbar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg>
+    <span>Group by album</span>
+    <span class="view-switch" aria-hidden="true"></span>
+  </button>
+  <button type="button" class="view-menu-row" id="selectPageMenuBtn">
+    <svg class="toolbar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
+    <span>Select all filter matches</span>
+  </button>
+  <button type="button" class="view-menu-row view-menu-row--tags" id="toggleGenreTags" role="switch" aria-checked="true">
+    <svg class="toolbar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>
+    <span>Show genre tags</span>
+    <span class="view-switch" aria-hidden="true"></span>
+  </button>
+  <button type="button" class="view-menu-row" id="saveSmartPlaylistMenuBtn" title="Save as smart playlist">
+    <svg class="toolbar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>
+    <span>Save filter as smart playlist</span>
+  </button>
+  <button type="button" class="view-menu-row" id="queueAllMatches" title="Add all filtered tracks to the queue">
+    <svg class="toolbar-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h6"/><path d="M18 14v6M15 17h6"/></svg>
+    <span>Queue all filtered tracks</span>
+  </button>
+</div>
+
+<table class="tracks-table">
+  <thead>
+    <tr>
+      <th class="play-col"></th>
+      <th class="sortable" data-key="track">Title</th>
+      <th class="sortable" data-key="artist">Artist</th>
+      <th class="sortable" data-key="album">Album</th>
+      <th class="sortable" data-key="year">Year</th>
+      <th>Genres</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<div id="paginationHost"></div>
+
+</section>
+
+<div id="view-root" class="app-view hidden"></div>
+
+<audio id="playerAudio" preload="none"></audio>
+<div class="player-bar no-art" id="playerBar">
+  <div class="p-backdrop" aria-hidden="true"><div class="p-backdrop-img"></div></div>
+  <!-- A div, not a button: on the phone sheet the heart and stars live inside it (player.js), and a button cannot hold buttons. -->
+  <div class="p-art" id="pArt" role="button" tabindex="0" title="Open album details" aria-label="Open album details">
+    <img class="p-art-img" id="pArtImg" alt="" draggable="false">
+    <span class="p-art-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+  </div>
+
+  <div class="player-meta">
+    <div class="p-track" id="pTrack">Nothing playing</div>
+    <div class="p-artist" id="pArtist"></div>
+    <div class="p-album">
+      <span class="p-album-name" id="pAlbum"></span>
+      <span class="p-sep" id="pSep" style="display:none;">·</span>
+      <span class="p-year" id="pYear"></span>
+    </div>
+    <div class="p-genres" id="pGenres"></div>
+  </div>
+
+  <div class="player-main">
+    <div class="player-transport">
+      <button class="ui-icon-btn ui-icon-btn--sm player-control p-shuffle" id="pShuffle" title="Shuffle off" aria-label="Toggle shuffle" aria-pressed="false"></button>
+      <button class="ui-icon-btn ui-icon-btn--sm player-control" id="pPrev" title="Previous track" aria-label="Previous track"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6z"/><path d="M19 5.5v13L9.5 12z"/></svg></button>
+      <button class="ui-icon-btn player-control p-playpause" id="pPlayPause" title="Play/Pause" aria-label="Play or pause"></button>
+      <button class="ui-icon-btn ui-icon-btn--sm player-control" id="pNext" title="Next track" aria-label="Next track"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2z"/><path d="M5 5.5v13L14.5 12z"/></svg></button>
+      <button class="ui-icon-btn ui-icon-btn--sm player-control p-repeat" id="pRepeat" title="Repeat off" aria-label="Toggle repeat" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+    </div>
+    <div class="player-seek">
+      <span class="p-time" id="pElapsed">0:00</span>
+      <input type="range" class="bar-range" id="pSeek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+      <span class="p-time" id="pDuration">0:00</span>
+    </div>
+  </div>
+
+  <div class="player-actions">
+    <button class="ui-icon-btn ui-icon-btn--sm p-favorite" id="pFavorite" title="Favorite" aria-label="Favorite" aria-pressed="false">
+      <span class="p-favorite-icon p-favorite-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 14.5 3.5 8.9a4.4 4.4 0 0 1 8.5-1.6A4.4 4.4 0 0 1 20.5 8.9c0 5.6-8.5 11.6-8.5 11.6z"/></svg></span>
+      <span class="p-favorite-icon p-favorite-fill"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 14.5 3.5 8.9a4.4 4.4 0 0 1 8.5-1.6A4.4 4.4 0 0 1 20.5 8.9c0 5.6-8.5 11.6-8.5 11.6z"/></svg></span>
+    </button>
+    <div class="p-rating" id="pRating" aria-label="Rating">
+      <button data-rating="1" title="1 star" aria-label="Rate 1 star"><svg class="star-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.7 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.5 9.5l6.6-.9z"/></svg></button>
+      <button data-rating="2" title="2 stars" aria-label="Rate 2 stars"><svg class="star-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.7 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.5 9.5l6.6-.9z"/></svg></button>
+      <button data-rating="3" title="3 stars" aria-label="Rate 3 stars"><svg class="star-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.7 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.5 9.5l6.6-.9z"/></svg></button>
+      <button data-rating="4" title="4 stars" aria-label="Rate 4 stars"><svg class="star-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.7 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.5 9.5l6.6-.9z"/></svg></button>
+      <button data-rating="5" title="5 stars" aria-label="Rate 5 stars"><svg class="star-glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.7 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.5 9.5l6.6-.9z"/></svg></button>
+    </div>
+    <div class="player-volume">
+      <button class="ui-icon-btn ui-icon-btn--sm p-vol-btn" id="pVolBtn" title="Volume" aria-label="Volume"></button>
+      <div class="vol-popup" id="volPopup"><input type="range" class="bar-range" id="pVolume" min="0" max="100" value="80" step="1" aria-label="Volume"><span class="vol-readout" id="pVolReadout" aria-hidden="true">80%</span></div>
+    </div>
+    <button class="ui-icon-btn ui-icon-btn--sm p-queue" id="pQueueToggle" title="Queue" aria-label="Show queue"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M18 14.5v5l4-2.5z" fill="currentColor"/></svg></button>
+    <button class="ui-icon-btn ui-icon-btn--sm p-artist-btn" id="pArtistBtn" title="Artist details" aria-label="Artist details"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></button>
+    <button class="ui-icon-btn ui-icon-btn--sm p-details-lock" id="pDetailsLock" title="Lock the details screens to the playing track" aria-label="Lock the details screens to the playing track" aria-pressed="false"></button>
+    <button class="ui-icon-btn ui-icon-btn--sm p-details" id="pDetails" title="Now playing details" aria-label="Now playing details"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+    <button class="ui-icon-btn ui-icon-btn--sm p-collapse" id="pCollapse" title="Collapse player" aria-label="Collapse player"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <!-- Retired: closing/stopping via the player is no longer exposed in the UI (the player
+         is always visible, minimized or expanded). Left in place, hidden (see .p-close in
+         shell.css), since the handler in player.js is kept for possible future use. -->
+    <button class="ui-icon-btn ui-icon-btn--sm ui-icon-btn--hover-danger p-close" id="pClose" title="Stop" aria-label="Stop">×</button>
+  </div>
+
+  <!-- v0.24.1: inline "Up next" disabled — was taking over the whole Now Playing sheet on mobile (see
+       CHANGELOG). Stays in the DOM, hidden via .player-queue{display:none} in shell.css, so it's a
+       CSS/JS-only re-enable once debugged. The queue button opens the Queue drawer on mobile again. -->
+  <div class="player-queue" id="playerQueue">
+    <div class="player-queue-head">
+      <span class="player-queue-title">Up next</span>
+      <button class="ui-btn ui-btn--sm ui-btn--ghost" id="playerQueueClear" title="Clear queue">Clear</button>
+    </div>
+    <div class="player-queue-list" id="playerQueueList"></div>
+  </div>
+
+  <button class="ui-icon-btn player-control p-playpause p-mini-playpause" id="pMiniPlayPause" title="Play/Pause" aria-label="Play or pause"></button>
+</div>
+
+<div class="art-lightbox" id="artLightbox">
+  <button class="art-lightbox-close" id="artLightboxClose" aria-label="Close artwork">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img class="art-lightbox-img" id="artLightboxImg" alt="">
+</div>
+
+<div class="ui-drawer-overlay" id="ruleListOverlay">
+  <div class="ui-drawer ui-drawer--wide" id="ruleListPanel">
+    <div class="ui-drawer-head">
+      <div>
+        <h2>Genre Rules</h2>
+        <div class="ui-drawer-subtitle" id="ruleListSubtitle">Saved filters that add or remove genres</div>
+      </div>
+      <button class="modal-close ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm" id="closeRuleList" title="Close">×</button>
+    </div>
+    <div class="ui-drawer-body" id="ruleListPanelBody"></div>
+  </div>
+</div>
+
+<div class="ui-drawer-overlay" id="genrePanelOverlay">
+  <div class="ui-drawer ui-drawer--left" id="genrePanel">
+    <div class="ui-drawer-head">
+      <div>
+        <h2>Genre Browser</h2>
+        <div class="ui-drawer-subtitle" id="genrePanelSubtitle"></div>
+      </div>
+      <button class="modal-close ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm" id="closeGenrePanel" title="Close">×</button>
+    </div>
+    <div class="genre-panel-filter">
+      <div class="search-box">
+        <input id="genreFilterInput" type="text" placeholder="Filter genres…">
+        <button class="clear-x" id="clearGenreFilter" title="Clear">×</button>
+      </div>
+    </div>
+    <div class="genre-panel-body">
+      <table class="genre-panel-table">
+        <thead>
+          <tr>
+            <th class="sortable" data-key="name">Genre <span class="sort-arrow" id="genreSortArrowName"></span></th>
+            <th class="sortable count-col" data-key="count">Tracks <span class="sort-arrow" id="genreSortArrowCount"></span></th>
+          </tr>
+        </thead>
+        <tbody id="genrePanelBody"></tbody>
+      </table>
+    </div>
+    <div class="genre-panel-actions" id="genrePanelActions">
+      <button class="ui-btn ui-btn--soft ui-btn--caps" id="genreActionApply">Apply filter</button>
+      <button class="ui-btn ui-btn--danger ui-btn--caps" id="genreActionDelete">Delete genre</button>
+    </div>
+  </div>
+</div>
+
+<div class="ui-drawer-overlay" id="detailOverlay">
+  <div class="ui-drawer" id="detailPanel">
+    <div class="ui-drawer-head">
+      <div>
+        <h2 id="detailTitleText">Track details</h2>
+        <div class="ui-drawer-subtitle" id="detailSubtitle"></div>
+      </div>
+      <button class="modal-close ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm" id="closeDetail" title="Close">×</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+</div>
+
+<div class="ui-drawer-overlay" id="tagEditOverlay">
+  <div class="ui-drawer ui-drawer--tag-edit" id="tagEditPanel">
+    <div class="ui-drawer-head">
+      <div>
+        <h2>Tag editor</h2>
+        <div class="ui-drawer-subtitle" id="tagEditSubtitle">Edit metadata for the selected tracks.</div>
+      </div>
+      <button class="modal-close ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm" id="closeTagEdit" title="Close">×</button>
+    </div>
+    <div class="ui-drawer-body tag-edit-drawer-body">
+
+      <div class="genre-edit-panel" id="genreEditPanel">
+
+          <div class="tag-edit-controls-section">
+            <div class="genre-edit-title">Tag editing controls</div>
+            <div class="genre-edit-actions">
+              <button class="ui-btn ui-btn--soft tag-edit-save" id="stageTagEditsBtn" type="button" disabled>Stage changes</button>
+              <button class="ui-icon-btn ui-icon-btn--hover-danger" id="saveEditAsRule" title="Save as Genre Rule" style="display:none;">
+                <span class="funnel-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12l-4.5 5.5V13l-3 1.5V8.5L2 3z"/></svg></span>
+                <span class="badge-sup badge-sup-top-right" style="color:var(--green);">▶</span>
+              </button>
+            </div>
+          </div>
+
+        <div class="genre-edit-section-title">Genre</div>
+        <div class="genre-edit-field" data-field="add">
+          <div class="genre-edit-field-label">Add</div>
+          <div class="genre-edit-pillbox" id="addGenreBox">
+            <input type="text" id="addGenreInput" class="genre-edit-input" placeholder="Genre…"
+                   autocomplete="off" autocapitalize="off" spellcheck="false"
+                   role="combobox" aria-expanded="false" aria-controls="addGenrePopup" aria-label="Add genre to selected tracks">
+            <button class="ui-icon-btn ui-icon-btn--positive" id="addGenreBtn" title="Add genre to selected tracks">+</button>
+          </div>
+        </div>
+
+        <div class="genre-edit-field" data-field="remove">
+          <div class="genre-edit-field-label">Remove</div>
+          <div class="genre-edit-pillbox" id="removeGenreBox">
+            <input type="text" id="removeGenreInput" class="genre-edit-input" placeholder="Genre…"
+                   autocomplete="off" autocapitalize="off" spellcheck="false"
+                   role="combobox" aria-expanded="false" aria-controls="removeGenrePopup" aria-label="Remove genre from selected tracks">
+            <button class="ui-icon-btn ui-icon-btn--danger" id="removeGenreBtn" title="Remove genre from selected tracks">−</button>
+          </div>
+        </div>
+
+
+
+        <div id="tagEditMetaSection">
+        <div class="genre-edit-title">Metadata</div>
+        <div class="tag-edit-fields" id="tagEditFields"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="suggest-popup" id="suggestPopup" role="listbox" aria-label="Filter suggestions"></div>
+<div class="modal-overlay" id="queueAllMatchesOverlay">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="queueAllMatchesTitle">
+        <div class="modal-head">
+          <h2 id="queueAllMatchesTitle">Add filtered tracks to queue</h2>
+        </div>
+        <div class="modal-body">
+          <p id="queueAllMatchesMessage"></p>
+        </div>
+        <div class="modal-foot">
+          <button class="ui-btn" id="queueAllMatchesCancel">Cancel</button>
+          <button class="ui-btn ui-btn--primary" id="queueAllMatchesAdd">Add to queue</button>
+          <button class="ui-btn ui-btn--danger-solid" id="queueAllMatchesReplace">Clear queue &amp; add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="genre-edit-popup" id="addGenrePopup" role="listbox" aria-label="Genres in library"></div>
+    <div class="genre-edit-popup" id="removeGenrePopup" role="listbox" aria-label="Genres on selected tracks"></div>
+
+<script src="/assets/js/shared/core.js"></script>
+<script src="/assets/js/shared/ui.js"></script>
+<script src="/assets/js/shared/folder-picker.js"></script>
+<script src="/assets/js/shared/controls.js"></script>
+<script src="/assets/js/shared/playlist-picker.js"></script>
+<script src="/assets/js/shared/playlist-image.js"></script>
+<script src="/assets/js/shared/suggest-popup.js"></script>
+<script src="/assets/js/shared/detail.js"></script>
+<script src="/assets/js/shared/image-viewer.js"></script>
+<script src="/assets/js/shared/criteria.js"></script>
+<script src="/assets/js/shared/smart-playlist-dialog.js"></script>
+<script src="/assets/js/shared/condition-editor.js"></script>
+<script src="/assets/js/details/album.js"></script>
+<script src="/assets/js/details/artist-missing.js"></script>
+<script src="/assets/js/details/artist-fanart.js"></script>
+<script src="/assets/js/details/artist.js"></script>
+<script src="/assets/js/details/lyrics.js"></script>
+<script src="/assets/js/visualizer.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/capabilities.js"></script>
+<script src="/assets/js/queue.js"></script>
+<script src="/assets/js/nomatch-model.js"></script>
+<script src="/assets/js/downloads.js"></script>
+<script src="/assets/js/nomatch-panel.js"></script>
+<script src="/assets/js/nomatch-browser.js"></script>
+<script src="/assets/js/identify.js"></script>
+<script src="/assets/js/view-state.js"></script>
+<script src="/assets/js/library-criteria.js"></script>
+<script src="/assets/js/library-edit-mode.js"></script>
+<script src="/assets/js/state.js"></script>
+<script src="/assets/js/filter-bar.js"></script>
+<script src="/assets/js/table.js"></script>
+<script src="/assets/js/genre-edit.js"></script>
+<script src="/assets/js/selection-actions.js"></script>
+<script src="/assets/js/player.js"></script>
+<script src="/assets/js/shared/player-bridge.js"></script>
+<script src="/assets/js/dj-panel.js"></script>
+<script src="/assets/js/queue-panel.js"></script>
+<script src="/assets/js/detail-panel.js"></script>
+<script src="/assets/js/genre-panel.js"></script>
+<script src="/assets/js/library-sync.js"></script>
+<script src="/assets/js/rule-list.js"></script>
+<script src="/assets/js/settings.js"></script>
+<script src="/assets/js/downloads-settings.js"></script>
+<script src="/assets/js/devices.js"></script>
+<script src="/assets/js/beets-schema.js"></script>
+<script src="/assets/js/beets-settings.js"></script>
+<script src="/assets/js/keybinds.js"></script>
+<script src="/assets/js/init.js"></script>
+<script type="module" src="/assets/js/router.js"></script>
+</body>
+</html>

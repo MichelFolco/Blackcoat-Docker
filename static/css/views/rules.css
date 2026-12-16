@@ -1,0 +1,139 @@
+/* Genre Rules: the rule list in the drawer, its review modal, and the rule editor modal.
+   Buttons, pills, chips, inputs, empty states and drawer/modal chrome all come from the shared components
+   (components.css); only the row layout lives here. */
+.rl-wrap{ display:flex; flex-direction:column; gap: var(--space-4); padding: var(--space-4) 22px var(--space-8); }
+.rl-toolbar{ display:flex; align-items:center; justify-content:flex-end; }
+.rl-toolbar .ui-btn svg{ width:14px; height:14px; margin-right: var(--space-2); }
+.rl-list-panel{ display:flex; flex-direction:column; gap: var(--space-2); }
+
+.rl-row{
+  display:flex; align-items:flex-start; gap: var(--space-3);
+  background: var(--panel-2); border:1px solid var(--line); border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, opacity var(--dur-fast) ease;
+}
+.rl-row:hover{ border-color: var(--amber-dim); }
+.rl-row.dragging{ opacity:0.4; }
+.rl-row.just-created{ border-color: var(--amber); box-shadow: 0 0 0 3px var(--amber-glow-soft); }
+.rl-row.is-disabled .rl-row-main{ opacity:0.5; }
+
+/* Grip + run position. The number is what "run in order" means, so it needs no caption. */
+.rl-row-lead{
+  display:flex; flex-direction:column; align-items:center; gap:2px; flex:none; width:22px;
+  color: var(--text-dim); cursor:grab; user-select:none; padding-top:2px;
+}
+.rl-row-lead:active{ cursor:grabbing; }
+.rl-grip svg{ width:14px; height:14px; display:block; opacity:0.6; }
+.rl-row:hover .rl-grip svg{ opacity:1; color: var(--amber); }
+.rl-order{ font-family: var(--font-mono); font-size: var(--fs-xs); }
+
+.rl-enabled{ flex:none; margin-top:3px; }
+
+.rl-row-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap: var(--space-2); }
+.rl-row-name{
+  font-size: var(--fs-base); font-weight:600; color: var(--text);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  cursor:text; border-bottom:1px dashed transparent; align-self:flex-start; max-width:100%;
+}
+.rl-row-name:hover{ border-bottom-color: var(--line); }
+.rl-row-name-input{ width:100%; height: var(--control-h-sm, 32px); }
+
+/* Filter pills and genre chips are the app's own, shown compact and read-only. */
+.rl-row-summary{ display:flex; flex-direction:column; gap: var(--space-2); min-width:0; }
+.rl-row-filter, .rl-row-changes{ display:flex; flex-wrap:wrap; gap: var(--space-1); align-items:center; }
+.rl-pill{ height:24px; padding-right:10px; border-radius:12px; font-size: var(--fs-xs); }
+.rl-row-changes .chip{ min-height:24px; border-radius:12px; padding:0 8px; }
+.rl-search{ font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-dim); }
+.rl-search--all{ font-style:italic; }
+
+.rl-row-actions{ display:flex; gap: var(--space-1); flex-shrink:0; }
+.rl-row-actions .ui-icon-btn svg{ width:16px; height:16px; }
+
+@media (max-width: 560px){
+  .rl-wrap{ padding: var(--space-3) 18px var(--space-8); }
+  .rl-row{ flex-wrap:wrap; }
+  .rl-row-main{ flex-basis: calc(100% - 90px); }
+  .rl-row-actions{ margin-left:auto; }
+}
+
+/* Empty state text (the shared .empty-state supplies centering, spacing and the glyph). */
+.rl-empty-title{ color: var(--text); font-size: var(--fs-base); font-weight:600; margin-bottom: var(--space-2); }
+.rl-empty-text{ max-width: 34ch; margin: 0 auto; font-size: var(--fs-md); line-height:1.5; }
+.rl-empty-text b{ color: var(--amber); font-weight:600; }
+
+/* Review changes modal */
+.rl-preview-summary{ display:flex; gap: var(--space-5); font-size: var(--fs-md); color: var(--text-dim); flex-wrap:wrap; }
+.rl-preview-summary span b{ color: var(--amber); font-family: var(--font-mono); margin-left: var(--space-1); }
+.rl-preview-rules table, .rl-preview-changes table{ width:100%; border-collapse:collapse; font-size: var(--fs-md); }
+.rl-preview-rules th, .rl-preview-changes th{
+  text-align:left; padding: var(--space-2) var(--space-3);
+  font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing:0.08em; text-transform:uppercase;
+  color: var(--text-dim); border-bottom:1px solid var(--line); background: var(--panel);
+  position:sticky; top:0; white-space:nowrap;
+}
+.rl-preview-rules td, .rl-preview-changes td{ padding: var(--space-2) var(--space-3); border-bottom:1px solid var(--line); }
+.rl-preview-rules th.num, .rl-preview-rules td.num{ text-align:right; font-family: var(--font-mono); }
+.rl-preview-changes tbody tr:hover{ background: var(--panel-2); }
+.rl-preview-rules, .rl-preview-changes{ border:1px solid var(--line); border-radius: var(--radius-lg); overflow:auto; }
+.rl-preview-changes{ max-height:280px; }
+.rl-genre-diff{ display:flex; flex-wrap:wrap; gap: var(--space-1); }
+.rl-backup-toggle{ display:flex; align-items:center; gap: var(--space-2); font-size: var(--fs-md); }
+.rl-toast{ font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-dim); white-space:pre-wrap; }
+.rl-toast:empty{ display:none; }
+
+/* ---- Rule editor modal ---- */
+
+.rl-editor-body{ display:flex; flex-direction:column; gap: var(--space-5); }
+.rl-editor-name{ width:100%; }
+.rl-editor-enabled{ display:flex; align-items:center; gap: var(--space-2); font-size: var(--fs-md); color: var(--text-dim); }
+
+.rl-token-field{ position:relative; }
+
+.rl-token-pills{ display:flex; flex-wrap:wrap; gap: var(--space-1); margin-bottom: var(--space-2); }
+
+.rl-token-pills:empty{ display:none; }
+
+.rl-token-input{
+  width:100%; box-sizing:border-box; padding:8px 10px;
+  background: var(--glass-fill-well); border:1px solid rgba(255,238,210,0.10); border-radius: var(--radius-lg);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.50), 0 1px 0 rgba(255,238,210,0.06);
+  color: var(--text); font-size: var(--fs-base);
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur) ease;
+}
+
+.rl-token-input:focus{
+  outline:none; border-color: var(--amber);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.55), 0 0 0 3px var(--amber-glow-soft), 0 0 20px rgba(232,163,61,0.16);
+}
+
+.rl-token-popup{
+  display:none; position:absolute; left:0; right:0; top:100%; margin-top:4px; z-index: var(--z-suggest);
+  background: var(--panel-2); border:1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+  max-height:240px; overflow-y:auto; overscroll-behavior:contain; padding:4px 0;
+}
+
+.rl-token-popup.show{ display:block; }
+
+.rl-token-popup-section{
+  padding: 6px 12px 2px; font-family:var(--font-mono); font-size: var(--fs-2xs);
+  text-transform:uppercase; letter-spacing:0.05em; color: var(--text-dim);
+}
+
+.rl-token-popup-item{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  min-height:32px; padding:7px 12px; font-size: var(--fs-md); color: var(--text); cursor:pointer;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+.rl-token-popup-item:hover, .rl-token-popup-item.is-active{ background: var(--panel); }
+.rl-token-popup-item.is-active{ box-shadow: inset 2px 0 0 var(--amber); }
+
+.rl-token-popup-create{
+  padding: 9px 12px; border-bottom:1px solid var(--line); cursor:pointer;
+  color: var(--teal); font-size: var(--fs-md);
+}
+
+.rl-token-popup-create:hover, .rl-token-popup-create.is-active{ background: var(--amber-glow-soft); }
+
+.rl-token-popup-empty{ padding: 14px 12px; color: var(--text-dim); font-size: var(--fs-md); }

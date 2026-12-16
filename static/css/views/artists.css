@@ -1,0 +1,64 @@
+/* Artists tab. The grid and card shell are the Albums tab's (.album-grid, .album-card); only the extra lines differ. */
+
+.artists-origin{ margin: 0 0 var(--space-3); font-size: var(--fs-sm); color: var(--text-dim); }
+
+.artist-card-origin, .artist-card-genres{
+  font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-dim);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.artist-card-origin{ color: var(--text-muted); }
+.artist-card-origin.is-manual{ font-style: italic; }
+.artist-card-genres{ opacity: .8; }
+
+/* Fanart.tv picker (below the full-screen picture viewer) */
+.fa-overlay{ position:fixed; inset:0; z-index:calc(var(--z-lightbox) - 1); display:flex; align-items:center; justify-content:center; background:rgba(8,7,5,.85); padding:12px; }
+.fa-panel{ display:flex; flex-direction:column; width:min(980px,100%); max-height:100%; background:var(--panel); border:1px solid var(--line); border-radius:10px; color:var(--text); }
+.fa-head, .fa-foot{ display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 14px; }
+.fa-foot{ justify-content:flex-end; }
+.fa-body{ overflow:auto; padding:0 14px; min-height:120px; }
+.fa-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; }
+.fa-grid--background, .fa-grid--logo, .fa-grid--banner{ grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr)); }
+.fa-pick{ display:block; width:100%; aspect-ratio:1; padding:0; background:var(--bg); border:3px solid var(--line); border-radius:6px; cursor:pointer; }
+.fa-grid--background .fa-pick{ aspect-ratio:16/9; }
+.fa-grid--logo .fa-pick{ aspect-ratio:5/2; }
+.fa-grid--banner .fa-pick{ aspect-ratio:5/1; }
+.fa-pick img{ width:100%; height:100%; object-fit:contain; }
+.fa-pick[aria-pressed="true"]{ border-color:#e0a030; }
+.fa-pick:disabled{ opacity:.4; cursor:default; }
+.fa-meta{ display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); white-space:pre; }
+.fa-btn{ padding:6px 12px; margin:4px 0; background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:6px; cursor:pointer; }
+.fa-btn--go{ border-color:#e0a030; }
+.fa-btn:disabled{ opacity:.5; cursor:default; }
+
+/* Artist Pictures section: one grid per type, shaped to fit it */
+.detail-pics-label{ margin:14px 0 6px; font-size:13px; color:var(--text-muted); }
+.detail-pics--portrait .detail-pic{ aspect-ratio:1; }
+.detail-pics--logo .detail-pic{ aspect-ratio:5 / 2; }
+.detail-pics--banner .detail-pic{ aspect-ratio:5 / 1; }
+.detail-pics--portrait .detail-pic img, .detail-pics--logo .detail-pic img, .detail-pics--banner .detail-pic img{ object-fit:contain; }
+.detail-pics--banner{ grid-template-columns:repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+
+/* Artists tab: Library | Discover switch and the Discover screen */
+.artists-modes{ display:inline-flex; margin: var(--space-3) var(--page-pad) 0; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--panel-2); }
+.artists-modes button{ padding:6px 18px; background:none; border:0; color:var(--text-muted); font:inherit; cursor:pointer; }
+.artists-modes button[aria-pressed="true"]{ background:var(--amber-dim); color:var(--text); }
+.discover-bar{ display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-2); }
+.discover-field{ display:inline-flex; align-items:center; gap:8px; color:var(--text-muted); font-size:13px; }
+.discover-field select{ background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 8px; max-width:200px; }
+.discover-field input[type="range"]{ width:140px; accent-color: var(--amber); }
+.discover-status{ margin-bottom: var(--space-2); }
+.discover-progress{ display:block; width:100%; max-width:420px; height:6px; margin-bottom: var(--space-4); accent-color: var(--amber); }
+.discover-card .album-card-artist{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.discover-actions{ display:flex; gap:6px; margin-top:8px; }
+.discover-actions .ui-btn{ flex:1; padding:4px 6px; font-size:12px; text-align:center; text-decoration:none; }
+.discover-card .album-card-art[data-act="open"], .discover-card .album-card-title[data-act="open"]{ cursor:pointer; }
+.discover-card .album-card-title[data-act="open"]:hover{ color: var(--amber); }
+.discover-block{
+  position:absolute; top:8px; right:8px; width:30px; height:30px; display:grid; place-items:center; padding:0;
+  border:1px solid rgba(255,238,210,0.18); border-radius:50%; cursor:pointer;
+  background: rgba(10,8,6,0.72); color: var(--text); backdrop-filter: blur(4px);
+  opacity:0; transition: opacity .15s, color .15s, border-color .15s;
+}
+.discover-card:hover .discover-block, .discover-card:focus-within .discover-block, .discover-block:focus-visible{ opacity:1; }
+.discover-block:hover{ color: var(--red); border-color: var(--red); }
+@media (hover: none){ .discover-block{ opacity:.85; } }   /* touch: no hover, so the glyph stays visible */

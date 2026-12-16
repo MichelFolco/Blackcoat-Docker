@@ -1,0 +1,184 @@
+/* Design tokens — the single source of truth for colour, type, spacing, sizing, layering and motion.
+   Nothing in this file selects an element. New CSS should reference these instead of literal values.
+
+   Breakpoints (media queries cannot read custom properties, so they are a convention):
+     --bp-tablet  700px   navigation and page layout switch to the mobile form
+     --bp-phone   560px   modals and drawers go full-screen
+   The same numbers are exported to scripts as GM.bp (static/js/shared/ui.js). */
+
+:root{
+  /* ---- Colour: surfaces & text ---- */
+  --bg: #171512;
+  --panel: #201d19;
+  --panel-2: #292520;
+  --line: #3a352e;
+  --text: #e9e3d8;
+  --text-dim: #9c9485;
+  --text-muted: #b7af9f;
+
+  /* ---- Colour: accents ---- */
+  --amber: #e8a33d;
+  --amber-dim: #6b5230;
+  --teal: #5fa8a0;
+  --teal-dim: #2c4643;
+  --red: #c1554a;
+  --red-dim: #4a2d2a;
+  --red-pale: #3a2624;
+  --red-pale-border: #7a3d36;
+  --red-soft: #e0776b;      /* error text on dark surfaces */
+  --red-hover: #d8695c;
+  --green: #6fae5a;
+  --green-dim: #33482c;
+  --pink: #e88aa6;          /* hover-only warm pink: favorites, destructive-adjacent gestures */
+
+  /* Text/icon colour used ON a solid accent fill */
+  --on-amber: #231a08;
+  --on-red: #1c1110;
+  --on-green: #0f1e1c;
+
+  /* ---- Player glass ---- */
+  --glass-bg: rgba(32, 28, 22, 0.62);
+  --glass-bg-2: rgba(41, 35, 26, 0.55);
+  --glass-border: rgba(232, 163, 61, 0.22);
+  --glass-border-soft: rgba(233, 227, 216, 0.09);
+  --glass-highlight: rgba(255, 238, 210, 0.14);
+  --amber-glow: rgba(232, 163, 61, 0.45);
+  --amber-glow-soft: rgba(232, 163, 61, 0.16);
+
+  /* ---- Glass (v0.23): translucent panels that float over the ambient page glow ----
+     Fills are translucent so backdrop-filter has something to blur; --glass-edge is the 1px gradient
+     rim (bright top-left, warm bottom-right) drawn by .glass-edge; --elev-* are the two shadow levels. */
+  --glass-fill-1: rgba(41, 37, 32, 0.50);     /* toolbar card, page toolbars */
+  --glass-fill-2: rgba(30, 26, 21, 0.68);     /* docked panels: player, tab bar */
+  --glass-fill-well: rgba(10, 9, 7, 0.34);    /* recessed wells inside glass: search fields */
+  --glass-blur-1: blur(14px) saturate(150%);
+  --glass-blur-2: blur(24px) saturate(180%);
+  --glass-edge: linear-gradient(140deg, rgba(255,238,210,0.34), rgba(255,238,210,0.07) 36%, rgba(232,163,61,0.05) 64%, rgba(232,163,61,0.32));
+  --elev-1: 0 1px 0 rgba(255,238,210,0.07) inset, 0 8px 24px rgba(0,0,0,0.30);
+  --elev-2: 0 1px 0 rgba(255,238,210,0.10) inset, 0 -1px 0 rgba(0,0,0,0.45) inset, 0 16px 40px rgba(0,0,0,0.50), 0 3px 8px rgba(0,0,0,0.35);
+  --ambient-amber: rgba(232, 163, 61, 0.13);  /* page glow behind the glass (base.css) */
+  --ambient-teal: rgba(95, 168, 160, 0.09);
+  --tabbar-inset: 10px;                       /* gap between the floating tab bar and the screen edge */
+
+  /* ---- Album card hover dim ---- */
+  --card-dim: rgba(10, 9, 7, 0.45);           /* hover-dim on album art; keeps overlay controls legible */
+
+  /* ---- Typography ---- */
+  --font-ui: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --fs-2xs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-base: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 22px;
+  /* Track lists: one row look everywhere, taken from the Library list (title over a mono artist - album line). */
+  --trk-title: 14px;           /* 15px on the phone (components.css) */
+  --trk-sub: 11px;
+  --trk-pad-y: 10px;
+  --trk-pad-x: 14px;
+  --trk-gap: 8px;
+  --trk-lead: 44px;            /* play button / cover / grip slot at the row's start */
+  --trk-playing-bg: rgba(232,163,61,0.06);
+  --fs-icon: 16px;          /* glyph inside an icon button */
+
+  /* ---- Spacing (4px grid) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --page-pad: 28px;         /* horizontal page gutter; 14px on mobile */
+
+  /* ---- Radii ---- */
+  --radius-sm: 2px;
+  --radius: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+
+  /* ---- Control sizing: every button, input and select on a toolbar row shares --control-h ---- */
+  --control-h: 38px;        /* inputs, selects, text buttons */
+  --icon-btn: var(--control-h);
+  --control-h-sm: 32px;     /* compact text buttons (pagination, banners) */
+  --icon-btn-sm: 28px;      /* compact icon buttons (row actions, drawer close, player) */
+  --progress-h: 6px;        /* thin progress bar (.ui-progress) */
+  --tabbar-h: 46px;         /* mobile floating tab bar; it sits --tabbar-inset above the bottom edge and safe area */
+
+  /* ---- Mobile player docking (see shell.css @media 700px) ----
+     One source of truth for where the minimized player sits on a phone.
+     --player-dock-gap is the visible space between the dock and the floating tab bar; 0 = touching.
+     Changing it moves the dock AND the body's bottom padding (base.css) in lockstep, so content never
+     slides under the dock. The device safe-area inset is added where these are used (the tab bar and the
+     dock both sit above it), not baked into the tokens. */
+  --player-dock-h: 96px;
+  --player-dock-gap: 5px;
+  --player-dock-bottom: calc(var(--tabbar-h) + var(--tabbar-inset) + var(--player-dock-gap));
+
+  /* ---- Layers ---- */
+  --z-sticky: 2;            /* table header */
+  --z-dropdown: 5;          /* small in-flow dropdowns */
+  --z-toolbar: 35;          /* sticky filter bar */
+  --z-header: 36;           /* desktop sticky app header: above the filter bar it sits over */
+  --z-suggest: 45;          /* filter-bar suggestion popup: above the sticky toolbar */
+  --z-player: 40;
+  --z-tabbar: 41;
+  --z-detail: 38;           /* detail screens: over the header/toolbars and the phone queue drawer, UNDER the player and tab bar so playback stays usable */
+  --z-tray: 37;              /* phone player drawer: over the header/toolbars (the tabs), under the detail screens and the player */
+  --z-drawer: 55;           /* side panels */
+  --z-modal: 1000;            /* always above drawers */
+  --z-modal-danger: 1010;     /* destructive confirmations, above other modals */
+  --z-lightbox: 1020;
+  --z-nav-backdrop: 80;
+  --z-nav: 81;
+  --z-toast: 1100;
+
+  /* ---- Motion ---- */
+  --dur-fast: 0.12s;
+  --dur: 0.2s;
+  --dur-slow: 0.28s;
+  --ease-out: cubic-bezier(.22,1,.36,1);
+
+  /* ---- Icons (mask sources) ---- */
+  --icon-chevron-down: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+  --icon-note: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18V5l11-2v13'/><circle cx='6.5' cy='18' r='2.5'/><circle cx='17.5' cy='16' r='2.5'/></svg>");
+}
+
+@media (max-width: 700px){
+  :root{
+    --control-h: 44px;      /* matches a 16px-font input (prevents iOS zoom) */
+    --page-pad: 14px;
+  }
+}
+
+/* No backdrop-filter (older browsers): glass would be see-through and unreadable, so fall back to solid panels. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  :root{ --glass-fill-1: var(--panel-2); --glass-fill-2: var(--panel); --glass-fill-well: var(--bg); }
+}
+
+/* Debug: "Disable transparency effects" toggle (Settings → Debug), for testing blur/backdrop-filter
+   performance impact on a given device. Same solid-panel fallback as the @supports rule above, but
+   opt-in regardless of browser support. Class lives on <html> (see settings.js), state in localStorage —
+   client/device-local on purpose, since the whole point is comparing devices. */
+:root.no-transparency{
+  --glass-blur-1: none;
+  --glass-blur-2: none;
+  --glass-fill-1: var(--panel-2);
+  --glass-fill-2: var(--panel);
+  --glass-fill-well: var(--bg);
+}
+/* The same, for a device that asks for it (OS setting "reduce transparency", where the browser exposes it). */
+@media (prefers-reduced-transparency: reduce){
+  :root{
+    --glass-blur-1: none;
+    --glass-blur-2: none;
+    --glass-fill-1: var(--panel-2);
+    --glass-fill-2: var(--panel);
+    --glass-fill-well: var(--bg);
+  }
+}

@@ -1,0 +1,99 @@
+/* Style guide (#styleguide) — layout for the reference page only. Every sample is a real shared component. */
+.sg{ display:flex; flex-direction:column; gap: var(--space-8); }
+.sg-section h2{
+  font-family: var(--font-mono); font-size: var(--fs-sm); font-weight:500; text-transform:uppercase; letter-spacing:0.08em;
+  color: var(--amber); padding-bottom: var(--space-2); margin-bottom: var(--space-4); border-bottom:1px solid var(--line);
+}
+.sg-note{ color: var(--text-dim); font-size: var(--fs-md); margin: calc(-1 * var(--space-2)) 0 var(--space-4); max-width: 70ch; }
+.sg-note code, .sg-cap code{ font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text); }
+.sg-row{ display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.sg-cap{ width:100%; color: var(--text-dim); font-family: var(--font-mono); font-size: var(--fs-xs); text-transform:uppercase; letter-spacing:0.06em; }
+.sg-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+.sg-swatch{ border:1px solid var(--line); border-radius: var(--radius-lg); overflow:hidden; background: var(--panel); }
+.sg-swatch-chip{ height:44px; }
+.sg-swatch-meta{ padding: 6px var(--space-2); font-family: var(--font-mono); font-size: var(--fs-xs); }
+.sg-swatch-meta span{ display:block; color: var(--text-dim); }
+.sg-type{ display:flex; align-items:baseline; gap: var(--space-4); margin-bottom: var(--space-2); }
+.sg-type code{ width:16ch; flex-shrink:0; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-dim); }
+.sg-space{ display:flex; align-items:center; gap: var(--space-3); margin-bottom: 6px; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-dim); }
+.sg-space i{ display:block; height:12px; background: var(--amber); border-radius: var(--radius-sm); }
+.sg-box{ border:1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.sg .progress-demo{ width: 260px; display:flex; flex-direction:column; gap: var(--space-2); }
+
+/* ---- Player-control samples.
+   These are standalone mockups of controls that normally live inside
+   .player-bar. The real styling lives in shell.css scoped to .player-bar;
+   these rules reproduce only the pieces needed to preview them here. ---- */
+
+/* Play button: same fill, border, bevel, amber glyph, and permanent amber
+   glow as the real one, minus the .player-bar scope. */
+.sg .p-playpause.is-static{
+  --btn-bg: rgba(0,0,0,0.28);
+  background:
+    linear-gradient(180deg, rgba(255,238,210,0.05), rgba(0,0,0,0.10)),
+    var(--btn-bg);
+  color: var(--amber);
+  border:1px solid rgba(232,163,61,0.55);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,238,210,0.14),
+    inset -1px -1px 0 rgba(0,0,0,0.55),
+    0 0 0 1px rgba(232,163,61,0.18),
+    0 0 12px rgba(232,163,61,0.35),
+    0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Transport-icon samples: recessed well, no per-button overrides. */
+.sg .ui-icon-btn--sm:not(.p-favorite-sg):not(.p-playpause){
+  --btn-bg: rgba(0,0,0,0.28);
+  background:
+    linear-gradient(180deg, rgba(255,238,210,0.05), rgba(0,0,0,0.10)),
+    var(--btn-bg);
+  color: var(--text-dim);
+  border-color: rgba(255,238,210,0.10);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,238,210,0.14),
+    inset -1px -1px 0 rgba(0,0,0,0.55),
+    0 1px 1px rgba(0,0,0,0.35);
+}
+
+/* Favorite heart: flat glyph, no chrome. Same colours the real button uses. */
+.p-favorite-sg{
+  background: none; border: 0; box-shadow: none; outline: none;
+  font-size:18px; cursor:pointer;
+  width: var(--icon-btn); height: var(--icon-btn);
+  display:inline-flex; align-items:center; justify-content:center;
+  color: var(--text-dim);
+  transition: color var(--dur-fast) ease;
+}
+.p-favorite-sg svg{ width:18px; height:18px; }
+.p-favorite-sg:hover,
+.p-favorite-sg.is-hover{ color: var(--pink); }
+.p-favorite-sg.is-active{ color: var(--red-soft); }
+.p-favorite-sg.is-active:hover{ color: var(--pink); }
+
+/* Rating meter: flat glyphs, same lit/dim behaviour the real row uses.
+   Hover preview in the sample is expressed by .is-hover on the buttons. */
+.p-rating-sg{
+  display:inline-flex; align-items:center; gap:0;
+  padding: 0 var(--space-1);
+}
+.p-rating-sg button{
+  background: none; border: 0; box-shadow: none; outline: none;
+  color: var(--line);
+  font-size: var(--fs-sm);
+  padding: 2px;
+  cursor: pointer; line-height: 1;
+  transition: color var(--dur-fast) ease;
+}
+.p-rating-sg button.is-rated,
+.p-rating-sg[data-hover-count] button{ color: var(--amber); }
+.p-rating-sg[data-hover-count="1"] button:nth-child(n+2),
+.p-rating-sg[data-hover-count="2"] button:nth-child(n+3),
+.p-rating-sg[data-hover-count="3"] button:nth-child(n+4),
+.p-rating-sg[data-hover-count="4"] button:nth-child(n+5),
+.p-rating-sg[data-hover-count="5"] button:nth-child(n+6){ color: var(--line); }
+
+/* Icons section: the GM.ui.icons registry, one cell per icon. */
+.sg-icons{ display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); }
+.sg-icon{ display:flex; align-items:center; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--panel); border:1px solid var(--line); border-radius: var(--radius-md); }
+.sg-icon-glyph{ display:inline-flex; color: var(--text); }
