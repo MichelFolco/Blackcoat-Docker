@@ -31,8 +31,8 @@ def _yt():
         if _client is None:
             try:
                 from ytmusicapi import YTMusic
-            except ImportError as e:        # requirements.txt lists it; setup.bat installs it
-                raise AlbumSearchError("ytmusicapi is not installed. Run setup.bat again, or: pip install ytmusicapi", 501) from e
+            except ImportError as e:        # requirements.txt lists it
+                raise AlbumSearchError("ytmusicapi is not installed. Rebuild with: docker compose up -d --build", 501) from e
             _client = YTMusic()
         return _client
 

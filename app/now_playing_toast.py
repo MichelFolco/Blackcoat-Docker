@@ -49,7 +49,7 @@ def support() -> tuple[bool, str]:
         import tkinter  # noqa: F401
         from PIL import Image, ImageTk  # noqa: F401
     except Exception as e:  # noqa: BLE001
-        return False, f"Needs tkinter and Pillow ({type(e).__name__}: {e}). Run setup.bat again."
+        return False, f"Needs tkinter and Pillow ({type(e).__name__}: {e}). Not available in Docker."
     return True, ""
 
 

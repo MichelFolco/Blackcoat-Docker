@@ -123,7 +123,7 @@ def setup_check():
         except Exception:
             add("yt_dlp", "yt-dlp (Downloads)", "ok", "Installed")
     else:
-        add("yt_dlp", "yt-dlp (Downloads)", "warn", "Not installed.", "Run setup.bat again, or: .venv\\Scripts\\pip install yt-dlp")
+        add("yt_dlp", "yt-dlp (Downloads)", "warn", "Not installed.", "Rebuild with: docker compose up -d --build")
 
     ffmpeg = shutil.which("ffmpeg")
     if ffmpeg:
@@ -136,7 +136,7 @@ def setup_check():
     if found:
         add("beets", "beets (Auto ID)", "ok", found)
     else:
-        add("beets", "beets (Auto ID)", "warn", f"Command not found: {beet}", "Only needed for Auto ID after downloads. Run setup.bat and answer Y to beets, or see README.")
+        add("beets", "beets (Auto ID)", "warn", f"Command not found: {beet}", "Only needed for Auto ID after downloads. Rebuild with: docker compose up -d --build")
 
     return {"checks": checks, "ready": all(c["status"] != "fail" for c in checks)}
 

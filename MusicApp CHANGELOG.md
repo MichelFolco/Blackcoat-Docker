@@ -1,4 +1,13 @@
-﻿## 0.133.1
+﻿## 0.133.4
+- Docker: removed the tray launcher and pystray; error messages no longer mention setup.bat.
+
+## 0.133.3
+- Docker: removed the old Windows launchers (Blackcoat.bat, Blackcoat_Console.bat, setup.bat, update_ytdlp.bat).
+
+## 0.133.2
+- Docs: README with Docker install, addresses, daily use and backup.
+
+## 0.133.1
 - Docker: fix AudioMuse failing on first start (it now waits for its database, and the worker for the web service).
 
 ## 0.133.0

@@ -3,9 +3,8 @@ uvicorn[standard]>=0.29,<1
 pydantic>=2.0,<3
 ruamel.yaml>=0.18,<1
 mutagen>=1.47,<2
-pystray>=0.19,<1
 pillow>=10.0,<13
-# yt-dlp is left unpinned on purpose: old versions stop working when YouTube changes (update_ytdlp.bat upgrades it).
+# yt-dlp is left unpinned on purpose: old versions stop working when YouTube changes (rebuild without cache to upgrade it).
 yt-dlp
-# ytmusicapi powers the Downloads tab album search (unofficial, so it can break when YouTube changes: update it with update_ytdlp.bat).
+# ytmusicapi powers the Downloads tab album search (unofficial, so it can break when YouTube changes: rebuild without cache to update it).
 ytmusicapi>=1.8,<2
