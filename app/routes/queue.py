@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, WebSocket, WebSoc
 from pydantic import conint, BaseModel
 
 from ..config import load_config, save_config
-from ..dj.crawler import levels
+from ..dj.crawler import levels, preferences
 from .. import dj, listenbrainz, navidrome_client, navidrome_reader, queue_store
 from ..config import load_config
 from ..criteria.model import Condition
@@ -220,7 +220,8 @@ class JumpPayload(BaseModel):
 
 class DJProviderPayload(BaseModel):
     provider: Optional[str] = None
-    preference: Optional[Literal["balanced", "favorites", "discover"]] = None
+    favorite: Optional[Literal["off", "album", "artist", "track"]] = None
+    unplayed: Optional[bool] = None
     strength: Optional[conint(ge=0, le=100)] = None
     weights: Optional[Dict[str, conint(ge=0, le=100)]] = None
     batch: Optional[conint(ge=5, le=50)] = None
@@ -609,7 +610,7 @@ def _dj_state() -> dict:
     config = load_config()
     weights, strength = levels(config)
     return {"active": dj.active_name(config), "providers": dj.available(),
-            "preference": config.get("dj_preference") or "balanced", "strength": strength,
+            "favorite": preferences(config)[0], "unplayed": preferences(config)[1], "strength": strength,
             "weights": weights, "batch": dj.batch_size(config)}
 
 
@@ -628,8 +629,10 @@ def set_dj(payload: DJProviderPayload, session: str = Depends(client_session)):
     except KeyError:
         raise HTTPException(status_code=400, detail=f"Unknown Auto DJ provider: {payload.provider}")
     config = load_config()
-    if payload.preference:
-        config["dj_preference"] = payload.preference
+    if payload.favorite:
+        config["dj_favorite"] = payload.favorite
+    if payload.unplayed is not None:
+        config["dj_unplayed"] = payload.unplayed
     if payload.strength is not None:
         config["dj_strength"] = payload.strength
     if payload.weights:

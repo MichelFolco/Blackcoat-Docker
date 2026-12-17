@@ -56,7 +56,7 @@ Each session has a `session_id` and an `owner` (the client id that started it; a
 | File | Role |
 |---|---|
 | `static/js/downloads.js` | The store, `GM.downloads`: one WebSocket (opened at page load, reconnects with backoff, re-fetches everything on reconnect), the jobs, beets status, settings, and the header pill (`#downloadsPill`). Progress keeps arriving while another tab is open. |
-| `static/views/downloads.js`, `css/views/downloads.css` | The Downloads tab. Subscribes to the store on mount, unsubscribes on unmount; rows are patched in place per job id. |
+| `static/views/downloads.js`, `css/views/downloads.css` | Explore > Download: search and results on the page; a `ui.drawer` (Queue button) holds identification and the jobs grouped as Needs you / In progress / Done. The header pill opens it (`gm:dl-queue`). Folders are set in Settings > Downloads. |
 | `static/js/shared/folder-picker.js` | `GM.ui.folderPicker()`, the shared folder chooser (server-side listing, works from a phone). |
 | `static/js/downloads-settings.js` | Settings > Downloads: the save folder. Saved by the main "Validate & Save" (after `/api/settings`, which keeps the `downloads` section). The beets options moved to Settings > Beets in 0.62.0. |
 

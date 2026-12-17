@@ -32,6 +32,9 @@ export async function mount(el) {
   goBtn = ui.button({ label: "", tone: "primary", onClick: run });
   const goGlyph = h("span", { class: "am-go-glyph", "aria-hidden": "true", text: "↵" });
   goBtn.replaceChildren(goGlyph);
+  playingBtn.classList.add('m-glyph', 'm-glyph--note');
+  playingBtn.title = 'Use the playing track';
+  playingBtn.setAttribute('aria-label', playingBtn.title);
   toolbar.viewBtn.before(playingBtn, goBtn);
   menuEl = h("div", { class: "am-menu" });
   menu = ui.popover({ anchor: toolbar.viewBtn, content: menuEl });

@@ -18,8 +18,9 @@
    * listed below is moved to its new default ONLY if it still holds its old default; a binding the user chose
    * themselves is left alone. (An old value of null means "was unbound by default", which also counts as untouched.)
    *   v2 (0.30.0): tabs on A/S/D/F/P, Ctrl+, settings, Ctrl+F search, Shift+S/P/R/F for shuffle/prev/repeat/favourite,
-   *                Shift+A select page. */
-  var DEFAULTS_VERSION = 2;
+   *                Shift+A select page.
+   *   v3 (0.134.0): P next track; tabs on A (Tracks), D (Albums), F (Playlists), G (Downloads), H (AudioMuse). */
+  var DEFAULTS_VERSION = 4;
   var DEFAULT_MIGRATIONS = [
     { since: 2, id: 'ui.albums',      from: null,     to: 'a' },
     { since: 2, id: 'ui.artists',     from: null,     to: 's' },
@@ -32,7 +33,18 @@
     { since: 2, id: 'player.shuffle', from: 's',      to: 'shift+s' },
     { since: 2, id: 'player.prev',    from: 'p',      to: 'shift+p' },
     { since: 2, id: 'player.repeat',  from: 'r',      to: 'shift+r' },
-    { since: 2, id: 'player.favorite', from: 'f',     to: 'shift+f' }
+    { since: 2, id: 'player.favorite', from: 'f',     to: 'shift+f' },
+    { since: 3, id: 'player.next',     from: 'n', to: 'p' },
+    { since: 3, id: 'ui.genres',       from: 'd', to: 'a' },
+    { since: 3, id: 'ui.albums',       from: 'a', to: 'd' },
+    { since: 3, id: 'ui.playlists',    from: 'p', to: 'f' },
+    { since: 3, id: 'ui.downloads',    from: 'f', to: 'g' },
+    { since: 3, id: 'ui.audiomuse',    from: null, to: 'h' },
+    /* 1.0.1: N next, P previous, S Albums, D Artists. */
+    { since: 4, id: 'player.next',     from: 'p',       to: 'n' },
+    { since: 4, id: 'player.prev',     from: 'shift+p', to: 'p' },
+    { since: 4, id: 'ui.albums',       from: 'd',       to: 's' },
+    { since: 4, id: 'ui.artists',      from: 's',       to: 'd' }
   ];
 
   /* Modifier order is fixed so combos compare equal regardless of how the
@@ -67,7 +79,7 @@
   var ACTIONS = [
     { id: 'player.playpause', label: 'Play / Pause',           group: 'Playback', default: 'space',       scopes: ['player'] },
     { id: 'player.next',      label: 'Next track',             group: 'Playback', default: 'n',           scopes: ['player'] },
-    { id: 'player.prev',      label: 'Previous track',         group: 'Playback', default: 'shift+p',     scopes: ['player'] },
+    { id: 'player.prev',      label: 'Previous track',         group: 'Playback', default: 'p',     scopes: ['player'] },
     { id: 'player.stop',      label: 'Stop playback',          group: 'Playback', default: 'x',           scopes: ['player'] },
 
     { id: 'player.volup',     label: 'Volume up',              group: 'Volume',   default: 'arrowup',     scopes: ['player'], repeat: true },
@@ -89,15 +101,16 @@
     { id: 'player.rate4',     label: 'Rate 4 stars',           group: 'Library',  default: '4',           scopes: ['player'] },
     { id: 'player.rate5',     label: 'Rate 5 stars',           group: 'Library',  default: '5',           scopes: ['player'] },
 
-    /* Tabs, ordered by their position in the nav (left to right): Library, Albums, Artists, Queue, Playlists, Downloads.
+    /* Tabs, ordered by their position in the nav (left to right): Tracks, Albums, Artists, Queue, Playlists, Downloads, AudioMuse.
      * The settings panel order in Settings -> Keyboard follows this catalogue order. Queue has no separate key: Q opens
      * it and, pressed again, returns to the previous tab. On a phone Q toggles the player drawer instead. */
-    { id: 'ui.genres',        label: 'Go to Library',          group: 'Navigation', default: 'd',          scopes: ['global'] },
-    { id: 'ui.albums',        label: 'Go to Albums',           group: 'Navigation', default: 'a',          scopes: ['global'] },
-    { id: 'ui.artists',       label: 'Go to Artists',          group: 'Navigation', default: 's',          scopes: ['global'] },
+    { id: 'ui.genres',        label: 'Go to Tracks',          group: 'Navigation', default: 'a',          scopes: ['global'] },
+    { id: 'ui.albums',        label: 'Go to Albums',           group: 'Navigation', default: 's',          scopes: ['global'] },
+    { id: 'ui.artists',       label: 'Go to Artists',          group: 'Navigation', default: 'd',          scopes: ['global'] },
     { id: 'ui.queue',         label: 'Go to Queue / player drawer', group: 'Navigation', default: 'q',          scopes: ['global'] },
-    { id: 'ui.playlists',     label: 'Go to Playlists',        group: 'Navigation', default: 'p',          scopes: ['global'] },
-    { id: 'ui.downloads',     label: 'Go to Downloads',        group: 'Navigation', default: 'f',          scopes: ['global'] },
+    { id: 'ui.playlists',     label: 'Go to Playlists',        group: 'Navigation', default: 'f',          scopes: ['global'] },
+    { id: 'ui.downloads',     label: 'Go to Downloads',        group: 'Navigation', default: 'g',          scopes: ['global'] },
+    { id: 'ui.audiomuse',     label: 'Go to AudioMuse',        group: 'Navigation', default: 'h',          scopes: ['global'] },
     /* Not a ui.* action on purpose: ui.* closes every open screen first, which would make the key close the lyrics instead of toggling them. */
     { id: 'player.lyrics',    label: 'Open / close Lyrics',    group: 'Navigation', default: 'l',          scopes: ['player'] },
     /* Inside the Visualizer, the lyrics key toggles its lyrics layer. */
@@ -236,8 +249,9 @@
       if (storedVersion < DEFAULTS_VERSION) {
         DEFAULT_MIGRATIONS.forEach(function (m) {
           if (m.since <= storedVersion) return;
-          var cur = Object.prototype.hasOwnProperty.call(stored, m.id) ? (stored[m.id] ? normalise(stored[m.id]) : null) : m.from;
-          if (cur === m.from) bindings[m.id] = m.to;
+          /* Read the working value, so an older install chains through every step (v1 -> v2 -> v3). */
+          var cur = Object.prototype.hasOwnProperty.call(stored, m.id) ? bindings[m.id] : m.from;
+          if (cur === m.from) { bindings[m.id] = m.to; stored[m.id] = m.to; }
         });
         save();
       }

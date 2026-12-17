@@ -42,7 +42,8 @@
 }
 
 /* Auto DJ settings panel (shell borrowed from .fa-*) */
-.dj-panel{ width:min(520px,100%); }
+.fa-panel.dj-panel{ width:min(420px,100%); }   /* two classes: must beat the wide .fa-panel of artists.css */
+.dj-heart{ color:#fff; margin-right:6px; }
 .dj-body{ padding-bottom:14px; }
 .dj-body.is-busy{ opacity:.6; pointer-events:none; }
 .dj-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 12px; }

@@ -14,6 +14,8 @@
 
 const VIEWS = {
   genres: { kind: "static" },
+  foryou: { kind: "module", path: "/assets/views/foryou.js" },
+  discover: { kind: "module", path: "/assets/views/discover.js" },
   downloads: { kind: "module", path: "/assets/views/downloads.js" },
   // Optional: only exists while the server found AudioMuse-AI (see app/audiomuse). Otherwise it is as if the view were not here.
   audiomuse: { kind: "module", path: "/assets/views/audiomuse.js", requires: "audiomuse" },
@@ -32,6 +34,24 @@ const VIEWS = {
   // Developer reference: every shared component rendered live. Not in the nav — open #styleguide.
   styleguide: { kind: "module", path: "/assets/views/styleguide.js" },
 };
+
+// The three main tabs and their sections, in menu order. A main tab leads to the section last visited in it.
+const GROUPS = {
+  library: { label: "Library", views: [["genres", "Tracks", "note"], ["artists", "Artists", "person"], ["albums", "Albums", "disc"]] },
+  explore: { label: "Explore", views: [["foryou", "For you", "sparkle"], ["discover", "Discover", "radar"], ["downloads", "Download", "download"]] },
+  playlists: { label: "Playlists", views: [["playlists", "My Playlists", "playlist"], ["audiomuse", "AudioMuse AI", "waves"]] },
+};
+const SECTIONS_KEY = "gm.navSections";
+let lastSection = {};
+try { lastSection = JSON.parse(localStorage.getItem(SECTIONS_KEY)) || {}; } catch (_) { /* storage unavailable or unreadable */ }
+
+const groupOf = (view) => Object.keys(GROUPS).find((g) => GROUPS[g].views.some(([v]) => v === view)) || null;
+const available = (view) => !VIEWS[view].requires || !!window.GM?.capabilities?.has(VIEWS[view].requires);
+const sectionsOf = (group) => GROUPS[group].views.filter(([v]) => available(v));
+function targetOf(group) {
+  const sections = sectionsOf(group);
+  return (sections.find(([v]) => v === lastSection[group]) || sections[0])[0];
+}
 
 const genresSection = document.getElementById("view-genres");
 const viewRoot = document.getElementById("view-root");
@@ -63,11 +83,40 @@ function currentHashView() {
   return validViewName((location.hash || "").replace(/^#/, ""));
 }
 
+function markActive(el, on) {
+  el.classList.toggle("active", on);
+  if (on) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+}
+
 function updateNavActive(view) {
   const name = VIEWS[view]?.tab || view;
-  document.querySelectorAll(".nav-item, .bottom-tab, .desktop-tab").forEach((el) => {
-    el.classList.toggle("active", el.dataset.view === name);
-    if (el.dataset.view === name) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+  const group = groupOf(name);
+  if (group && lastSection[group] !== name) {
+    lastSection[group] = name;
+    try { localStorage.setItem(SECTIONS_KEY, JSON.stringify(lastSection)); } catch (_) {}
+  }
+  document.querySelectorAll(".nav-item, .desktop-tab[data-view]").forEach((el) => markActive(el, el.dataset.view === name));
+
+  // Desktop: the current main tab unfolds its sections. With only one section there is nothing to unfold.
+  document.querySelectorAll(".desktop-group").forEach((box) => {
+    const g = box.dataset.group;
+    const current = g === group;
+    const unfold = current && sectionsOf(g).length > 1;
+    const main = box.querySelector(".desktop-main");
+    box.classList.toggle("is-open", unfold);
+    main.classList.toggle("is-current", unfold);
+    markActive(main, current && !unfold);
+    main.setAttribute("href", "#" + targetOf(g));
+  });
+
+  // Phone: the current main tab is named after the section on screen (there is no page header to say it).
+  document.querySelectorAll(".bottom-tab").forEach((el) => {
+    const g = el.dataset.group;
+    const current = g === group;
+    markActive(el, current);
+    el.setAttribute("href", "#" + targetOf(g));
+    const section = current && GROUPS[g].views.find(([v]) => v === name);
+    el.querySelector(".bottom-tab-label").textContent = section ? section[1] : GROUPS[g].label;
   });
 }
 
@@ -79,6 +128,7 @@ async function showView(rawName, { recordHistory = true } = {}) {
   // Do this before the same-view early return too: tapping the active tab dismisses overlays.
   if (window.GM?.detail) window.GM.detail.closeAll();
   if (window.GM?.queueTray?.isOpen?.()) window.GM.queueTray.close();
+  closeSectionMenus();
   if (name === currentViewName) {
     updateNavActive(name);
     return;
@@ -169,13 +219,52 @@ window.GM.router = {
   },
 };
 
-// Phone: tapping the tab of the view already on screen toggles the player drawer (Mode 1 <-> 2); an open details screen stays.
+// Phone: a main tab opens a menu of its sections above the bar. A group with one section goes straight to it,
+// and tapping it again toggles the player drawer.
+const sectionMenus = new Map();
+
+function closeSectionMenus(except) {
+  sectionMenus.forEach((menu) => { if (menu !== except) menu.close(); });
+}
+
+function sectionMenu(tab) {
+  const group = tab.dataset.group;
+  if (!sectionMenus.has(group)) {
+    const menu = window.GM.ui.popover({ anchor: tab, toggle: false, align: "center" });
+    menu.el.classList.add("nav-menu");
+    menu.el.setAttribute("aria-label", GROUPS[group].label + " sections");
+    menu.el.addEventListener("click", (e) => {
+      const link = e.target.closest("a[data-view]");
+      if (!link) return;
+      menu.close();
+      // Same section: no hashchange follows, but it still dismisses details screens and the drawer.
+      if (link.dataset.view === currentViewName) { e.preventDefault(); showView(currentViewName); }
+    });
+    sectionMenus.set(group, menu);
+  }
+  return sectionMenus.get(group);
+}
+
 const bottomTabBar = document.getElementById("bottomTabBar");
 if (bottomTabBar) bottomTabBar.addEventListener("click", (e) => {
   const tab = e.target.closest(".bottom-tab");
-  if (!tab || tab.dataset.view !== currentViewName || !window.GM?.queueTray) return;
+  if (!tab) return;
   e.preventDefault();
-  window.GM.queueTray.toggle();
+  const sections = sectionsOf(tab.dataset.group);
+  if (sections.length === 1) {
+    closeSectionMenus();
+    if (sections[0][0] === currentViewName && window.GM?.queueTray) window.GM.queueTray.toggle();
+    else location.hash = "#" + sections[0][0];
+    return;
+  }
+  const menu = sectionMenu(tab);
+  closeSectionMenus(menu);
+  if (menu.isOpen()) { menu.close(); return; }
+  menu.el.innerHTML = sections.map(([view, label, icon]) => {
+    const on = view === currentViewName;
+    return `<a class="view-menu-opt${on ? " is-active" : ""}" href="#${view}" data-view="${view}"${on ? ' aria-current="page"' : ""}>${window.GM.ui.icon(icon, 18)}<span>${label}</span></a>`;
+  }).join("");
+  menu.open();
 });
 
 navTrayToggle.addEventListener("click", () => {
@@ -189,6 +278,9 @@ navBackdrop.addEventListener("click", closeTray);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeTray();
 });
+
+// An optional section (AudioMuse AI) appears once the server has answered.
+window.GM.capabilities?.ready.then(() => { if (currentViewName) updateNavActive(currentViewName); });
 
 // Boot into whatever the URL says, defaulting to the genre manager.
 showView(currentHashView(), { recordHistory: false });

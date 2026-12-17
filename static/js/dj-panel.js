@@ -2,11 +2,11 @@
 (function(){
   const GM = window.GM, h = GM.h;
   const WEIGHTS = [['genre', 'Genre'], ['artist', 'Artist'], ['label', 'Record label'], ['year', 'Year'], ['country', 'Country']];
-  const MODES = [['balanced', 'Balanced'], ['favorites', 'Favorites'], ['discover', 'Discover']];
-  const HINTS = {balanced: 'Similarity only.', favorites: 'Higher ratings and play counts first.', discover: 'Never-played tracks, newest first.'};
+  // The favorites button cycles through these, in this order.
+  const FAVORITES = [['off', 'Favorites'], ['album', 'Albums'], ['artist', 'Artists'], ['track', 'Tracks']];
 
   const ABOUT = {navidrome: 'Navidrome\u2019s similar songs.', crawler: 'Matches by genre, artist, label, year and country.',
-    audiomuse: 'Matches by how the music sounds. Unanalysed tracks fall back to Navidrome DJ.'};
+    audiomuse: 'Matches by how the music sounds. Unanalysed tracks fall back to Blackcoat DJ.'};
 
   GM.djPanel = async function(onChange){
     let s;
@@ -45,6 +45,23 @@
       input.addEventListener('change', () => save(change(Number(input.value))));     // saved on release
       return h('label', {class: 'dj-slider' + (disabled ? ' is-off' : '')}, h('span', {text: label}), input, out);
     }
+    function toggles(){
+      const at = Math.max(0, FAVORITES.findIndex(([v]) => v === s.favorite));
+      const next = FAVORITES[(at + 1) % FAVORITES.length];
+      const button = (pressed, title, change, ...kids) => {
+        const b = h('button', {type: 'button', class: 'fa-btn', 'aria-pressed': String(pressed), title}, ...kids);
+        b.addEventListener('click', () => save(change));
+        return b;
+      };
+      return h('div', {class: 'dj-row'}, h('span', {text: 'Prefer'}), h('div', {class: 'dj-seg'},
+        button(at > 0, `Tap for: ${next[0] === 'off' ? 'off' : 'favorite ' + next[1].toLowerCase()}`, {favorite: next[0]},
+          h('span', {class: 'dj-heart', 'aria-hidden': 'true', text: '\u2665\uFE0E'}), h('span', {text: FAVORITES[at][1]})),
+        button(!!s.unplayed, 'Songs with no plays yet', {unplayed: !s.unplayed}, h('span', {text: 'Never Played'}))));
+    }
+    function hint(){
+      const picks = [s.favorite !== 'off' ? `favorite ${s.favorite}s` : '', s.unplayed ? 'never-played songs' : ''].filter(Boolean);
+      return picks.length ? `Puts ${picks.join(' and ')} first.` : 'Similarity only. Tap the heart to cycle albums, artists, tracks.';
+    }
     function paint(){
       const blackcoat = s.active === 'crawler';
       body.replaceChildren(
@@ -52,9 +69,9 @@
         h('p', {class: 'dj-hint', text: ABOUT[s.active] || ''}),
         slider('Songs per refill', s.batch, v => ({batch: v}), false, 5, 50),
         ...(blackcoat ? [
-          row('Preference', MODES, s.preference, v => ({preference: v})),
-          h('p', {class: 'dj-hint', text: HINTS[s.preference]}),
-          slider('Strength', s.strength, v => ({strength: v}), s.preference === 'balanced'),
+          toggles(),
+          h('p', {class: 'dj-hint', text: hint()}),
+          slider('Strength', s.strength, v => ({strength: v}), s.favorite === 'off' && !s.unplayed),
           h('h4', {text: 'What counts as similar'}),
           ...WEIGHTS.map(([key, label]) => slider(label, s.weights[key], v => ({weights: {[key]: v}}))),
         ] : []),

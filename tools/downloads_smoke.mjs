@@ -140,7 +140,7 @@ check('pill click opens Downloads', GM.__nav === 'downloads', GM.__nav);
 
 send({ type: 'beet_started', save_dir: 'C:/dl', automatic: false });
 await tick();
-check('beets busy replaces the download label', pill.textContent === 'Beets working' && pill.classList.contains('is-busy'), pill.textContent);
+check('beets busy replaces the download label', pill.textContent === 'Identifying' && pill.classList.contains('is-busy'), pill.textContent);
 send({ type: 'beet_output', line: 'Match (91%)' });
 check('output lines are kept', GM.downloads.get().log.join() === 'Match (91%)');
 send({ type: 'beet_finished', ok: true, returncode: 0, unmatched_count: 3 });
@@ -183,7 +183,7 @@ check('finished import updates the waiting count', GM.downloads.get().waiting ==
 
 send({ type: 'beet_nomatch_started', session_id: 's1', owner: 'x', no_match_dir: 'D:/NM' });
 await tick();
-check('a session owned by another device shows a quiet pill', pill.hidden === false && pill.textContent === 'NO MATCH open' && !pill.classList.contains('ui-btn--primary'), pill.textContent);
+check('a session owned by another device shows a quiet pill', pill.hidden === false && pill.textContent === 'Review open' && !pill.classList.contains('ui-btn--primary'), pill.textContent);
 send({ type: 'beet_nomatch_finished', session_id: 's1', returncode: 0 });
 await tick();
 check('session end hides the pill', pill.hidden === true);
@@ -317,7 +317,7 @@ await tick();
 const ans = lastCall('/api/downloads/beets/nomatch/answer');
 check('Apply sends the key with session and client id', ans && ans.body.text === 'a' && ans.body.session_id === 'S1' && ans.body.client_id === me, ans);
 check('after answering, the prompt is gone and beets is working', opts().length === 0 && doc.querySelector('.nm-status').textContent.includes('beets is working'), doc.querySelector('.nm-status').textContent);
-check('pill now shows work, not a question', pill.textContent === 'NO MATCH working', pill.textContent);
+check('pill now shows work, not a question', pill.textContent === 'Reviewing', pill.textContent);
 
 // candidate list with the selection prompt: candidates become clickable
 [ 'Finding tags for track "Dark Oscillators - Stereophobia".', '  Candidates:',

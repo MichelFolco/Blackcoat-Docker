@@ -14,14 +14,15 @@
   //   - the number is the play button; a click anywhere else on the card plays from that track too;
   //   - "⋯" opens the track details panel, as in the Library tab.
   // A rating / favourite changed: keep this screen's track, the shared track cache and the player's heart in step.
-  // Last.fm and MusicBrainz logo links after the artist. Without the URL / id Navidrome may not have, they go to the album's
+  // Last.fm, MusicBrainz and ListenBrainz logo links after the artist. Without the URL / id Navidrome may not have, they go to the album's
   // Last.fm page by name and to a MusicBrainz release search.
   function extLinks(d){
     const enc = encodeURIComponent, esc = GM.escapeHtml, name = GM.albumName(d.album), artist = d.artist || '';
     const lastfm = d.lastfm_url || (artist ? `https://www.last.fm/music/${enc(artist)}/${enc(name)}` : `https://www.last.fm/search/albums?q=${enc(name)}`);
     const mb = d.musicbrainz_id ? `https://musicbrainz.org/release/${enc(d.musicbrainz_id)}` : `https://musicbrainz.org/search?type=release&query=${enc((name + ' ' + artist).trim())}`;
+    const lb = d.musicbrainz_id ? `https://listenbrainz.org/release/${enc(d.musicbrainz_id)}/` : `https://listenbrainz.org/search/?search_term=${enc((name + ' ' + artist).trim())}&search_type=album`;
     const a = (href, icon, title) => `<a class="detail-ext-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(title)}" aria-label="${esc(title)}">${icon}</a>`;
-    return ` <span class="detail-ext-links">${a(lastfm, GM.ui.icons.lastfm, 'Open this album on Last.fm')}${a(mb, GM.ui.icons.musicbrainz, d.musicbrainz_id ? 'Open this release on MusicBrainz' : 'Search for this album on MusicBrainz')}</span>`;
+    return ` <span class="detail-ext-links">${a(lastfm, GM.ui.icons.lastfm, 'Open this album on Last.fm')}${a(mb, GM.ui.icons.musicbrainz, d.musicbrainz_id ? 'Open this release on MusicBrainz' : 'Search for this album on MusicBrainz')}${a(lb, GM.ui.icons.listenbrainz, d.musicbrainz_id ? 'Open this release on ListenBrainz' : 'Search for this album on ListenBrainz')}</span>`;
   }
 
   function annotated(t, patch){

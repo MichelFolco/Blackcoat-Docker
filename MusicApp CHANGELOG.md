@@ -1,4 +1,30 @@
-﻿## 0.133.4
+﻿## 1.2.0
+- Download: the queue moved to a drawer (Queue button), grouped as Needs you, In progress and Done; identification uses plain wording.
+- The folder to identify is now set in Settings > Downloads.
+
+## 1.1.0
+- Navigation: three main tabs, Library (Tracks, Artists, Albums), Explore (For you, Discover, Download) and Playlists (My Playlists, AudioMuse AI); desktop keeps Queue.
+- Discover moved out of the Artists tab to Explore; For you is an empty page for now.
+
+## 1.0.1
+- Keys: N next, P previous, S Albums, D Artists. Blackcoat DJ is now the default and fallback DJ.
+- Desktop Tracks: "Show genre tags" toggle in the View menu.
+
+## 1.0.0
+- Blackcoat DJ: Balanced removed; favorites (off, albums, artists, tracks) and Never Played are separate toggles that combine.
+- Auto DJ settings are narrower on desktop.
+
+## 0.135.1
+- The notification after an import now says Navidrome auto-scan is off (not Auto ID) and where to turn it on.
+
+## 0.135.0
+- Phone: search, selection, filter, playlist and device button rows stay on one line; several text buttons are now glyphs.
+
+## 0.134.0
+- Keys: P next track, A Tracks, D Albums, F Playlists, G Downloads, H AudioMuse (new); custom bindings are kept.
+- Artist and album screens: ListenBrainz link; Last.fm, MusicBrainz and ListenBrainz glyphs are now monochrome white.
+
+## 0.133.4
 - Docker: removed the tray launcher and pystray; error messages no longer mention setup.bat.
 
 ## 0.133.3

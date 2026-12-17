@@ -219,9 +219,12 @@
       GM.ui.toast(`${what} finished. Navidrome is scanning.`, {ms: items.length ? 8000 : 5000, source: 'Beets', title: items.length ? named : `${what} finished`, detail: 'Navidrome is scanning.', items});
       return;
     }
-    const why = scan && scan.error ? 'the scan request failed' : 'auto-scan is off';
-    GM.ui.toast(`${what} finished, but ${why}. Scan Navidrome to update the library.`, {
-      ms: 9000, source: 'Beets', title: `${what} finished, but ${why}`, detail: 'Scan Navidrome to update the library.', items,
+    // "Navidrome auto-scan", spelled out: a bare "auto-scan" reads as Auto ID (Identify automatically).
+    const failed = !!(scan && scan.error);
+    const why = failed ? 'the Navidrome scan request failed' : 'Navidrome auto-scan is off';
+    const hint = failed ? 'Scan Navidrome to update the library.' : 'Turn on "Auto-scan after every write to files" in Settings, or scan now.';
+    GM.ui.toast(`${what} finished, but ${why}. ${hint}`, {
+      ms: 9000, source: 'Beets', title: `${what} finished, but ${why}`, detail: hint, items,
       action: {label: 'Scan now', onClick: () => {
         GM.api.post('/api/navidrome/scan', {})
           .catch(err => GM.ui.toast(err.message, {kind: 'error'}));
@@ -445,12 +448,12 @@
       const needsMe = isOwner() && state.review.model.state.prompt;
       if(needsMe) return {label: 'Answer needed', tone: 'primary', busy: false, title: 'beets is waiting for your answer'};
       if(run) return {label: `Identifying ${run.step}/${run.total}`, tone: 'soft', busy: true, title: run.label || 'A library identify run is in progress'};
-      if(isOwner()) return {label: 'NO MATCH working', tone: 'soft', busy: true, title: 'A NO MATCH session is running'};
-      return {label: 'NO MATCH open', tone: 'soft', busy: false, title: 'A NO MATCH session is open on another device'};
+      if(isOwner()) return {label: 'Reviewing', tone: 'soft', busy: true, title: 'A NO MATCH session is running'};
+      return {label: 'Review open', tone: 'soft', busy: false, title: 'A NO MATCH session is open on another device'};
     }
     if(run) return {label: `Identifying ${run.step}/${run.total}`, tone: 'soft', busy: true, title: run.label || 'A library identify run is in progress'};
     if(state.decision) return {label: 'Genre decision', tone: 'primary', busy: false, title: 'Changed genres are waiting for your choice'};
-    if(beetsBusy()) return {label: 'Beets working', tone: 'soft', busy: true, title: 'Beets is identifying files'};
+    if(beetsBusy()) return {label: 'Identifying', tone: 'soft', busy: true, title: 'Files are being identified'};
     const n = activeCount();
     if(n) return {label: n === 1 ? '1 download' : `${n} downloads`, tone: 'soft', busy: true, title: 'Downloads in progress'};
     return null;
@@ -463,7 +466,9 @@
       if(state.review && GM.nomatchPanel) { GM.nomatchPanel.open(); return; }
       if(state.identify && state.identify.running && GM.nomatchPanel) { GM.nomatchPanel.open(); return; }
       if(state.decision && GM.identify) { GM.identify.showDecision(state.decision.op_id); return; }
+      GM.dlOpenQueue = true;
       if(GM.router) GM.router.navigateTo('downloads'); else location.hash = '#downloads';
+      window.dispatchEvent(new Event('gm:dl-queue'));
     });
     subs.add(() => {
       const m = pillModel();

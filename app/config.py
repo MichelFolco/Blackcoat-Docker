@@ -43,7 +43,6 @@ DEFAULT_CONFIG = {
     # Optional Last.fm API key: album descriptions Navidrome could not find (app/lastfm.py).
     "lastfm_api_key": "",
     "fanart_api_key": "",
-    "dj_provider": "navidrome",
     "dj_preference": "balanced",
     "dj_strength": 40,
     "fanart_client_key": "",

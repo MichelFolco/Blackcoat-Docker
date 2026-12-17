@@ -4,12 +4,15 @@
 (function(){
   const GM = window.GM, h = GM.h, ui = GM.ui;
   let fields = null;
+  let loadedScan = null;   // the identify folder as loaded: it is saved only when changed
   let login = null;       // the YouTube login block: {render, load}
 
   // The beets options (command, config files, NO MATCH folder, Auto ID delay) live in Settings > Beets.
   const SPEC = [
     {key: 'save_dir', label: 'Save downloads to', folder: true,
-      hint: 'Where finished downloads land before beets identifies them.'},
+      hint: 'Where finished downloads land before they are identified.'},
+    {key: 'scan_folder', label: 'Folder to identify', folder: true,
+      hint: 'Identify now scans this folder. Leave empty to use the save folder.'},
   ];
 
   function build(panel){
@@ -135,6 +138,10 @@
     }catch(err){
       for(const spec of SPEC) fields[spec.key].value = '';
     }
+    try{
+      loadedScan = (await GM.api.get('/api/downloads/scan-paths')).auto_folder || '';
+      fields.scan_folder.value = loadedScan;
+    }catch(err){ loadedScan = null; }
     if(login) login.load();
   }
 
@@ -143,6 +150,8 @@
     if(!fields || !GM.downloads) return;
     const saveDir = fields.save_dir.value.trim() || GM.downloads.get().saveDir;
     await GM.downloads.saveSettings({save_dir: saveDir});
+    const scan = fields.scan_folder.value.trim();
+    if(loadedScan !== null && scan !== loadedScan){ await GM.downloads.saveScanPaths(scan); loadedScan = scan; }
   }
 
   function boot(){

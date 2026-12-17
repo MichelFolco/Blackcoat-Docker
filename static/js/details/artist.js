@@ -238,12 +238,13 @@
           c.closeAll(); GM.filters.showArtist(d.artist); location.hash = '#genres';
         }},
       ];
-      // Last.fm and MusicBrainz logo links under the name (the cover's button tray only has room for two buttons). Without the URL / id
+      // Last.fm, MusicBrainz and ListenBrainz logo links under the name (the cover's button tray only has room for two buttons). Without the URL / id
       // Navidrome may not have, they go to the artist's Last.fm page by name and to a MusicBrainz search.
       const lastfmUrl = d.lastfm_url || `https://www.last.fm/music/${enc(d.artist)}`;
       const mbUrl = d.musicbrainz_id ? `https://musicbrainz.org/artist/${enc(d.musicbrainz_id)}` : `https://musicbrainz.org/search?type=artist&query=${enc(d.artist)}`;
+      const lbUrl = d.musicbrainz_id ? `https://listenbrainz.org/artist/${enc(d.musicbrainz_id)}/` : `https://listenbrainz.org/search/?search_term=${enc(d.artist)}&search_type=artist`;
       const link = (href, icon, title) => `<a class="detail-ext-link" href="${GM.escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${GM.escapeHtml(title)}" aria-label="${GM.escapeHtml(title)}">${icon}</a>`;
-      const extLinks = `<span class="detail-ext-links">${link(lastfmUrl, GM.ui.icons.lastfm, 'Open this artist on Last.fm')}${link(mbUrl, GM.ui.icons.musicbrainz, d.musicbrainz_id ? 'Open this artist on MusicBrainz' : 'Search for this artist on MusicBrainz')}</span>`;
+      const extLinks = `<span class="detail-ext-links">${link(lastfmUrl, GM.ui.icons.lastfm, 'Open this artist on Last.fm')}${link(mbUrl, GM.ui.icons.musicbrainz, d.musicbrainz_id ? 'Open this artist on MusicBrainz' : 'Search for this artist on MusicBrainz')}${link(lbUrl, GM.ui.icons.listenbrainz, d.musicbrainz_id ? 'Open this artist on ListenBrainz' : 'Search for this artist on ListenBrainz')}</span>`;
 
       return {
         subtitleHTML: extLinks,

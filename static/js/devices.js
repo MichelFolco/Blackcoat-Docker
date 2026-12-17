@@ -75,9 +75,9 @@
     const detail = [GM.fmt.plural(d.count, 'track') + ' upcoming', d.now_playing ? `playing: ${d.now_playing}` : ''].filter(Boolean).join(' · ');
     const actions = d.self
       ? [ui.button({label: 'Rename', tone: 'soft', size: 'sm', onClick: () => rename(d)})]
-      : [ui.button({label: 'Send mine here', tone: 'soft', size: 'sm', title: 'Copy this device\'s queue to that device', onClick: () => transfer(d, 'send')}),
-         ui.button({label: 'Bring theirs here', tone: 'soft', size: 'sm', title: 'Copy that device\'s queue to this device', onClick: () => transfer(d, 'pull')}),
-         ui.button({label: 'Remove', tone: 'ghost', size: 'sm', hoverDanger: true, disabled: d.online, title: d.online ? 'Connected right now' : 'Delete this device\'s queue', onClick: () => forget(d)})];
+      : [ui.button({label: 'Send mine here', class: 'm-glyph m-glyph--send', tone: 'soft', size: 'sm', title: 'Copy this device\'s queue to that device', onClick: () => transfer(d, 'send')}),
+         ui.button({label: 'Bring theirs here', class: 'm-glyph m-glyph--pull', tone: 'soft', size: 'sm', title: 'Copy that device\'s queue to this device', onClick: () => transfer(d, 'pull')}),
+         ui.button({label: 'Remove', class: 'm-glyph m-glyph--trash', tone: 'ghost', size: 'sm', hoverDanger: true, disabled: d.online, title: d.online ? 'Connected right now' : 'Delete this device\'s queue', onClick: () => forget(d)})];
     return h('div', {class: 'dev-row' + (d.self ? ' is-self' : '')},
       h('div', {class: 'dev-main'},
         h('div', {class: 'dev-name'}, labelOf(d), h('span', {class: 'dev-status' + (d.self || d.online ? ' on' : ''), text: status})),

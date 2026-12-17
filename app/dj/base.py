@@ -4,7 +4,7 @@ A provider answers one question: "given what is playing and what was played rece
 come next?" queue_store asks it lazily, only when the explicit queue runs dry and Auto DJ is on, and appends
 whatever it returns as automatic items. Providers never touch queue state themselves, so a new one (a custom
 model, a MusicBrainz/beets-informed recommender, ...) is one class plus one `register()` call: no route,
-queue or frontend changes. Pick the active one with the `dj_provider` key in config.json.
+queue or frontend changes. Pick the active one with the `dj_choice` key in config.json.
 """
 from __future__ import annotations
 

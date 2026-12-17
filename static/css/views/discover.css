@@ -1,0 +1,21 @@
+/* Explore > Discover: artists you do not own, as album-style cards. */
+.discover-bar{ display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-2); }
+.discover-field{ display:inline-flex; align-items:center; gap:8px; color:var(--text-muted); font-size:13px; }
+.discover-field select{ background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 8px; max-width:200px; }
+.discover-field input[type="range"]{ width:140px; accent-color: var(--amber); }
+.discover-status{ margin-bottom: var(--space-2); }
+.discover-progress{ display:block; width:100%; max-width:420px; height:6px; margin-bottom: var(--space-4); accent-color: var(--amber); }
+.discover-card .album-card-artist{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.discover-actions{ display:flex; gap:6px; margin-top:8px; }
+.discover-actions .ui-btn{ flex:1; padding:4px 6px; font-size:12px; text-align:center; text-decoration:none; }
+.discover-card .album-card-art[data-act="open"], .discover-card .album-card-title[data-act="open"]{ cursor:pointer; }
+.discover-card .album-card-title[data-act="open"]:hover{ color: var(--amber); }
+.discover-block{
+  position:absolute; top:8px; right:8px; width:30px; height:30px; display:grid; place-items:center; padding:0;
+  border:1px solid rgba(255,238,210,0.18); border-radius:50%; cursor:pointer;
+  background: rgba(10,8,6,0.72); color: var(--text); backdrop-filter: blur(4px);
+  opacity:0; transition: opacity .15s, color .15s, border-color .15s;
+}
+.discover-card:hover .discover-block, .discover-card:focus-within .discover-block, .discover-block:focus-visible{ opacity:1; }
+.discover-block:hover{ color: var(--red); border-color: var(--red); }
+@media (hover: none){ .discover-block{ opacity:.85; } }   /* touch: no hover, so the glyph stays visible */

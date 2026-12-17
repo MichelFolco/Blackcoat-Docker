@@ -21,10 +21,6 @@ let toolbar = null;
 let selBarUI = null;
 let queueAllRow = null;
 let originTimer = null;
-let mode = "library";       // "library" or "discover" (the Library | Discover switch)
-let pageEl = null;          // the page's elements, for the switch
-let discoverEl = null;
-let discoverMod = null;
 let lastSig = "";           // the last page drawn, as JSON: an identical re-read draws nothing
 let countries = null;       // [{code, name}] for the origin dialog, fetched on first use
 
@@ -63,7 +59,7 @@ function collapseRevealed() {
 
 function persistArtistsState() {
   if (!window.GM || !window.GM.viewState || !filterField) return;
-  window.GM.viewState.set("artists", { search: filterField.getSearch(), pills: filterField.getPills(), sortKey, sortDir, randomSeed, pageSize, cardSize, mode });
+  window.GM.viewState.set("artists", { search: filterField.getSearch(), pills: filterField.getPills(), sortKey, sortDir, randomSeed, pageSize, cardSize });
 }
 
 export function mount(mountRoot) {
@@ -105,16 +101,6 @@ export function mount(mountRoot) {
   page.body.innerHTML = `<div class="artists-origin" id="artistsOrigin" hidden></div><div class="album-grid artist-grid" id="artistGrid"></div>`;
   page.body.classList.remove("has-selection");
 
-  // Library | Discover: Discover is its own screen inside this tab (artists-discover.js), loaded on first use.
-  mode = saved.mode === "discover" ? "discover" : "library";
-  pageEl = page;
-  const modeBar = window.GM.h("div", { class: "artists-modes", role: "group", "aria-label": "Artists mode" });
-  modeBar.innerHTML = `<button type="button" data-mode="library">Library</button><button type="button" data-mode="discover" title="Artists you do not own, suggested from your listening">Discover</button>`;
-  modeBar.addEventListener("click", (ev) => { const b = ev.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
-  page.page.insertBefore(modeBar, toolbar.el);
-  discoverEl = window.GM.h("div", { class: "page-body artists-discover", style: "display:none" });
-  page.page.append(discoverEl);
-
   pagination = window.GM.ui.pagination({
     defaultPageSize: pageSize,
     onPageChange(newPage) { currentPage = newPage; loadAndRender(); },
@@ -133,31 +119,7 @@ export function mount(mountRoot) {
   window.GM.artists = window.GM.artists || {};   // the keybinds (Shift+A, Ctrl+Shift+A) reach the tab through these
   window.GM.artists.togglePage = togglePage;
   window.GM.artists.toggleAllMatches = toggleAllMatches;
-  setMode(mode, true);
-}
-
-async function setMode(next, first = false) {
-  if (!pageEl || (next === mode && !first)) return;
-  mode = next;
-  const discover = mode === "discover";
-  pageEl.page.querySelectorAll(".artists-modes button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
-  toolbar.el.style.display = discover ? "none" : "";
-  pageEl.body.style.display = discover ? "none" : "";
-  discoverEl.style.display = discover ? "" : "none";
-  persistArtistsState();
-  if (discover) {
-    discoverEl.innerHTML = `<div class="empty-state">Loading…</div>`;
-    try {
-      discoverMod = discoverMod || await import("./artists-discover.js");
-    } catch (e) {
-      if (discoverEl) discoverEl.innerHTML = `<div class="empty-state">Discover could not be loaded (${window.GM.escapeHtml(String(e && e.message || e))}). Check that static/views/artists-discover.js is installed, then reload the page.</div>`;
-      return;
-    }
-    if (mode === "discover" && discoverEl) discoverMod.mount(discoverEl);
-  } else {
-    if (discoverMod) discoverMod.unmount();
-    loadAndRender();
-  }
+  loadAndRender();
 }
 
 function onLibraryRefreshed(ev) {
@@ -169,8 +131,6 @@ export function unmount() {
   document.removeEventListener("gm:library-refreshed", onLibraryRefreshed);
   clearTimeout(originTimer);
   originTimer = null;
-  if (discoverMod) discoverMod.unmount();
-  pageEl = discoverEl = null;
   renderToken++;
   if (window.GM && window.GM.artists) {
     delete window.GM.artists.togglePage;

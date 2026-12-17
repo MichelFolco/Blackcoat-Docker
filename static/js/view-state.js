@@ -71,7 +71,6 @@
       randomSeed: { "default": "" },
       pageSize: { "default": 50 },
       cardSize: { "default": 160 },   // the grid's minimum card width in px (View menu slider)
-      mode:     { "default": "library" },   // "library" or "discover" (the Library | Discover switch)
     },
     artistsDiscover: {
       based:    { "default": "listening" },

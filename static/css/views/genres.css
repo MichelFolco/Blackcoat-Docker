@@ -53,7 +53,7 @@ span.filter-pill-body{ cursor:default; }
 .result-count:empty{ display:none; }
 @media (max-width: 700px){ .result-count{ white-space:normal; text-align:right; } }   /* "· 2 rules apply on save" may need a second line */
 
-/* Genre-tag visibility (phone only): "Show genre tags" in the View menu toggles body.hide-genre-pills
+/* Genre-tag visibility: "Show genre tags" in the View menu toggles body.hide-genre-pills
    (see the 700px block below and init.js). Desktop always shows the Genres column. */
 
 .tracks-table{ table-layout:fixed; }
@@ -100,7 +100,11 @@ span.filter-pill-body{ cursor:default; }
 .mobile-sticky-tools .page-toolbar{ border-bottom:none; background:transparent; box-shadow:none; }
 
 /* Neutral toolbar buttons (Genres, View) get a faint glass sheen; tinted / primary / ghost ones keep their own tone. */
-.view-menu-row--tags{ display:none; } /* the Genres column always shows on desktop */
+/* Desktop: "Show genre tags" in the View menu hides the Genres column of the Tracks table. */
+@media (min-width: 701px){
+  body.hide-genre-pills .tracks-table:not(.pl-tracks) th:nth-child(6),
+  body.hide-genre-pills .tracks-table:not(.pl-tracks) td:nth-child(6){ display:none; }
+}
 
 .mobile-sticky-tools .ui-btn:not([class*="--"]){
   background: rgba(255,238,210,0.05); border-color: rgba(255,238,210,0.14);
@@ -676,7 +680,6 @@ tr.playing-row .track-name{ color: var(--amber); }
   .toolbar-btn-label{ display:none; }
   .edit-tags-btn, .bulk-playlist-btn, .bulk-origin-btn{ padding:0; width: var(--icon-btn); }
   .view-btn{ padding: 0 var(--space-3); gap:6px; }
-  .view-menu-row--tags{ display:flex; }
   .filter-bar .view-btn-label{ display:none; } /* room for the search field: the menu shows the active sort */
   .tag-edit-fields{ grid-template-columns:1fr; gap:7px; }
   .tag-edit-row{ grid-template-columns:82px minmax(0,1fr); }

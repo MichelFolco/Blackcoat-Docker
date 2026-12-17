@@ -3,7 +3,7 @@
 Switching DJs later:
   1. subclass DJProvider (app/dj/my_model.py) with a unique `name`,
   2. register(MyModelDJ()) below,
-  3. set "dj_provider": "<name>" in config.json (or via set_active()).
+  3. set "dj_choice": "<name>" in config.json (or via set_active()).
 Nothing else changes."""
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from .navidrome import NavidromeDJ
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_PROVIDER = "navidrome"
+DEFAULT_PROVIDER = "crawler"    # Blackcoat DJ: the default, and the fallback when another DJ has nothing
 DEFAULT_BATCH, MIN_BATCH, MAX_BATCH = 5, 5, 50    # tracks added per start or refill
 _providers: Dict[str, DJProvider] = {}
 
@@ -37,7 +37,11 @@ def available() -> List[dict]:
 
 
 def active_name(config: dict | None = None) -> str:
-    name = (config or load_config()).get("dj_provider") or DEFAULT_PROVIDER
+    config = config or load_config()
+    # "dj_choice" is what the user picked since 1.0.1. Older files hold "dj_provider", where "navidrome" was only the
+    # old default written out with the other settings, so it is not treated as a choice.
+    old = config.get("dj_provider")
+    name = config.get("dj_choice") or (old if old != "navidrome" else None) or DEFAULT_PROVIDER
     return name if name in _providers and _providers[name].available() else DEFAULT_PROVIDER
 
 
@@ -49,7 +53,7 @@ def set_active(name: str) -> str:
     if name not in _providers or not _providers[name].available():
         raise KeyError(name)
     config = load_config()
-    config["dj_provider"] = name
+    config["dj_choice"] = name
     save_config(config)
     return name
 
@@ -71,13 +75,13 @@ def continuation(seed_track_id: str, count: int, exclude: List[str] | None = Non
         if picked or provider.name == DEFAULT_PROVIDER:
             return picked
         picked = _providers[DEFAULT_PROVIDER].next_tracks(request)
-        request.reasons.update({t: {"text": "Fallback: Navidrome DJ", "detail": f"{provider.label} had no match."} for t in picked})
+        request.reasons.update({t: {"text": "Fallback: Blackcoat DJ", "detail": f"{provider.label} had no match."} for t in picked})
         return picked
     except Exception:
         logger.exception("Auto DJ provider failed; continuing without a refill")
         return []
 
 
-register(NavidromeDJ())
 register(CrawlerDJ())
+register(NavidromeDJ())
 register(AudioMuseDJ())

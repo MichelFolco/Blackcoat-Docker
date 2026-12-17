@@ -293,7 +293,7 @@
     autoBox = h('input', {type: 'checkbox', id: 'beetsRtAuto'});
     panel.append(h('div', {class: 'field-group'},
       h('label', {class: 'auto-update-toggle', for: 'beetsRtAuto'}, autoBox, h('span', {text: 'Identify each download as soon as it finishes'})),
-      h('div', {class: 'field-hint', text: 'Sends each finished download to beets automatically. Off: use Scan and import.'})));
+      h('div', {class: 'field-hint', text: 'Sends each finished download to beets automatically. Off: use Identify now in the download queue.'})));
     panel.append(buildCleanup(), buildCollection());
   }
 

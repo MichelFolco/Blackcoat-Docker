@@ -1,10 +1,11 @@
-// Downloads: add a link, watch the queue, and run beets on what arrives.
+// Explore > Download: find music on the page; the queue and identification live in a drawer behind the Queue button.
 // All data and events come from GM.downloads (js/downloads.js), which keeps running while this view is closed;
 // this module only draws it and forwards clicks.
 const { ui, h } = window.GM;
 
 let unsubscribe = null;
-let beetsMenu = null;
+let queueDrawer = null;
+let takeQueue = null;
 
 let takeSearch = null;
 
@@ -15,7 +16,7 @@ export async function mount(root) {
   let visible = PAGE;
   const rows = new Map();          // job id -> {el, refs}; cards are patched in place, so progress ticks stay cheap
 
-  // No page header: the tab bar already names the page. Same toolbar row as Albums: search box, then the Beets button.
+  // No page header: the tab bar already names the page. Same toolbar row as Albums: search box, then the Queue button.
   const page = ui.page(root, {});
   const searchInput = h('input', {
     type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', id: 'dlSearch',
@@ -23,54 +24,58 @@ export async function mount(root) {
   });
   const clearX = h('button', { class: 'clear-x', type: 'button', title: 'Clear', 'aria-label': 'Clear search' }, '\u00d7');
   const goBtn = ui.button({ label: 'Search', tone: 'soft', onClick: go });
-  const beetsDot = h('span', { class: 'dl-dot', 'aria-hidden': 'true' });
-  const beetsBtn = h('button', { class: 'ui-btn dl-beets-btn', type: 'button', 'aria-haspopup': 'true', title: 'beets: identify, review and folders' }, beetsDot, h('span', { text: 'Beets' }));
-  const bar = h('div', { class: 'controls page-toolbar filter-bar' }, h('div', { class: 'search-box' }, searchInput, clearX), goBtn, beetsBtn);
+  const queueDot = h('span', { class: 'dl-dot', 'aria-hidden': 'true' });
+  const queueBadge = h('span', { class: 'dl-count' });
+  const queueBtn = h('button', { class: 'ui-btn dl-queue-btn', type: 'button', 'aria-haspopup': 'dialog', title: 'Downloads and identification' }, queueDot, h('span', { text: 'Queue' }), queueBadge);
+  goBtn.classList.add('m-glyph', 'm-glyph--search');
+  goBtn.setAttribute('aria-label', 'Search');
+  const bar = h('div', { class: 'controls page-toolbar filter-bar' }, h('div', { class: 'search-box' }, searchInput, clearX), goBtn, queueBtn);
   page.page.insertBefore(bar, page.body);
 
-  // ---- Beets and folders: one popover. The queue cards show each download's own beets state; this holds the controls ----
+  // ---- The page: the three steps until a search is on screen, then its results ------------------------------------
+  const step = (name, text) => h('li', {}, h('strong', { text: name }), h('span', { text }));
+  const intro = h('ol', { class: 'dl-steps' },
+    step('Find', 'Search an artist, or paste a YouTube Music link.'),
+    step('Download', 'Check the names, then follow the progress in Queue.'),
+    step('Identify', 'Tags are matched automatically or when you ask. Anything uncertain is listed under Needs you.'));
+  const results = h('section', { class: 'dl-section', 'aria-live': 'polite' });
+  results.hidden = true;
+  page.body.append(intro, results);
+  const showResults = on => { results.hidden = !on; intro.hidden = on; };
+
+  // ---- Queue drawer: identification controls, then the downloads grouped by what they need from you ----------------
   const autoBox = h('input', { type: 'checkbox', id: 'dlAutoId' });
   const autoLabel = h('label', { class: 'auto-update-toggle', for: 'dlAutoId' }, autoBox, h('span', { text: 'Identify automatically' }));
   const autoHint = h('div', { class: 'field-hint' });
-  const destPath = h('span', { class: 'dl-path' });
-  const destBtn = ui.button({ label: 'Change', tone: 'ghost', size: 'sm', title: 'Choose where downloads are saved', onClick: chooseSaveDir });
-  const beetsFolder = h('span', { class: 'dl-path' });
-  const beetsFolderBtn = ui.button({ label: 'Change', tone: 'ghost', size: 'sm', title: 'Choose the folder beets scans', onClick: chooseBeetsFolder });
-  const waiting = h('span', { class: 'dl-fact-value' });
-  const nomatchCount = h('span', { class: 'dl-fact-value' });
-  const importBtn = ui.button({ label: 'Scan and import', tone: 'primary', size: 'sm', title: 'Run beets on the folder now', onClick: runImport });
-  const reviewBtn = ui.button({ label: 'No match folder\u2026', tone: 'soft', size: 'sm', title: 'Browse the files beets could not match: move them into the library, match them by hand, or delete them', onClick: () => { beetsMenu.close(); openNoMatch(); } });
-  const reviewFolderBtn = ui.button({ label: 'Review a folder\u2026', tone: 'ghost', size: 'sm', title: 'Review a different folder', onClick: () => { beetsMenu.close(); startReviewFolder(); } });
+  const importBtn = ui.button({ label: 'Identify now', tone: 'primary', size: 'sm', title: 'Match and tag the downloaded files now', onClick: runImport });
+  const reviewBtn = ui.button({ label: 'Needs review', tone: 'soft', size: 'sm', title: 'Files that could not be matched: move them into the library, match them by hand, or delete them', onClick: openNoMatch });
+  const reviewFolderBtn = ui.button({ label: 'Identify a folder\u2026', tone: 'ghost', size: 'sm', title: 'Match the files of another folder by hand', onClick: startReviewFolder });
   const beetsStatus = h('div', { class: 'dl-status', 'aria-live': 'polite' });
   const beetsLog = h('pre', { class: 'dl-log' });
-  const sect = t => h('div', { class: 'dl-menu-title', text: t });
-  beetsMenu = ui.popover({ anchor: beetsBtn, content: h('div', { class: 'dl-menu' },
-    sect('Beets'), beetsStatus,
-    h('div', { class: 'dl-stats' },
-      h('div', { class: 'dl-stat' }, waiting, h('span', { class: 'dl-dest-label', text: 'Waiting' })),
-      h('div', { class: 'dl-stat' }, nomatchCount, h('span', { class: 'dl-dest-label', text: 'No match' }))),
+  const identifyBox = h('section', { class: 'dl-identify' },
+    beetsStatus,
     h('div', { class: 'dl-beets-actions' }, importBtn, reviewBtn, reviewFolderBtn),
     h('div', { class: 'field-group' }, autoLabel, autoHint),
-    beetsLog,
-    sect('Folders'),
-    h('div', { class: 'dl-dest' }, h('span', { class: 'dl-dest-label', text: 'Saving to' }), destPath, destBtn),
-    h('div', { class: 'dl-dest' }, h('span', { class: 'dl-dest-label', text: 'Scans' }), beetsFolder, beetsFolderBtn)) });
+    beetsLog);
 
-  // ---- Results (artist's albums as cards) above the queue (jobs as cards) ----------------------------------------
-  const results = h('section', { class: 'dl-section', 'aria-live': 'polite' });
-  results.hidden = true;
-  const clearBtn = ui.button({
-    label: 'Clear finished', tone: 'soft', size: 'sm',
-    title: 'Remove the downloads that are done: matched, imported, or set aside in the NO MATCH folder (waiting and failed ones stay)', onClick: clearFinished,
-  });
-  const queueCount = h('span', { class: 'dl-count' });
-  const queueList = h('div', { class: 'dl-ledger' });
   const moreBtn = ui.button({ label: 'Show more', tone: 'ghost', size: 'sm', onClick: () => { visible += PAGE; render(dl.get()); } });
   const more = h('div', { class: 'dl-more' }, moreBtn);
-  const queue = h('section', { class: 'dl-section' },
-    h('div', { class: 'dl-queue-head' }, h('h2', { class: 'dl-queue-title', text: 'Queue' }), queueCount, h('span', { class: 'dl-spacer' }), clearBtn),
-    queueList, more);
-  page.body.append(results, queue);
+  const groups = [['needs', 'Needs you'], ['active', 'In progress'], ['done', 'Done']].map(([key, label]) => {
+    const count = h('span', { class: 'dl-count' });
+    const list = h('div', { class: 'dl-ledger' });
+    const el = h('section', { class: 'dl-res-group' }, h('div', { class: 'dl-res-label' }, h('span', { text: label }), count), list, key === 'done' ? more : null);
+    return { key, el, count, list };
+  });
+  const empty = h('div', { class: 'dl-empty' });
+  const clearBtn = ui.button({
+    label: 'Clear finished', tone: 'soft', size: 'sm',
+    title: 'Remove the downloads that are done: matched, imported, or set aside for review (waiting and failed ones stay)', onClick: clearFinished,
+  });
+  queueDrawer = ui.drawer({ title: 'Queue', body: h('div', { class: 'dl-queue' },
+    identifyBox, empty, ...groups.map(g => g.el), h('div', { class: 'dl-queue-foot' }, clearBtn)) });
+  queueDrawer.drawer.classList.add('dl-drawer');
+  const openQueue = () => { if (queueDrawer) queueDrawer.open(); };
+  queueBtn.addEventListener('click', openQueue);
 
   // ---- Search box: a link starts a download, anything else searches an artist ---------------------------------------
   const isUrl = s => /^https?:\/\//i.test(s.trim());
@@ -93,8 +98,8 @@ export async function mount(root) {
 
   // ---- Artist search -> the best matching artist -> albums and singles as cards, marked when the library has them ----
   let searchSeq = 0;                 // a slower, older answer must never overwrite a newer one
-  function closeResults() { searchSeq++; results.hidden = true; results.replaceChildren(); }
-  function note(text, kind) { results.hidden = false; results.replaceChildren(h('p', { class: 'dl-res-note' + (kind ? ' is-error' : ''), text })); }
+  function closeResults() { searchSeq++; showResults(false); results.replaceChildren(); }
+  function note(text, kind) { showResults(true); results.replaceChildren(h('p', { class: 'dl-res-note' + (kind ? ' is-error' : ''), text })); }
 
   async function go() {
     const q = searchInput.value.trim();
@@ -110,7 +115,7 @@ export async function mount(root) {
       const artist = artists[0];
       const close = ui.iconButton({ icon: '\u00d7', tone: 'ghost', size: 'sm', title: 'Close the results', onClick: closeResults });
       const box = h('div', { class: 'dl-res-body' }, h('p', { class: 'dl-res-note', text: `Loading ${artist.name}\u2026` }));
-      results.hidden = false;
+      showResults(true);
       results.replaceChildren(h('div', { class: 'dl-queue-head' }, h('h2', { class: 'dl-queue-title', text: artist.name, title: artist.subscribers || '' }), h('span', { class: 'dl-spacer' }), close), box);
       const r = await dl.artistAlbums(artist.id);
       if (mine !== searchSeq) return;
@@ -186,6 +191,7 @@ export async function mount(root) {
       if (!names) return;
       await dl.enqueue(url, { ...names, thumb: thumb || (details && details.thumb) || '' });
       if (isUrl(searchInput.value)) { searchInput.value = ''; syncBar(); }
+      ui.toast('Added to the queue.', { kind: 'ok', action: { label: 'Open queue', onClick: openQueue } });
     }
     catch (err) { ui.toast(err.message, { kind: 'error' }); }
     finally { if (busyBtn) setBusy(busyBtn, false); }
@@ -285,24 +291,15 @@ export async function mount(root) {
     });
   }
 
-  async function chooseSaveDir() {
-    const folder = await ui.folderPicker({ title: 'Save downloads to', start: dl.get().saveDir });
-    if (folder) { try { await dl.saveSettings({ save_dir: folder }); } catch (err) { ui.toast(err.message, { kind: 'error' }); } }
-  }
-
-  async function chooseBeetsFolder() {
-    const folder = await ui.folderPicker({ title: 'Folder beets scans', start: dl.importFolder() });
-    if (folder) { try { await dl.saveScanPaths(folder); } catch (err) { ui.toast(err.message, { kind: 'error' }); } }
-  }
-
   async function runImport() {
     try {
       const r = await dl.runImport();
-      if (r && r.ok === false) ui.toast(r.error || `beets exited with code ${r.returncode}`, { kind: 'error' });
+      if (r && r.ok === false) ui.toast(r.error || `Identification stopped with code ${r.returncode}`, { kind: 'error' });
     } catch (err) { ui.toast(err.message, { kind: 'error' }); }
   }
 
   function openNoMatch() {
+    queueDrawer.close();
     if (dl.get().review) { window.GM.nomatchPanel.open(); return; }     // a review is open: back to it
     window.GM.nomatchBrowser.open();
   }
@@ -310,6 +307,7 @@ export async function mount(root) {
   async function startReviewFolder() {
     const folder = await ui.folderPicker({ title: 'Folder to review', start: dl.get().settings && dl.get().settings.no_match_dir });
     if (!folder) return;
+    queueDrawer.close();
     try { await dl.startReviewFolder(folder); } catch (err) { ui.toast(err.message, { kind: 'error' }); }
   }
 
@@ -350,13 +348,15 @@ export async function mount(root) {
     const stats = h('div', { class: 'dl-card-sub' });
     const libChip = h('span', { class: 'dl-lib-chip' });
     const libText = h('div', { class: 'dl-card-note' });
-    const lib = h('div', { class: 'dl-row-status' }, libChip, libText);
+    const act = ui.button({ label: 'Review', tone: 'soft', size: 'sm', onClick: () => { const b = rows.get(job.id).job.beets || {}; if (b.moved) openNoMatch(); else runImport(); } });
+    act.classList.add('dl-row-act');
+    const lib = h('div', { class: 'dl-row-status' }, libChip, libText, act);
     const err = h('div', { class: 'dl-job-error' });
     const el = h('article', { class: 'dl-job dl-row' },
       h('div', { class: 'dl-row-main' }, title, stats),
       h('div', { class: 'dl-row-prog' }, bar),
       lib, del, err);
-    return { el, job, refs: { bar, title, stats, libChip, libText, lib, err } };
+    return { el, job, refs: { bar, title, stats, libChip, libText, lib, err, act } };
   }
 
   function patchRow(entry, job) {
@@ -380,59 +380,80 @@ export async function mount(root) {
     r.libText.textContent = info ? info.text : '';
     r.libText.hidden = !info;
     r.lib.title = info ? info.text + (info.title ? `\n${info.title}` : '') : '';
+    const b = info ? job.beets : null;
+    const review = !!b && !!b.moved && (b.status === 'no_match' || b.status === 'duplicate');
+    const retry = !!b && ['waiting', 'unresolved', 'failed'].includes(b.status) && groupOf(job, dl.get()) === 'needs';
+    r.act.hidden = !(review || retry);
+    r.act.textContent = review ? 'Review' : 'Identify now';
+  }
+
+  // Which of the three lists a download belongs to.
+  function groupOf(job, state) {
+    const phase = job.phase || 'pending';
+    if (phase === 'error') return 'needs';
+    if (phase !== 'complete' && phase !== 'partial') return 'active';
+    const status = job.beets && job.beets.status;
+    if (!status) return phase === 'partial' ? 'needs' : 'done';
+    if (status === 'queued' || status === 'identifying') return 'active';
+    if (status === 'waiting') return state.settings && state.settings.auto_beet_start ? 'active' : 'needs';
+    return ['no_match', 'duplicate', 'unresolved', 'failed'].includes(status) ? 'needs' : 'done';
   }
 
   function render(state) {
     const jobs = dl.sortedJobs();
-    const active = dl.activeCount();
-    queueCount.textContent = jobs.length ? `${active ? active + ' active \u00b7 ' : ''}${jobs.length} total` : '';
     clearBtn.disabled = !jobs.some(isClearable);
-
-    destPath.textContent = state.saveDir || '\u2026';
-    destPath.title = state.saveDir || '';
 
     const ids = new Set(jobs.map(j => j.id));
     for (const id of Array.from(rows.keys())) if (!ids.has(id)) rows.delete(id);
-    const els = jobs.slice(0, visible).map(job => {
-      let entry = rows.get(job.id);
-      if (!entry) { entry = buildRow(job); rows.set(job.id, entry); }
-      patchRow(entry, job);
-      return entry.el;
-    });
-    if (!state.loaded) queueList.replaceChildren(h('div', { class: 'dl-empty', text: 'Loading\u2026' }));
-    else if (!els.length) queueList.replaceChildren(h('div', { class: 'dl-empty', html: ui.emptyState(ui.glyph('download'), 'Nothing in the queue yet. Search an artist or paste a link above.') }));
-    else queueList.replaceChildren(...els);
-    const remaining = Math.max(0, jobs.length - visible);
+    const byGroup = { needs: [], active: [], done: [] };
+    for (const job of jobs) byGroup[groupOf(job, state)].push(job);
+    for (const g of groups) {
+      const all = byGroup[g.key];
+      const shown = g.key === 'done' ? all.slice(0, visible) : all;
+      g.el.hidden = !all.length;
+      g.count.textContent = String(all.length);
+      g.list.replaceChildren(...shown.map(job => {
+        let entry = rows.get(job.id);
+        if (!entry) { entry = buildRow(job); rows.set(job.id, entry); }
+        patchRow(entry, job);
+        return entry.el;
+      }));
+    }
+    empty.hidden = state.loaded && jobs.length > 0;
+    empty.innerHTML = !state.loaded ? 'Loading\u2026' : ui.emptyState(ui.glyph('download'), 'Nothing in the queue yet.');
+    const remaining = Math.max(0, byGroup.done.length - visible);
     more.hidden = remaining === 0;
     moreBtn.textContent = `Show ${Math.min(PAGE, remaining)} more`;
 
-    // Beets popover and its toolbar button (dot: pulsing while beets works, amber when something waits for you)
+    const open = byGroup.needs.length + byGroup.active.length;
+    queueBadge.textContent = open ? String(open) : '';
+    queueBadge.hidden = !open;
+
+    // Identification controls, and the Queue button's dot: pulsing while something runs, amber when something waits for you
     const s = state.settings || {};
     autoBox.checked = !!s.auto_beet_start;
     autoHint.textContent = s.auto_beet_start
-      ? 'Each download goes to beets as soon as it finishes, one after another. The cards show where each one stands.'
-      : 'Off: finished downloads wait until you press Scan and import.';
-    beetsFolder.textContent = dl.importFolder() || '\u2026';
-    beetsFolder.title = dl.importFolder();
-    waiting.textContent = state.waiting == null ? '\u2014' : String(state.waiting);
+      ? 'Each download is identified as soon as it finishes, one after another.'
+      : 'Off: finished downloads wait until you press Identify now.';
     const busy = dl.beetsBusy();
     setBusy(importBtn, busy);
     importBtn.disabled = busy || !state.connected;
-    nomatchCount.textContent = state.nomatchCount == null ? '\u2014' : String(state.nomatchCount);
-    reviewBtn.textContent = state.review ? 'Open review' : 'No match folder\u2026';
+    importBtn.textContent = state.waiting ? `Identify now (${state.waiting})` : 'Identify now';
+    reviewBtn.textContent = state.review ? 'Open review' : state.nomatchCount ? `Needs review (${state.nomatchCount})` : 'Needs review';
     reviewBtn.disabled = !state.connected;
     reviewFolderBtn.disabled = !state.connected || busy;
-    beetsDot.dataset.state = busy ? 'busy' : (state.review || state.nomatchCount > 0 || state.waiting > 0) ? 'attention' : '';
+    const needsYou = byGroup.needs.length || state.review || state.nomatchCount > 0;
+    queueDot.dataset.state = busy || byGroup.active.length ? 'busy' : needsYou ? 'attention' : '';
 
     if (state.review) {
-      beetsStatus.textContent = dl.isOwner() ? 'A NO MATCH review is open.' : 'A NO MATCH review is open on another device.';
+      beetsStatus.textContent = dl.isOwner() ? 'A review is open.' : 'A review is open on another device.';
     } else if (busy) {
-      beetsStatus.textContent = state.beets.kind === 'nomatch' ? 'beets is busy with a NO MATCH session.' : 'beets is identifying files\u2026';
+      beetsStatus.textContent = state.beets.kind === 'nomatch' ? 'A review is in progress.' : 'Identifying files\u2026';
     } else if (state.lastImport) {
       const r = state.lastImport;
-      beetsStatus.textContent = r.error ? `Last run failed: ${r.error}` : r.ok ? (r.swept_count ? `Last run finished. ${r.swept_count} left-behind item${r.swept_count === 1 ? '' : 's'} moved to NO MATCH${sweptBreakdown(r.swept_reasons)}.` : 'Last run finished.') : `Last run ended with code ${r.returncode}.`;
+      beetsStatus.textContent = r.error ? `Last identification failed: ${r.error}` : r.ok ? (r.swept_count ? `Last identification finished. ${r.swept_count} item${r.swept_count === 1 ? '' : 's'} set aside for review${sweptBreakdown(r.swept_reasons)}.` : 'Last identification finished.') : `Last identification ended with code ${r.returncode}.`;
     } else {
-      beetsStatus.textContent = state.connected ? 'Idle.' : 'Connecting to the server\u2026';
+      beetsStatus.textContent = state.connected ? 'Nothing is being identified.' : 'Connecting to the server\u2026';
     }
     beetsLog.textContent = (busy ? state.log : []).join('\n');
     beetsLog.hidden = !(busy && state.log.length);
@@ -449,6 +470,15 @@ export async function mount(root) {
   };
   window.addEventListener('gm:dl-search', takeSearch);
   takeSearch();
+
+  // The header's download pill asks for the queue.
+  takeQueue = () => {
+    if (!window.GM.dlOpenQueue) return;
+    window.GM.dlOpenQueue = false;
+    openQueue();
+  };
+  window.addEventListener('gm:dl-queue', takeQueue);
+  takeQueue();
 }
 
 // What beets is doing, or did, with a finished download (job.beets, set by the server as each one is queued, identified
@@ -462,28 +492,28 @@ const isClearable = j => {
   return CLEARABLE.includes(b.status) || (CLEARABLE_IF_MOVED.includes(b.status) && !!b.moved);
 };
 
-const LIB_LABEL = { waiting: 'Waiting for ID', queued: 'Queued for ID', identifying: 'Identifying\u2026', unresolved: 'Not identified', failed: 'beets failed', matched: 'Matched', no_match: 'No match', duplicate: 'Already in library', as_is: 'Imported as-is', imported: 'Imported', reviewed: 'Reviewed' };
+const LIB_LABEL = { waiting: 'Waiting to identify', queued: 'Queued', identifying: 'Identifying\u2026', unresolved: 'Not identified', failed: 'Identify failed', matched: 'In library', no_match: 'Needs review', duplicate: 'Already in library', as_is: 'Added as-is', imported: 'In library', reviewed: 'Reviewed' };
 function libraryInfo(job) {
   const b = job && job.beets;
   if (!b || !(job.phase === 'complete' || job.phase === 'partial')) return null;
   const match = b.title ? `${typeof b.pct === 'number' ? b.pct.toFixed(1) + '% \u00b7 ' : ''}${b.title}` : '';
-  const moved = b.moved ? ' Moved to NO MATCH.' : '';
+  const moved = b.moved ? ' Set aside for review.' : '';
   const seen = match ? ` Best match seen: ${match}.` : '';
   let text = '';
   switch (b.status) {
-    case 'waiting': text = 'Waiting for beets in the download folder.'; break;
-    case 'queued': text = 'Finished downloading; beets takes it as soon as it is free.'; break;
-    case 'identifying': text = 'beets is matching and tagging it now.'; break;
-    case 'unresolved': text = 'beets ran but the files are still in the download folder. Review the folder, or scan it again.'; break;
-    case 'failed': text = (b.error || 'beets could not run.') + ' The files are still in the download folder.'; break;
-    case 'matched': text = match || 'beets applied a match.'; break;
+    case 'waiting': text = 'Waiting in the download folder.'; break;
+    case 'queued': text = 'Downloaded. Identification starts as soon as the current one ends.'; break;
+    case 'identifying': text = 'Matching and tagging it now.'; break;
+    case 'unresolved': text = 'The files are still in the download folder. Try again, or identify the folder by hand.'; break;
+    case 'failed': text = (b.error || 'Identification could not run.') + ' The files are still in the download folder.'; break;
+    case 'matched': text = match || 'A match was applied.'; break;
     case 'no_match':
-      text = (b.reason === 'silent' ? 'beets printed nothing about it: usually already recorded as imported, or unreadable files.' : 'No strong match.') + moved + seen;
+      text = (b.reason === 'silent' ? 'Nothing was reported: usually already imported before, or unreadable files.' : 'No strong match.') + moved + seen;
       break;
-    case 'duplicate': text = 'Already in your library, so beets skipped it.' + moved + seen; break;
+    case 'duplicate': text = 'Already in your library, so it was skipped.' + moved + seen; break;
     case 'as_is': text = 'No match applied; imported as it is.' + seen; break;
     case 'imported': text = 'Left the download folder.'; break;
-    case 'reviewed': text = 'Left NO MATCH after a review.'; break;
+    case 'reviewed': text = 'Handled in a review.'; break;
     default: return null;
   }
   const rp = job.replace;
@@ -503,5 +533,6 @@ function sweptBreakdown(reasons) {
 export function unmount() {
   if (takeSearch) { window.removeEventListener('gm:dl-search', takeSearch); takeSearch = null; }
   if (unsubscribe) { unsubscribe(); unsubscribe = null; }
-  if (beetsMenu) { beetsMenu.destroy(); beetsMenu = null; }
+  if (takeQueue) { window.removeEventListener('gm:dl-queue', takeQueue); takeQueue = null; }
+  if (queueDrawer) { queueDrawer.close(); queueDrawer.overlay.remove(); queueDrawer = null; }
 }

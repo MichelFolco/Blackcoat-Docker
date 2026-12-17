@@ -53,7 +53,7 @@
   let renderToken = 0;      // guards against a stale fetch-then-render finishing out of order
   let latestState = null;
   let revealCurrent = false; // scroll the current row to the top on the next render (tab just opened)
-  let djLabel = 'Navidrome DJ';
+  let djLabel = 'Blackcoat DJ';
   const ICON_TUNE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>';
 
   const coverUrl = (id, size) => `/api/tracks/${encodeURIComponent(id)}/cover?size=${size}`;

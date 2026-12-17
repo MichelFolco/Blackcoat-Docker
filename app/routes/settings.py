@@ -56,7 +56,7 @@ def update_settings(payload: SettingsPayload):
         data["audiomuse_url"] = load_config()["audiomuse_url"]
     # And the Auto DJ choices, which belong to the panel on the queue.
     old = load_config()
-    data.update({k: old[k] for k in ("dj_provider", "dj_preference", "dj_strength", "dj_weights", "dj_batch") if k in old})
+    data.update({k: old[k] for k in ("dj_provider", "dj_choice", "dj_preference", "dj_favorite", "dj_unplayed", "dj_strength", "dj_weights", "dj_batch") if k in old})
     return save_config(data)
 
 
