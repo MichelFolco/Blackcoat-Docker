@@ -721,7 +721,7 @@
   // ---- open / close --------------------------------------------------------------------------------------
   function open(){
     if(openState) return;
-    if(window.currentTrackId == null){ ui.toast('Nothing is playing.'); return; }
+    if(window.currentTrackId == null){ return; }
     if(!root) build();
     openState = true;
     lastPlaying = null;

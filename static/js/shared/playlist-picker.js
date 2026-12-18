@@ -50,7 +50,7 @@
 
     async function add(p, row){
       const ids = (getTrackIds() || []).filter(Boolean);
-      if(!ids.length){ ui.toast('Nothing is playing.', {kind: 'error'}); return; }
+      if(!ids.length){ return; }
       row.disabled = true;
       try{
         const r = await GM.api.post(`/api/playlists/${encodeURIComponent(p.id)}/tracks`, {track_ids: ids});

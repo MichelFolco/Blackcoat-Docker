@@ -301,7 +301,7 @@ document.addEventListener('gm:keybind', e=>{
   }
   if(id === 'ui.audiomuse' && !window.GM.capabilities?.has('audiomuse')) return;
   // Going to a tab (or back to the last screen) must not leave the Now Playing sheet covering it.
-  if(/^ui\.(albums|artists|genres|queue|downloads|playlists|audiomuse|lastView)$/.test(id)){
+  if(/^ui\.(albums|artists|genres|queue|downloads|playlists|audiomuse|foryou|discover|cycleExplore|cycleLibrary|cyclePlaylists|lastView)$/.test(id)){
     if(typeof window.collapseNowPlaying === 'function') window.collapseNowPlaying();
     if(window.GM.detail) window.GM.detail.closeAll();   // all the way out, not one step back
     if(window.GM.visualizer) window.GM.visualizer.close();
@@ -314,7 +314,17 @@ document.addEventListener('gm:keybind', e=>{
     case 'ui.albums':
     case 'ui.artists':
     case 'ui.audiomuse':
+    case 'ui.foryou':
+    case 'ui.discover':
       location.hash = '#' + id.slice(3);
+      break;
+    case 'ui.cycleExplore':
+    case 'ui.cycleLibrary':
+    case 'ui.cyclePlaylists':
+      if(window.GM.router) window.GM.router.cycleGroup(id.slice(8).toLowerCase());
+      break;
+    case 'nav.panel':
+      if(window.GM.router) window.GM.router.toggleNav();
       break;
     case 'ui.lastView':
       if(window.GM && window.GM.router) window.GM.router.navigateLastView();

@@ -1,10 +1,18 @@
 /* Explore > Discover: artists you do not own, as album-style cards. */
-.discover-bar{ display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-2); }
-.discover-field{ display:inline-flex; align-items:center; gap:8px; color:var(--text-muted); font-size:13px; }
-.discover-field select{ background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 8px; max-width:200px; }
-.discover-field input[type="range"]{ width:140px; accent-color: var(--amber); }
-.discover-status{ margin-bottom: var(--space-2); }
-.discover-progress{ display:block; width:100%; max-width:420px; height:6px; margin-bottom: var(--space-4); accent-color: var(--amber); }
+.discover-preset{ max-width:200px; background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 8px; }
+.discover-row{ display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-3) var(--space-5); padding: var(--space-2) var(--page-pad) var(--space-3); }
+.discover-menu{ display:flex; flex-direction:column; align-items:stretch; gap: var(--space-3); }
+.discover-menu .discover-preset{ max-width:none; }
+.discover-source{ display:inline-flex; gap:4px; }
+.discover-source [aria-pressed="true"]{ color: var(--amber); border-color: var(--amber); }
+.discover-source [disabled]{ opacity:.4; cursor:not-allowed; }
+.discover-deep{ display:inline-flex; align-items:center; gap:8px; color:var(--text-muted); font-size:13px; white-space:nowrap; }
+.discover-deep[hidden]{ display:none; }
+.discover-deep input{ width:64px; accent-color: var(--amber); }
+.discover-why{ display:block; width:100%; padding:0; border:0; background:none; text-align:left; font-family:inherit; cursor:pointer; }
+.discover-tip{ position:fixed; z-index: calc(var(--z-player) + 1); max-width:260px; max-height:50vh; overflow:auto; padding: var(--space-3); background: var(--panel-2); color: var(--text); border:1px solid var(--line); border-radius: var(--radius); box-shadow: var(--elev-2); font-size:13px; }
+.discover-progress{ display:block; width:100%; height:3px; margin-bottom: var(--space-3); accent-color: var(--amber); }
+.discover-progress[hidden]{ display:none; }
 .discover-card .album-card-artist{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .discover-actions{ display:flex; gap:6px; margin-top:8px; }
 .discover-actions .ui-btn{ flex:1; padding:4px 6px; font-size:12px; text-align:center; text-decoration:none; }
@@ -19,3 +27,21 @@
 .discover-card:hover .discover-block, .discover-card:focus-within .discover-block, .discover-block:focus-visible{ opacity:1; }
 .discover-block:hover{ color: var(--red); border-color: var(--red); }
 @media (hover: none){ .discover-block{ opacity:.85; } }   /* touch: no hover, so the glyph stays visible */
+
+/* Ribbon: the pills on their own row, then "Based on ..." at the left and Clear at the right of one line. */
+.discover-tools .pill-ribbon{ flex-wrap:wrap; row-gap:2px; }
+.discover-pills{ flex:1 0 100%; display:flex; align-items:center; gap:6px; min-width:0; }
+.discover-pills:not(:has(.filter-pill:not([hidden]))){ display:none; }
+.discover-pills .pill-ribbon-scroll{ flex:1 1 0; }
+.discover-pills .filter-pill[hidden]{ display:none; }
+.discover-tools .pill-ribbon .result-count{ flex:1 1 auto; margin-left:0; min-width:0; text-align:left; white-space:normal; overflow-wrap:anywhere; }
+.discover-tools .pill-clear-all{ margin-left:auto; }
+.discover-row [hidden], .discover-menu [hidden]{ display:none; }
+@media (min-width: 701px){ .discover-tools .view-btn{ display:none; } }
+@media (max-width: 700px){
+  .discover-row{ display:none; }
+}
+
+/* Instructions shown until the first search: the Download tab's numbered steps, a little wider for the longer text. */
+.discover-intro{ max-width:40rem; }
+.discover-intro[hidden], .discover-grid[hidden]{ display:none; }

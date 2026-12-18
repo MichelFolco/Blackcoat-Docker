@@ -854,7 +854,6 @@ async function addAllToQueue() {
   if (!activeTracks.length) return;
   try {
     await window.GM.queue.add(activeTracks.map((t) => t.id), { source: "playlist", element: playlistElement(activeId) });
-    ui.toast(`Added ${plural(activeTracks.length, "track")} to the queue.`);
   } catch (err) {
     console.warn("Could not add playlist to queue:", err);
     ui.toast("Couldn't add the playlist to the queue.", { kind: "error" });

@@ -1,4 +1,42 @@
-﻿## 1.2.0
+﻿## 1.4.4
+- Download: the instructions name the supported sites and link to the official yt-dlp list; the search box says "album link".
+- Download queue: "Clear completed" sits in the Done header; removing a single download no longer asks for confirmation.
+- Notifications: removed "Nothing is playing", queue/play-next confirmations, "Staged N fields", "Nothing to clear" and the genre choice confirmation. Errors stay.
+- Phone menu: Albums before Artists. The AudioMuse AI tab is now Playlist Generator.
+- Discover, AudioMuse: neighbours are cached on disk for 14 days, fetched 3 at a time with a 45 s limit, 12 per artist; at most 60 owned neighbours go on to ListenBrainz.
+
+## 1.4.3
+- Discover: instructions are styled on first display (the steps style moved to the global stylesheet); AudioMuse text and its 25-artist limit explained.
+- Discover: Clear also empties the suggestions and returns to the instructions; the Deep cuts slider re-sorts the suggestions without a new search.
+
+## 1.4.2
+- Discover: nothing searches by itself. A Search button (or Enter) runs the request; the button turns amber when filters or settings changed since the last search. It opens on short instructions.
+- Discover: Clear on the right of the "Based on" line resets the search, filters and preset; new search-box caption.
+
+## 1.4.1
+- Cycle keys: no remembered tab; the first press opens the group's first tab, presses within 2 s step on, a pause restarts the cycle.
+- Settings > Keyboard: the × button now clears the binding.
+
+## 1.4.0
+- Desktop: the top tab control is gone. The hamburger (top left, Ctrl+B) opens the side panel, which can be pinned and pushes the page aside; the header names the current tab with its glyph.
+- Side panel: Explore first, Library as Tracks, Albums, Artists; every entry shows its key. New keys: W For you, E Discover, X / Z / C cycle Explore / Library / Playlists tabs. Stop playback and its key are removed.
+
+## 1.3.3
+- Discover, AudioMuse AI: ListenBrainz similar artists of the artists AudioMuse finds are aggregated, owned artists removed; the Deep cuts slider applies.
+
+## 1.3.2
+- Discover: desktop shows all controls in one padded row; phones keep them in the Options menu, and the track count wraps.
+- Discover: shorter three-position "Deep cuts:" slider.
+
+## 1.3.1
+- Discover: ListenBrainz / AudioMuse AI toggle, no longer combined; AudioMuse shows similar artists from your library (25 seed artists or fewer).
+- Discover: Based on moved to Options, card Download buttons removed, tap "Sounds like" for the full list.
+
+## 1.3.0
+- Discover: Tracks-style header with all Tracks filters, Based on presets and slider; the filtered tracks choose the seed artists. Cards gain Download.
+- Discover: AudioMuse neighbours are added for 25 artists or fewer; ListenBrainz alone otherwise.
+
+## 1.2.0
 - Download: the queue moved to a drawer (Queue button), grouped as Needs you, In progress and Done; identification uses plain wording.
 - The folder to identify is now set in Settings > Downloads.
 

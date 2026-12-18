@@ -125,7 +125,6 @@
         }
         if(window.trackCache) changes.forEach(c => c.track_id && window.trackCache.delete(c.track_id));
         dlg.close();
-        ui.toast(action === 'keep' ? 'Kept your previous genres.' : 'Using the new genres.', {kind: 'ok'});
       }catch(err){
         ui.toast(err.message, {kind: 'error'});
         keepBtn.disabled = newBtn.disabled = false;

@@ -1,64 +1,190 @@
-// Explore > Discover. Artists you do not own, ranked across the artists you listen to
-// (ListenBrainz similar artists, see app/discover.py). Data: GET /api/artists/discover; while the server is still
-// fetching the seeds' lists this view re-reads itself, so suggestions appear and improve as the first pass goes.
+// Explore > Discover. Artists you do not own. The toolbar is the shared filter header with the Tracks pills; the filtered
+// tracks choose the seed artists (see app/routes/discover.py). Data: POST /api/artists/discover, re-read while the
+// server is still fetching. Nothing is searched until the Search button (or Enter) is used: filters and settings only
+// change the pending request, `applied` is the request the results on screen came from.
+import { createFilterField } from "./_shared.js";
+
 const { escapeHtml, api, ui } = window.GM;
 
-const BASED = [["listening", "My listening"], ["starred", "Starred and top rated"], ["top", "50 most played"], ["library", "Whole library"]];
-let el = null, grid = null, statusEl = null, progressEl = null, hiddenBtn = null, genreSel = null;
+const PRESETS = [["", "Whole library"], ["listening", "My listening"], ["starred", "Starred and top rated"], ["top", "50 most played"]];
+let el = null, grid = null, progressEl = null, toolbar = null, field = null, menu = null, presetSel = null, presetPill = null, sliderEl = null, sourceEl = null, tip = null, hiddenBtn = null, phone = null, place = null;
+let goBtn = null, introEl = null, pillsRow = null, amReason = "", applied = null;
 let timer = null, token = 0, lastSig = "";
-let st = { based: "listening", genre: "", deep: 0, showHidden: false };
+let st = { preset: "", deep: 0, showHidden: false };
 
 const count = (n) => n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(/\.0$/, "")}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n);
-const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? "" : "s"}`;
-const persist = () => window.GM.viewState && window.GM.viewState.set("artistsDiscover", { based: st.based, genre: st.genre, deep: st.deep });
+const persist = () => window.GM.viewState && window.GM.viewState.set("artistsDiscover", { preset: st.preset, source: st.source, deep: st.deep, search: field.getSearch(), pills: field.getPills() });
+const params = () => ({ criteria: { search: field.getSearch(), conditions: field.getConditions() }, preset: st.preset, source: st.source, deep: st.deep });
+
+// The pending request changed: remember it, tell the person whether the results on screen are out of date.
+function pending() {
+  persist();
+  syncUi();
+}
+
+function syncUi() {
+  if (!goBtn) return;
+  const stale = !applied || JSON.stringify(params()) !== JSON.stringify({ criteria: applied.criteria, preset: applied.preset, source: applied.source, deep: applied.deep });
+  goBtn.classList.toggle("ui-btn--primary", stale);
+  goBtn.classList.toggle("ui-btn--soft", !stale);
+  goBtn.title = !applied ? "Find similar artists" : stale ? "Filters changed: search again" : "Refresh the suggestions";
+  // Clear removes the search text, the filter pills and the Based on preset: shown while any of them is set.
+  toolbar.clearAllBtn.hidden = !(st.preset || field.getSearch() || field.getPills().length);
+  for (const b of sourceEl.children) {
+    b.disabled = b.dataset.source === "audiomuse" && !!amReason;
+    b.title = b.disabled ? amReason : b.dataset.source === "audiomuse" ? "Artists you do not own, found through the artists AudioMuse hears as similar" : "Artists you do not own";
+    b.setAttribute("aria-pressed", String(b.dataset.source === st.source));
+  }
+}
+
+// Back to the instructions: no request applied, no results, no count.
+function resetResults() {
+  clearTimeout(timer);
+  token++;
+  applied = null;
+  amReason = "";
+  lastSig = "";
+  st.showHidden = false;
+  grid.hidden = true;
+  grid.innerHTML = "";
+  introEl.hidden = false;
+  progressEl.hidden = true;
+  hiddenBtn.hidden = true;
+  toolbar.ribbon.querySelector(".result-count").textContent = "";
+}
+
+// Take the pending request and run it.
+function search() {
+  persist();
+  applied = params();
+  st.showHidden = false;
+  lastSig = "";
+  introEl.hidden = true;
+  grid.hidden = false;
+  syncUi();
+  load();
+}
 
 export function mount(root) {
   unmount();
-  el = window.GM.ui.page(root, {}).body;   // no header, as on the Tracks tab
+  const page = ui.page(root, {});
+  el = page.body;
   el.classList.add("artists-discover");
   const saved = (window.GM.viewState && window.GM.viewState.get("artistsDiscover")) || {};
-  st = { based: saved.based || "listening", genre: saved.genre || "", deep: Number(saved.deep) || 0, showHidden: false };
-  el.innerHTML = `
-    <div class="discover-bar">
-      <label class="discover-field"><span>Based on</span>
-        <select data-k="based">${BASED.map(([v, t]) => `<option value="${v}"${v === st.based ? " selected" : ""}>${t}</option>`).join("")}</select></label>
-      <label class="discover-field"><span>Genre</span><select data-k="genre"><option value="">Any</option></select></label>
-      <label class="discover-field discover-deep"><span>Familiar</span>
-        <input type="range" min="0" max="1" step="0.25" value="${st.deep}" data-k="deep" aria-label="Familiar to deep cuts" title="Towards Deep cuts: fewer listeners and stronger links count for more"><span>Deep cuts</span></label>
-      <button type="button" class="ui-btn ui-btn--tint discover-hidden-btn" hidden></button>
-    </div>
-    <div class="discover-status field-hint"></div>
-    <progress class="discover-progress" max="1" style="display:none" aria-label="Fetching ListenBrainz data"></progress>
-    <div class="album-grid artist-grid discover-grid"></div>`;
+  st = { preset: saved.preset || "", source: saved.source || "listenbrainz", deep: Math.round((Number(saved.deep) || 0) * 2) / 2, showHidden: false };
+
+  presetSel = GM.h("select", { class: "discover-preset", "aria-label": "Based on", title: "Based on" });
+  presetSel.innerHTML = PRESETS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+  const slider = GM.h("label", { class: "discover-deep", title: "Right: fewer listeners and stronger links count for more" });
+  slider.innerHTML = `<span>Deep cuts:</span><input type="range" min="0" max="1" step="0.5" value="${st.deep}" aria-label="Deep cuts">`;
+  goBtn = ui.button({ label: "Search", tone: "soft", title: "Find similar artists", onClick: () => search() });
+  goBtn.classList.add("m-glyph", "m-glyph--search");   // a phone shows the glyph alone
+  goBtn.setAttribute("aria-label", "Search");
+  toolbar = ui.filterToolbar({ placeholder: "Set filters, then get similar music recommendations", viewTitle: "Options", buttons: [goBtn] });
+  toolbar.setView("Options", "", "Options");
+  page.page.insertBefore(toolbar.el, el);
+
+  sliderEl = slider;
+  sourceEl = GM.h("div", { class: "discover-source", role: "group", "aria-label": "Suggestions from" });
+  sourceEl.innerHTML = [["listenbrainz", "ListenBrainz"], ["audiomuse", "AudioMuse AI"]].map(([v, t]) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--ghost" data-source="${v}">${t}</button>`).join("");
+  sourceEl.addEventListener("click", (e) => { const b = e.target.closest("button:not([disabled])"); if (b) { st.source = b.dataset.source; pending(); } });
+  // The preset has its own removable pill: a ranking such as "50 most played" is not a filter condition.
+  presetPill = GM.h("span", { class: "filter-pill" });
+  // The pills sit on their own row, so the "Based on" count and Clear below them read as one line.
+  pillsRow = GM.h("div", { class: "discover-pills" });
+  pillsRow.append(presetPill, toolbar.ribbonScroll);
+  toolbar.ribbon.prepend(pillsRow);
+  const setPreset = (v) => {
+    st.preset = presetSel.value = v;
+    presetPill.hidden = !v;
+    presetPill.innerHTML = v ? `<span class="filter-pill-type">Based on</span><span class="filter-pill-value">${PRESETS.find((p) => p[0] === v)[1]}</span><button type="button" class="filter-pill-x" aria-label="Remove preset">×</button>` : "";
+  };
+  setPreset(st.preset);
+  presetSel.addEventListener("change", () => { setPreset(presetSel.value); pending(); });
+  presetPill.addEventListener("click", (e) => { if (e.target.closest("button")) { setPreset(""); pending(); } });
+  const range = slider.querySelector("input");
+  // Deep cuts only re-ranks what the server already fetched, so it applies to the results on screen without a new search.
+  range.addEventListener("change", () => {
+    st.deep = Number(range.value);
+    if (applied) { applied = { ...applied, deep: st.deep }; lastSig = ""; load(); }
+    pending();
+  });
+
+  field = createFilterField({ toolbar, scope: "tracks", initialPills: saved.pills || [], initialSearch: saved.search || "", onChange: pending });
+  // Clear (right of the "Based on" line) also drops the preset; the field's own handler clears the text and the pills.
+  toolbar.clearAllBtn.addEventListener("click", () => { setPreset(""); resetResults(); pending(); });
+  // Enter in the search box searches, unless it just picked a suggestion.
+  toolbar.input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.defaultPrevented) search(); });
+
+  toolbar.el.classList.add("discover-tools");
+  hiddenBtn = GM.h("button", { type: "button", class: "ui-btn ui-btn--sm ui-btn--ghost" }, "Hidden artists");
+  hiddenBtn.hidden = true;   // until a search has run
+  hiddenBtn.addEventListener("click", () => { st.showHidden = !st.showHidden; lastSig = ""; load(); });
+  menu = ui.popover({ anchor: toolbar.viewBtn, content: `<div class="discover-menu"></div>` });
+  const menuBody = menu.el.querySelector(".discover-menu");
+  const row = GM.h("div", { class: "discover-row" });
+  toolbar.append(row);
+  // One set of controls: in a row under the filters on desktop, in the Options menu on a phone.
+  phone = window.matchMedia("(max-width: 700px)");
+  place = () => {
+    menu.el.classList.remove("show");
+    (phone.matches ? menuBody : row).append(presetSel, sourceEl, sliderEl, hiddenBtn);
+  };
+  phone.addEventListener("change", place);
+  place();
+
+  el.innerHTML = `<progress class="discover-progress" max="1" hidden aria-label="Fetching ListenBrainz data"></progress>
+    <ol class="dl-steps discover-intro">
+      <li><strong>Set filters</strong><span>Filter your tracks, or pick a Based on preset. The artists behind those tracks are the starting point.</span></li>
+      <li><strong>Choose a source</strong><span>ListenBrainz uses collaborative filtering, based on patterns of what you and similar listeners play, to generate recommendations. AudioMuse uses sonic analysis, based on tempo, energy, timbre and audio embeddings, to find artists in your library that sound similar and propose new artists based on those. It works on 25 artists or fewer: narrow the filters or pick a Based on preset until the selection fits.</span></li>
+      <li><strong>Set Deep cuts</strong><span>Left favours artists similar to many of your artists: familiar, safe picks. Right favours artists with a few strong links and fewer listeners: lesser-known finds.</span></li>
+      <li><strong>Search</strong><span>Press Search or Enter. Changing a filter, preset or source does not search by itself; Deep cuts re-sorts the suggestions at once. Clear returns to these instructions.</span></li>
+    </ol>
+    <div class="album-grid artist-grid discover-grid" hidden></div>`;
   grid = el.querySelector(".discover-grid");
-  grid.innerHTML = `<div class="empty-state">Loading…</div>`;
-  statusEl = el.querySelector(".discover-status");
-  progressEl = el.querySelector(".discover-progress");
-  hiddenBtn = el.querySelector(".discover-hidden-btn");
-  genreSel = el.querySelector('[data-k="genre"]');
-  el.addEventListener("change", onChange);
+  introEl = el.querySelector(".discover-intro");
+  progressEl = el.querySelector("progress");
   el.addEventListener("click", onClick);
   el.addEventListener("keydown", onKey);
   grid.addEventListener("error", onImageError, true);
-  load();
+  document.addEventListener("click", closeTipOutside);
+  document.addEventListener("keydown", closeTipKey);
+  window.addEventListener("scroll", closeTip, true);
+  syncUi();
 }
 
 export function unmount() {
   clearTimeout(timer);
-  timer = null;
   token++;
-  if (el) { el.removeEventListener("change", onChange); el.removeEventListener("click", onClick); el.removeEventListener("keydown", onKey); }
-  el = grid = statusEl = progressEl = hiddenBtn = genreSel = null;
+  closeTip();
+  document.removeEventListener("click", closeTipOutside);
+  document.removeEventListener("keydown", closeTipKey);
+  window.removeEventListener("scroll", closeTip, true);
+  if (field) field.destroy();
+  if (menu) menu.destroy();
+  if (phone) phone.removeEventListener("change", place);
+  if (toolbar) toolbar.el.remove();
+  if (el) { el.removeEventListener("click", onClick); el.removeEventListener("keydown", onKey); }
+  el = grid = progressEl = toolbar = field = menu = goBtn = introEl = pillsRow = null;
+  applied = null;
+  amReason = "";
   lastSig = "";
 }
 
-function onChange(ev) {
-  const k = ev.target.dataset && ev.target.dataset.k;
-  if (!k) return;
-  st[k] = k === "deep" ? Number(ev.target.value) : ev.target.value;
-  persist();
-  lastSig = "";
-  load();
+function closeTip() { if (tip) tip.remove(); tip = null; }
+const closeTipOutside = (e) => { if (tip && !tip.contains(e.target) && !e.target.closest(".discover-why")) closeTip(); };
+const closeTipKey = (e) => { if (e.key === "Escape") closeTip(); };
+
+// Every artist behind a suggestion, shown under (or above) its caption.
+function showTip(anchor) {
+  const names = JSON.parse(anchor.dataset.why);
+  closeTip();
+  tip = GM.h("div", { class: "discover-tip", role: "tooltip" });
+  tip.innerHTML = `<div class="view-menu-title">Sounds like</div>${names.map((n) => `<div>${escapeHtml(n)}</div>`).join("")}`;
+  document.body.append(tip);
+  const r = anchor.getBoundingClientRect(), h = tip.offsetHeight;
+  tip.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - tip.offsetWidth - 8))}px`;
+  tip.style.top = `${r.bottom + h + 8 > window.innerHeight ? Math.max(8, r.top - h - 4) : r.bottom + 4}px`;
 }
 
 function onKey(ev) {
@@ -72,24 +198,15 @@ function onImageError(ev) {
 }
 
 async function onClick(ev) {
-  if (ev.target.closest(".discover-hidden-btn")) {
-    st.showHidden = !st.showHidden;
-    lastSig = "";
-    load();
-    return;
-  }
-  if (ev.target.closest('[data-act="retry"]')) {
-    await api.post("/api/artists/discover/refresh", {});
-    lastSig = "";
-    load();
-    return;
-  }
+  const why = ev.target.closest(".discover-why");
+  if (why) { showTip(why); return; }
+  if (ev.target.closest('[data-act="retry"]')) { lastSig = ""; load(true); return; }
   const btn = ev.target.closest("[data-act]");
   const card = btn && btn.closest("[data-mbid]");
   if (!card) return;
   const { mbid, name } = card.dataset;
   if (btn.dataset.act === "open") {
-    window.GM.detail.open("artist", { artist: name, mbid });
+    window.GM.detail.open("artist", mbid ? { artist: name, mbid } : { artist: name });
   } else if (btn.dataset.act === "hide") {
     await api.post("/api/artists/discover/hide", { mbid, name });
     ui.toast(`${name} will not be suggested again.`, { action: { label: "Undo", onClick: () => restore(mbid, name) } });
@@ -106,77 +223,52 @@ async function restore(mbid, name) {
   if (el) load();
 }
 
-async function load() {
+// Always reads the applied request, never the controls: hiding an artist or polling must not pick up unsearched changes.
+async function load(retry = false) {
+  if (!applied) return;
   const my = ++token;
   clearTimeout(timer);
-  const slow = setTimeout(() => { if (my === token && statusEl && !lastSig) statusEl.textContent = "Still waiting for the server…"; }, 8000);
   let data;
   try {
-    const q = { based: st.based, genre: st.genre, deep: String(st.deep) };
-    if (st.showHidden) q.hidden = "1";
-    data = await api.get("/api/artists/discover?" + new URLSearchParams(q));
+    data = await api.post("/api/artists/discover", { criteria: applied.criteria,
+      preset: applied.preset, source: applied.source, deep: applied.deep, hidden: st.showHidden, retry });
   } catch (e) {
-    clearTimeout(slow);
-    if (my === token && grid) { statusEl.textContent = ""; grid.innerHTML = `<div class="empty-state">Could not load Discover: ${escapeHtml(e.message)}</div>`; }
-    return;
+    data = { enabled: true, error: `Could not load Discover: ${e.message}` };
   }
-  clearTimeout(slow);
   if (my !== token || !grid) return;
   const sig = JSON.stringify(data);
   if (sig !== lastSig) { lastSig = sig; render(data); }
-  if (data.status && (data.status.running || data.status.pop_running)) timer = setTimeout(() => { if (el) load(); }, 4000);
+  const s = data.status;
+  if (s && (s.running || s.pop_running || s.am_running)) timer = setTimeout(load, 4000);
 }
 
+const emptyState = (text) => `<div class="empty-state">${text}</div>`;
+
 function render(d) {
-  const bar = el.querySelector(".discover-bar");
-  bar.hidden = !d.enabled;
-  if (!d.enabled) {
-    statusEl.textContent = "";
-    progressEl.style.display = "none";
-    grid.innerHTML = `<div class="empty-state"><div class="glyph">${ui.glyph("note")}</div>Turn on ListenBrainz in Settings to get artist suggestions.</div>`;
-    return;
-  }
-  if (d.error) { statusEl.textContent = ""; grid.innerHTML = `<div class="empty-state">${escapeHtml(d.error)}</div>`; return; }
-
-  const genres = d.genres || [];
-  if (genreSel.options.length - 1 !== genres.length || st.genre && genreSel.value !== st.genre) {
-    genreSel.innerHTML = `<option value="">Any</option>` + genres.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
-    genreSel.value = genres.includes(st.genre) ? st.genre : "";
-  }
-  hiddenBtn.hidden = !d.hidden_count;
-  hiddenBtn.textContent = st.showHidden ? "Back to suggestions" : `Hidden (${d.hidden_count})`;
-
-  const s = d.status;
-  const parts = [];
-  if (s.running) parts.push(`Fetching ListenBrainz data for your artists: ${s.done.toLocaleString()} of ${s.total.toLocaleString()}. Suggestions improve as this goes.`);
-  else parts.push(`Based on ${s.analysed.toLocaleString()} of ${plural(s.seeds, "artist")}.`);
-  if (s.fallback) parts.push(`Only ${plural(s.heard, "artist")} of ${s.artists.toLocaleString()} have plays, stars or ratings, so your whole library is used.`);
-  if (s.with_id < s.artists) parts.push(`${s.with_id.toLocaleString()} of ${plural(s.artists, "artist")} have a MusicBrainz id; the others are skipped.`);
-  if (!s.running && s.failed) parts.push(`${s.failed.toLocaleString()} could not be fetched${s.error ? `: ${s.error.replace(/\.$/, "")}` : ""}.`);
-  if (st.deep && s.pop_denied) parts.push("Listener counts need a ListenBrainz user token (Settings); Deep cuts now uses link strength only.");
-  else if (s.pop_running) parts.push("Looking up listener counts…");
-  statusEl.textContent = parts.join(" ");
-  if (!s.running && s.failed) {
-    const retry = document.createElement("button");
-    retry.type = "button"; retry.className = "ui-btn ui-btn--tint discover-retry"; retry.dataset.act = "retry"; retry.textContent = "Retry now";
-    statusEl.append(" ", retry);
-  }
-  // A bar while the seeds' lists are fetched (done / total); an unfilled one while only listener counts are looked up.
-  const busy = s.running || s.pop_running;
-  progressEl.style.display = busy ? "" : "none";
+  const s = d.status || {};
+  toolbar.el.hidden = d.enabled === false;
+  progressEl.hidden = !(s.running || s.pop_running || s.am_running);
   if (s.running && s.total) progressEl.value = s.done / s.total; else progressEl.removeAttribute("value");
+  if (!d.enabled) { grid.innerHTML = emptyState("Turn on ListenBrainz in Settings to get artist suggestions."); return; }
+  if (d.error) { grid.innerHTML = emptyState(escapeHtml(d.error)); return; }
+
+  amReason = d.am_reason || "";
+  hiddenBtn.hidden = false;
+  syncUi();
+  toolbar.ribbon.querySelector(".result-count").textContent = `Based on ${d.tracks.toLocaleString()} track${d.tracks === 1 ? "" : "s"} by ${d.seeds.toLocaleString()} artist${d.seeds === 1 ? "" : "s"}`;
+  hiddenBtn.textContent = st.showHidden ? "Back to suggestions" : `Hidden artists (${d.hidden_count})`;
 
   if (st.showHidden) {
     grid.innerHTML = d.hidden.length ? d.hidden.map(hiddenCard).join("") : `<div class="empty-state">Nothing is hidden.</div>`;
     return;
   }
   if (!d.items.length) {
-    grid.innerHTML = `<div class="empty-state"><div class="glyph">${ui.glyph("note")}</div>${
-      s.running ? "Looking for suggestions…"
-        : !s.with_id ? "None of your artists has a MusicBrainz id yet. Blackcoat reads ids from Navidrome and from your files' tags (for example tagged with MusicBrainz Picard); once they exist, Discover picks them up."
-          : !s.seeds ? "No artists match this selection. Choose another source, such as Whole library."
-            : s.failed ? "ListenBrainz data could not be fetched yet. See the message above."
-              : "No suggestions for this selection. Try another source or move the slider towards Deep cuts."}</div>`;
+    grid.innerHTML = emptyState(
+      s.running || s.am_running ? "Looking for suggestions…"
+        : !d.seeds ? "No artists match this filter."
+        : d.source === "audiomuse" ? "AudioMuse found no similar artists with a MusicBrainz id."
+          : s.failed ? `ListenBrainz data could not be fetched. ${escapeHtml(s.error || "")} <button type="button" class="ui-btn ui-btn--tint" data-act="retry">Retry now</button>`
+            : "No suggestions for this filter. Widen it or move the slider towards Deep cuts.");
     return;
   }
   grid.innerHTML = d.items.map(card).join("");
@@ -186,17 +278,21 @@ const BLOCK_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" 
 
 // The picture (and the name) open the artist's details; the block glyph on the picture's top right hides the artist.
 function card(a) {
-  const because = `Like ${a.because.join(", ")}${a.more ? ` +${a.more}` : ""}`;
+  const extra = a.because.length - 3;
+  const because = `Sounds like ${a.because.slice(0, 3).join(", ")}${extra > 0 ? ` +${extra}` : ""}`;
   const name = escapeHtml(a.name);
+  const fallback = a.owned ? `/api/tracks/${encodeURIComponent(a.cover_track_id)}/cover?size=400` : "";
+  const src = !a.owned ? `/api/artists/discover/image?mbid=${encodeURIComponent(a.mbid)}`
+    : a.image_art ? `/api/artists/image?art=${encodeURIComponent(a.image_art)}&size=400` : fallback;
   return `
-    <div class="album-card artist-card discover-card" data-mbid="${escapeHtml(a.mbid)}" data-name="${name}">
+    <div class="album-card artist-card discover-card" data-mbid="${escapeHtml(a.mbid || "")}" data-name="${name}">
       <div class="album-card-art" data-act="open" role="button" tabindex="0" title="Open ${name}">
-        <img src="/api/artists/discover/image?mbid=${encodeURIComponent(a.mbid)}" loading="lazy" alt="">
-        <button type="button" class="discover-block" data-act="hide" title="Do not suggest ${name} again" aria-label="Do not suggest ${name} again">${BLOCK_ICON}</button>
+        <img src="${src}" loading="lazy" alt="">
+        ${a.owned ? "" : `<button type="button" class="discover-block" data-act="hide" title="Do not suggest ${name} again" aria-label="Do not suggest ${name} again">${BLOCK_ICON}</button>`}
       </div>
       <div class="album-card-info">
         <div class="album-card-title" data-act="open"><span class="album-card-title-text">${name}</span></div>
-        <div class="album-card-artist" title="${escapeHtml(because)}">${escapeHtml(because)}</div>
+        <button type="button" class="album-card-artist discover-why" data-why="${escapeHtml(JSON.stringify(a.because))}">${escapeHtml(because)}</button>
         ${a.listeners != null ? `<div class="artist-card-origin">${count(a.listeners)} listeners</div>` : ""}
       </div>
     </div>`;

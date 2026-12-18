@@ -10,6 +10,7 @@ jobs (similar lists, listener counts) and the picture lookup.
 """
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import logging
 import math
@@ -20,6 +21,7 @@ import urllib.error
 import urllib.request
 
 from . import artist_origin, fanart, similar_artists
+from .audiomuse import client as am_client, service as am_service
 from .paths import DATA_DIR, PROJECT_ROOT
 
 log = logging.getLogger(__name__)
@@ -95,6 +97,8 @@ def unhide(mbid: str) -> None:
 
 # ── seeds and ranking ───────────────────────────────────────────────
 def _raw_weight(seed: dict) -> float:
+    if "w" in seed:                      # AudioMuse neighbours carry their closeness
+        return float(seed["w"])
     return max(0.5, math.log1p(seed.get("plays") or 0) + (1.5 if seed.get("starred") else 0) + 0.5 * (seed.get("rating") or 0))
 
 
@@ -169,9 +173,119 @@ def rank(seeds: list, owned_names: dict, owned_ids: dict, deep: float = 0.0, hid
     items = []
     for e in scored[:RESULTS]:
         who = [name for _, name in sorted(e["who"], key=lambda x: -x[0])]
-        items.append({"name": e["name"], "mbid": e["mbid"], "support": len(who), "because": who[:3], "more": max(0, len(who) - 3),
+        items.append({"name": e["name"], "mbid": e["mbid"], "support": len(who), "because": who,
                       "listeners": pop.get(e["mbid"])})
     return items, used, candidates
+
+
+# ── AudioMuse suggestions (narrow pools only) ─────────────────────────
+AM_MAX_SEEDS = 25
+AM_COUNT = 12              # neighbours asked of AudioMuse per seed (was 20)
+AM_TTL_S = 14 * 24 * 3600  # a seed's neighbours change only when the AudioMuse library does
+AM_WORKERS = 3             # AudioMuse requests in flight at once
+AM_TIMEOUT_S = 45          # one similar-artists request; the general 180 s would stall the whole pass
+AM_MAX_NEIGHBOURS = 60     # owned neighbours kept, closest first: each one costs a ListenBrainz request afterwards
+AM_PATH = DATA_DIR / "discover_audiomuse.json"
+_am_lock = threading.Lock()
+_am_cache = None           # seed name -> (time, neighbour names); loaded from AM_PATH on first use
+_am = {"running": False, "failed_at": 0.0}
+
+
+def _am_load() -> dict:
+    """The neighbour cache, read once from disk so a restart does not repeat the requests. Call with _am_lock held."""
+    global _am_cache
+    if _am_cache is None:
+        _am_cache = {}
+        try:
+            data = json.loads(AM_PATH.read_text(encoding="utf-8"))
+            for name, row in (data.items() if isinstance(data, dict) else []):
+                if isinstance(row, list) and len(row) == 2 and isinstance(row[1], list):
+                    _am_cache[name] = (float(row[0]), [str(n) for n in row[1]])
+        except (OSError, ValueError, TypeError):
+            pass
+    return _am_cache
+
+
+def _am_save() -> None:
+    with _am_lock:
+        data = {k: [t, v] for k, (t, v) in _am_load().items()}
+    try:
+        AM_PATH.parent.mkdir(parents=True, exist_ok=True)
+        tmp = AM_PATH.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data), encoding="utf-8")
+        tmp.replace(AM_PATH)
+    except OSError as e:
+        log.warning("Could not save the AudioMuse neighbours: %s", e)
+
+
+def am_state(count: int) -> str:
+    """"" when AudioMuse suggestions can be offered, else the reason they cannot."""
+    if not am_service.available():
+        return "AudioMuse is not set up or cannot be reached."
+    if count > AM_MAX_SEEDS:
+        return f"AudioMuse needs {AM_MAX_SEEDS} artists or fewer. Narrow the filter."
+    with _am_lock:
+        if time.time() - _am["failed_at"] < RETRY_AFTER_S:
+            return "AudioMuse is not responding."
+    return ""
+
+
+def neighbours(seeds: list, everyone: list) -> tuple:
+    """(owned artists that sound like the seeds, each with a closeness weight `w`, still_fetching). Never blocks."""
+    library = {s["name"].casefold(): s for s in everyone}
+    own = {s["name"].casefold() for s in seeds}
+    found, todo, now = {}, [], time.time()
+    with _am_lock:
+        cache = _am_load()
+        for seed in seeds:
+            hit = cache.get(seed["name"])
+            if not hit or now - hit[0] >= AM_TTL_S:
+                todo.append(seed["name"])
+                continue
+            for pos, name in enumerate(hit[1]):
+                key = name.casefold()
+                if key in library and key not in own:
+                    found.setdefault(key, []).append((1 - pos / (2 * AM_COUNT), seed["name"]))
+        if todo and not _am["running"]:
+            _am["running"] = True
+            threading.Thread(target=_am_run, args=(todo,), daemon=True, name="discover-audiomuse").start()
+        running = _am["running"]
+    near = [dict(library[k], w=sum(w for w, _ in who), via=[n for _, n in sorted(who, reverse=True)]) for k, who in found.items() if library[k].get("mbid")]
+    near.sort(key=lambda s: -s["w"])
+    return near[:AM_MAX_NEIGHBOURS], running
+
+
+def _am_one(name: str) -> None:
+    try:
+        found = am_client.similar_artists(name, AM_COUNT, timeout=AM_TIMEOUT_S)[:AM_COUNT]
+    except am_client.AudioMuseError as e:
+        if e.status != 404:            # not responding: ListenBrainz alone for a while
+            raise
+        found = []
+    with _am_lock:
+        _am_load()[name] = (time.time(), found)
+
+
+def _am_run(names: list) -> None:
+    """Asks AudioMuse for each seed's neighbours, a few at a time; the first real failure stops the pass."""
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=AM_WORKERS) as pool:
+            futures = [pool.submit(_am_one, n) for n in names]
+            for f in concurrent.futures.as_completed(futures):
+                try:
+                    f.result()
+                except Exception:
+                    for other in futures:
+                        other.cancel()
+                    raise
+    except Exception as e:
+        log.warning("Discover: AudioMuse unavailable: %s", e)
+        with _am_lock:
+            _am["failed_at"] = time.time()
+    finally:
+        _am_save()
+        with _am_lock:
+            _am["running"] = False
 
 
 # ── listener counts (ListenBrainz popularity, per artist) ───────────

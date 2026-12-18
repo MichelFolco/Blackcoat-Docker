@@ -80,7 +80,6 @@
     { id: 'player.playpause', label: 'Play / Pause',           group: 'Playback', default: 'space',       scopes: ['player'] },
     { id: 'player.next',      label: 'Next track',             group: 'Playback', default: 'n',           scopes: ['player'] },
     { id: 'player.prev',      label: 'Previous track',         group: 'Playback', default: 'p',     scopes: ['player'] },
-    { id: 'player.stop',      label: 'Stop playback',          group: 'Playback', default: 'x',           scopes: ['player'] },
 
     { id: 'player.volup',     label: 'Volume up',              group: 'Volume',   default: 'arrowup',     scopes: ['player'], repeat: true },
     { id: 'player.voldown',   label: 'Volume down',            group: 'Volume',   default: 'arrowdown',   scopes: ['player'], repeat: true },
@@ -101,16 +100,24 @@
     { id: 'player.rate4',     label: 'Rate 4 stars',           group: 'Library',  default: '4',           scopes: ['player'] },
     { id: 'player.rate5',     label: 'Rate 5 stars',           group: 'Library',  default: '5',           scopes: ['player'] },
 
-    /* Tabs, ordered by their position in the nav (left to right): Tracks, Albums, Artists, Queue, Playlists, Downloads, AudioMuse.
-     * The settings panel order in Settings -> Keyboard follows this catalogue order. Queue has no separate key: Q opens
-     * it and, pressed again, returns to the previous tab. On a phone Q toggles the player drawer instead. */
-    { id: 'ui.genres',        label: 'Go to Tracks',          group: 'Navigation', default: 'a',          scopes: ['global'] },
+    /* Tabs, ordered by their position in the side panel (Explore, Library, Playlists, Player). The settings panel order in
+     * Settings -> Keyboard follows this catalogue order. Queue has no separate key: Q opens it and, pressed again, returns
+     * to the previous tab. On a phone Q toggles the player drawer instead. The cycle keys step through one group's tabs
+     * (in panel order): the first press opens the group's first tab, presses within 2 s of each other step on, a pause restarts. */
+    { id: 'ui.foryou',        label: 'Go to For you',          group: 'Navigation', default: 'w',          scopes: ['global'] },
+    { id: 'ui.discover',      label: 'Go to Discover',         group: 'Navigation', default: 'e',          scopes: ['global'] },
+    { id: 'ui.downloads',     label: 'Go to Downloads',        group: 'Navigation', default: 'g',          scopes: ['global'] },
+    { id: 'ui.cycleExplore',  label: 'Cycle Explore tabs (For you, Discover, Download)', group: 'Navigation', default: 'x', scopes: ['global'] },
+    { id: 'ui.genres',        label: 'Go to Tracks',           group: 'Navigation', default: 'a',          scopes: ['global'] },
     { id: 'ui.albums',        label: 'Go to Albums',           group: 'Navigation', default: 's',          scopes: ['global'] },
     { id: 'ui.artists',       label: 'Go to Artists',          group: 'Navigation', default: 'd',          scopes: ['global'] },
-    { id: 'ui.queue',         label: 'Go to Queue / player drawer', group: 'Navigation', default: 'q',          scopes: ['global'] },
+    { id: 'ui.cycleLibrary',  label: 'Cycle Library tabs (Tracks, Albums, Artists)', group: 'Navigation', default: 'z', scopes: ['global'] },
     { id: 'ui.playlists',     label: 'Go to Playlists',        group: 'Navigation', default: 'f',          scopes: ['global'] },
-    { id: 'ui.downloads',     label: 'Go to Downloads',        group: 'Navigation', default: 'g',          scopes: ['global'] },
-    { id: 'ui.audiomuse',     label: 'Go to AudioMuse',        group: 'Navigation', default: 'h',          scopes: ['global'] },
+    { id: 'ui.audiomuse',     label: 'Go to Playlist Generator',        group: 'Navigation', default: 'h',          scopes: ['global'] },
+    { id: 'ui.cyclePlaylists', label: 'Cycle Playlists tabs (My Playlists, Playlist Generator)', group: 'Navigation', default: 'c', scopes: ['global'] },
+    { id: 'ui.queue',         label: 'Go to Queue / player drawer', group: 'Navigation', default: 'q',     scopes: ['global'] },
+    /* Not a ui.* action on purpose: ui.* closes every open screen first, and the side panel works beside the screens. */
+    { id: 'nav.panel',        label: 'Show / hide the side panel', group: 'Navigation', default: 'ctrl+b', scopes: ['global'], allowInText: true },
     /* Not a ui.* action on purpose: ui.* closes every open screen first, which would make the key close the lyrics instead of toggling them. */
     { id: 'player.lyrics',    label: 'Open / close Lyrics',    group: 'Navigation', default: 'l',          scopes: ['player'] },
     /* Inside the Visualizer, the lyrics key toggles its lyrics layer. */
@@ -613,7 +620,7 @@
     clr.addEventListener('click', function () {
       bindings[action.id] = null;
       save();
-      refreshPanel(container);
+      refreshPanel(row.closest('#settingsKeybindsPanel'));
     });
     row.appendChild(clr);
 
@@ -669,6 +676,8 @@
   function init() {
     load();
     document.addEventListener('keydown', handleKeydown, false);
+    /* Anything showing a binding (the side panel's tips) was built before this ran: tell it the bindings are in. */
+    listeners.forEach(function (fn) { try { fn(); } catch (e) {} });
   }
 
   function on(event, fn) {

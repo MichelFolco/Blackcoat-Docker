@@ -139,7 +139,6 @@ function stageTagEdits(){
   if(count){
     render();
     updateSaveEditAsRuleVisibility();
-    GM.ui.toast(`Staged ${count} field${count===1?'':'s'} for ${editIds().size} track${editIds().size===1?'':'s'}`);
   }
   updateTagEditSaveState();
   // Genre pills are staged as they're added, so a genre-only save has nothing left to do but close.

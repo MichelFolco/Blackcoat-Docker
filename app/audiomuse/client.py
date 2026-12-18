@@ -86,11 +86,11 @@ def song_path(start_id: str, end_id: str, count: int) -> list:
     return _ids(data.get("path") if isinstance(data, dict) else None)
 
 
-def similar_artists(artist: str, count: int) -> list:
+def similar_artists(artist: str, count: int, timeout: int = TIMEOUT_S) -> list:
     """Names of the artists that sound closest to this one, best first."""
     query = urllib.parse.urlencode({"artist": artist, "n": count})
     try:
-        rows = _request(f"/api/similar_artists?{query}")
+        rows = _request(f"/api/similar_artists?{query}", timeout=timeout)
     except AudioMuseError as e:
         if e.status == 404:
             raise AudioMuseError("AudioMuse has nothing for this artist. Its songs may not be analysed yet.", 404) from e

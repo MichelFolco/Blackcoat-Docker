@@ -164,15 +164,11 @@
           ],
           right: [
             GM.controls.queueAction('add', () => {
-              const n = d.tracks.length, what = `${n} track${n === 1 ? '' : 's'}`;
               GM.queue.add(d.tracks.map(t => t.id), {source: 'album', element: albumElement(d)})
-                .then(() => GM.ui.toast(`Added ${what} to the queue.`))
                 .catch(() => GM.ui.toast("Couldn't add the album to the queue.", {kind: 'error'}));
             }),
             GM.controls.queueAction('next', () => {
-              const n = d.tracks.length, what = `${n} track${n === 1 ? '' : 's'}`;
               GM.queue.playNext(d.tracks.map(t => t.id), {source: 'album', element: albumElement(d)})
-                .then(() => GM.ui.toast(`Inserted ${what} after the playing track.`))
                 .catch(() => GM.ui.toast("Couldn't insert the album in the queue.", {kind: 'error'}));
             }),
           ],

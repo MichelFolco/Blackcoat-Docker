@@ -142,7 +142,6 @@
         } else {
           const mode = what === 'queue' ? 'add' : 'next';
           GM.api.post('/api/queue/play-albums', {albums: [ref], mode, source: 'album'})
-            .then(() => GM.ui.toast(what === 'queue' ? 'Added the album to the queue.' : 'The album plays next.'))
             .catch(() => GM.ui.toast(what === 'queue' ? "Couldn't add the album to the queue." : "Couldn't queue the album.", {kind: 'error'}));
         }
         return;
@@ -228,7 +227,7 @@
         onShuffle: () => playNow(true),
         onQueue: async () => {
           if(GM.queue.tooMany(d.track_count)) return;
-          play('add').then(() => GM.ui.toast(`Added ${plural(d.track_count, 'track')} to the queue.`))
+          play('add')
             .catch(() => GM.ui.toast("Couldn't add this artist to the queue.", {kind: 'error'}));
         },
       };
@@ -313,9 +312,9 @@
           onPlay: () => playNow(false),
           left: [actions[0], {title: 'Play shuffled', icon: GM.ui.icons.shuffle, onClick: () => playNow(true)}],
           right: [
-            GM.controls.queueAction('add', () => play('add').then(() => GM.ui.toast(`Added ${plural(d.track_count, 'track')} to the queue.`))
+            GM.controls.queueAction('add', () => play('add')
               .catch(() => GM.ui.toast("Couldn't add this artist to the queue.", {kind: 'error'}))),
-            GM.controls.queueAction('next', () => play('next').then(() => GM.ui.toast(`Inserted ${plural(d.track_count, 'track')} after the playing track.`))
+            GM.controls.queueAction('next', () => play('next')
               .catch(() => GM.ui.toast("Couldn't insert this artist in the queue.", {kind: 'error'}))),
           ],
         },

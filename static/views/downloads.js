@@ -20,7 +20,7 @@ export async function mount(root) {
   const page = ui.page(root, {});
   const searchInput = h('input', {
     type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', id: 'dlSearch',
-    placeholder: 'Search an artist, or paste a YouTube Music link\u2026', 'aria-label': 'Search an artist or paste a link',
+    placeholder: 'Search an artist, or paste an album link\u2026', 'aria-label': 'Search an artist or paste an album link',
   });
   const clearX = h('button', { class: 'clear-x', type: 'button', title: 'Clear', 'aria-label': 'Clear search' }, '\u00d7');
   const goBtn = ui.button({ label: 'Search', tone: 'soft', onClick: go });
@@ -33,9 +33,11 @@ export async function mount(root) {
   page.page.insertBefore(bar, page.body);
 
   // ---- The page: the three steps until a search is on screen, then its results ------------------------------------
-  const step = (name, text) => h('li', {}, h('strong', { text: name }), h('span', { text }));
+  const step = (name, ...text) => h('li', {}, h('strong', { text: name }), h('span', {}, ...text));
   const intro = h('ol', { class: 'dl-steps' },
-    step('Find', 'Search an artist, or paste a YouTube Music link.'),
+    step('Find', 'Search an artist, or paste a link to an album (YouTube, SoundCloud, Bandcamp\u2026). See the ',
+      h('a', { href: 'https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md', target: '_blank', rel: 'noopener noreferrer' }, 'official yt-dlp list'),
+      '.'),
     step('Download', 'Check the names, then follow the progress in Queue.'),
     step('Identify', 'Tags are matched automatically or when you ask. Anything uncertain is listed under Needs you.'));
   const results = h('section', { class: 'dl-section', 'aria-live': 'polite' });
@@ -60,19 +62,19 @@ export async function mount(root) {
 
   const moreBtn = ui.button({ label: 'Show more', tone: 'ghost', size: 'sm', onClick: () => { visible += PAGE; render(dl.get()); } });
   const more = h('div', { class: 'dl-more' }, moreBtn);
+  const clearBtn = ui.button({
+    label: 'Clear completed', tone: 'soft', size: 'sm',
+    title: 'Remove the downloads that are done: matched, imported, or set aside for review (waiting and failed ones stay)', onClick: clearFinished,
+  });
   const groups = [['needs', 'Needs you'], ['active', 'In progress'], ['done', 'Done']].map(([key, label]) => {
     const count = h('span', { class: 'dl-count' });
     const list = h('div', { class: 'dl-ledger' });
-    const el = h('section', { class: 'dl-res-group' }, h('div', { class: 'dl-res-label' }, h('span', { text: label }), count), list, key === 'done' ? more : null);
+    const el = h('section', { class: 'dl-res-group' }, h('div', { class: 'dl-res-label' }, h('span', { text: label }), count, key === 'done' ? clearBtn : null), list, key === 'done' ? more : null);
     return { key, el, count, list };
   });
   const empty = h('div', { class: 'dl-empty' });
-  const clearBtn = ui.button({
-    label: 'Clear finished', tone: 'soft', size: 'sm',
-    title: 'Remove the downloads that are done: matched, imported, or set aside for review (waiting and failed ones stay)', onClick: clearFinished,
-  });
   queueDrawer = ui.drawer({ title: 'Queue', body: h('div', { class: 'dl-queue' },
-    identifyBox, empty, ...groups.map(g => g.el), h('div', { class: 'dl-queue-foot' }, clearBtn)) });
+    identifyBox, empty, ...groups.map(g => g.el)) });
   queueDrawer.drawer.classList.add('dl-drawer');
   const openQueue = () => { if (queueDrawer) queueDrawer.open(); };
   queueBtn.addEventListener('click', openQueue);
@@ -314,17 +316,11 @@ export async function mount(root) {
   async function clearFinished() {
     try {
       const r = await dl.clearFinished();
-      ui.toast(r && r.removed ? `Cleared ${r.removed} finished download${r.removed === 1 ? '' : 's'}.` : 'Nothing to clear.', { kind: r && r.removed ? 'ok' : 'info' });
+      if (r && r.removed) ui.toast(`Cleared ${r.removed} completed download${r.removed === 1 ? '' : 's'}.`, { kind: 'ok' });
     } catch (err) { ui.toast(err.message, { kind: 'error' }); }
   }
 
   async function removeJob(job) {
-    const ok = await ui.confirm({
-      title: 'Remove this download?',
-      message: 'It leaves the list and the history. Files already downloaded are kept.',
-      confirmLabel: 'Remove', danger: true,
-    });
-    if (!ok) return;
     try { await dl.deleteJob(job.id); } catch (err) { ui.toast(err.message, { kind: 'error' }); }
   }
 

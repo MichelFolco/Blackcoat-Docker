@@ -1742,3 +1742,12 @@ button.p-rating-pick-display:hover .p-rating-summary-star{ fill: var(--amber); s
 .queue-element-label{ grid-area:2 / 1 / 3 / 3; color:var(--text); min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 .queue-element-x{ grid-area:1 / 3 / 3 / 4; align-self:center; width:40px; height:40px; border:0; background:none; color:var(--text-dim); font-size:18px; cursor:pointer; }
 .queue-element-x:hover, .queue-element-x:focus-visible{ color:var(--red); }
+
+/* Numbered steps shown until something is searched (Download, Discover). Global: downloads.css loads only with its view. */
+.dl-steps{ list-style:none; counter-reset: dl-step; margin:0 auto; padding: var(--space-4) 0; max-width:34rem; display:flex; flex-direction:column; gap: var(--space-4); }
+.dl-steps li{ counter-increment: dl-step; display:grid; grid-template-columns: auto 1fr; column-gap: var(--space-3); }
+.dl-steps li::before{ content: counter(dl-step); grid-row: span 2; font-family: var(--font-display); font-weight:700; font-size: var(--fs-xl); color: var(--amber); }
+.dl-steps strong{ font-size: var(--fs-md); }
+.dl-steps span{ color: var(--text-dim); font-size: var(--fs-md); }
+.dl-steps a{ color: var(--amber); text-decoration: underline; }
+.dl-steps[hidden]{ display:none; }

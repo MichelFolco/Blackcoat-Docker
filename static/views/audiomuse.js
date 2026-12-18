@@ -483,7 +483,7 @@ function picker(key, name, onPick, kind) {
 
 async function usePlaying(key, then) {
   const id = window.GM.player.currentId();
-  if (!id) { ui.toast("Nothing is playing."); return; }
+  if (!id) { return; }
   try {
     const [t] = await window.GM.api.get(`/api/tracks/by-ids?id=${encodeURIComponent(id)}`);
     if (!t) { ui.toast("The playing track is not in the library cache."); return; }
@@ -553,7 +553,6 @@ async function onArtistClick(ev, card) {
   try {
     const res = await window.GM.api.post("/api/queue/play-artists", { artists: [name], mode, source: "artist" });
     if (play && res.started_track) window.GM.player.startTrack(res.started_track);
-    else if (!play) ui.toast(mode === "add" ? "Added the artist to the queue." : "The artist plays next.");
   } catch (err) {
     ui.toast(err.message || "Couldn't play or queue that artist.", { kind: "error" });
   }
@@ -667,7 +666,6 @@ async function playList(ids) {
 async function queueList(ids) {
   try {
     await window.GM.queue.add(ids, { source: "audiomuse", element: savedElement() });
-    ui.toast(`Added ${plural(ids.length, "track")} to the queue.`);
   } catch (err) {
     ui.toast(err.message || "Couldn't add to the queue.", { kind: "error" });
   }

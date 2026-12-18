@@ -88,6 +88,7 @@ const TYPE_HINT = { text: "text", tags: "tags", number: "number", decimal: "numb
 export function createFilterField({ initialPills = [], initialSearch = "", onChange, placeholder, scope = "tracks", toolbar = null } = {}) {
   const { escapeHtml, api } = window.GM;
   const ribbonMode = !!toolbar;
+  const trackScope = ribbonMode && scope === "tracks";   // Discover: every Tracks pill, served by /api/criteria
   const sections = SECTIONS[scope] || SECTIONS.tracks;
   const normText = (v) => String(v == null ? "" : v).trim();
   const sameCond = (a, b) => a.field === b.field && a.op === b.op && !!a.negate === !!b.negate
@@ -241,6 +242,7 @@ export function createFilterField({ initialPills = [], initialSearch = "", onCha
 
   // The editor's value list (Artist, Album, Genre, Country, Area, Label): values among the rows the OTHER pills leave.
   function valuesFor(fieldKey, skipIndex = -1) {
+    if (trackScope) return (q) => api.post("/api/criteria/values", { field: fieldKey, q, limit: 40, scope: "tracks", criteria: { conditions: skipConds(skipIndex) } });
     if (scope === "artists") {
       return (q) => api.get("/api/artists/values?" + condParams(new URLSearchParams({ field: fieldKey, q, limit: "40" }), skipIndex));
     }
@@ -312,7 +314,7 @@ export function createFilterField({ initialPills = [], initialSearch = "", onCha
   // number of fields; typing shows up to three whose label contains the text; the header expands the whole list.
   function filterFields() {
     if (!ribbonMode || !GM.criteria.catalogue()) return [];
-    return (FILTER_FIELDS[scope] || []).map((k) => GM.criteria.field(k)).filter((f) => f && f.enabled);
+    return (trackScope ? GM.criteria.catalogue().fields.map((f) => f.key) : FILTER_FIELDS[scope] || []).map((k) => GM.criteria.field(k)).filter((f) => f && f.enabled);
   }
 
   function filterFieldRow(f, q) {
@@ -431,7 +433,11 @@ export function createFilterField({ initialPills = [], initialSearch = "", onCha
       valuePills().forEach((p) => params.append(p.type, p.value));
     }
     let data;
-    try { data = await api.get((scope === "artists" ? "/api/artists/suggest?" : "/api/suggest?") + params); } catch (_) { return; }
+    try {
+      data = trackScope
+        ? await api.post("/api/criteria/suggest", { criteria: { conditions: skipConds(scoped ? scoped.index : -1) }, q, limit: pill ? Math.min(40, 12 + pill.cond.values.length) : 5, browse: !!pill })
+        : await api.get((scope === "artists" ? "/api/artists/suggest?" : "/api/suggest?") + params);
+    } catch (_) { return; }
     if (mySeq !== sp.seq) return;
     if (pill && suggestScope === scoped) renderScoped(data, q, scoped, pill);
     else renderSuggest(data, q);
@@ -444,7 +450,11 @@ export function createFilterField({ initialPills = [], initialSearch = "", onCha
     if (ribbonMode) condParams(params);
     else valuePills().forEach((p) => params.append(p.type, p.value));
     let data;
-    try { data = await api.get((scope === "artists" ? "/api/artists/suggest/category?" : "/api/suggest/category?") + params); } catch (_) { return; }
+    try {
+      data = trackScope
+        ? await api.post("/api/criteria/suggest/category", { criteria: { conditions: skipConds(-1) }, category: type })
+        : await api.get((scope === "artists" ? "/api/artists/suggest/category?" : "/api/suggest/category?") + params);
+    } catch (_) { return; }
     if (mySeq !== sp.seq) return;
     renderExpanded(type, data);
   }

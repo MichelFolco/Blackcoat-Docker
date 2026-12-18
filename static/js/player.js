@@ -41,7 +41,6 @@ const pVolBtn = document.getElementById('pVolBtn');
 const volPopup = document.getElementById('volPopup');
 const pCollapse = document.getElementById('pCollapse');
 const pDetails = document.getElementById('pDetails');
-const pClose = document.getElementById('pClose');
 const pArt = document.getElementById('pArt');
 const pArtImg = document.getElementById('pArtImg');
 const pMiniPlayPause = document.getElementById('pMiniPlayPause');
@@ -110,7 +109,7 @@ pMiniNext.addEventListener('click', ()=> pNext.click());
 
 // Auto DJ glyph: replaces the whole queue with a new Auto DJ run seeded from the playing track.
 async function startDjFromPlaying(btn){
-  if(currentTrackId === null){ GM.ui.toast('Nothing is playing.'); return; }
+  if(currentTrackId === null){ return; }
   btn.disabled = true;
   btn.classList.add('is-busy');
   try{
@@ -1470,23 +1469,6 @@ pDetails.addEventListener('click', ()=>{
   openDetailPanel(currentTrackId);
 });
 
-pClose.addEventListener('click', ()=>{
-  const stoppedId = currentTrackId;
-  try{ localStorage.removeItem(NOW_PLAYING_KEY); }catch(_){} // stopped on purpose: nothing to resume
-  playerAudio.pause();
-  playerAudio.removeAttribute('src');
-  playerAudio.load();
-  window.currentTrackId = null;
-  window.isPlaying = false;
-  pArtImg.removeAttribute('src');
-  playerBar.classList.add('no-art');
-  closeVolPopup();
-  hidePlayerBar();
-  closeArtLightbox();
-  scrollCurrentTrackIntoView(stoppedId);
-  syncPlayingUI();
-});
-
 function openArtLightbox(){
   if(playerBar.classList.contains('no-art') || !pArtImg.getAttribute('src')) return;
   artLightboxImg.src = pArtImg.src;
@@ -1615,7 +1597,6 @@ GM.queue.subscribe((state)=>{
       case 'player.playpause': tap('pPlayPause'); break;
       case 'player.next':      tap('pNext');      break;
       case 'player.prev':      tap('pPrev');      break;
-      case 'player.stop':      tap('pClose');     break;
 
       case 'player.volup':     setVolume(+2);     break;
       case 'player.voldown':   setVolume(-2);     break;

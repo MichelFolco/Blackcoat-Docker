@@ -120,7 +120,6 @@
     if(!ok) return;
     try{
       await GM.queue.removeMany(ids);
-      ui.toast(`Removed ${ids.length.toLocaleString()} track${ids.length === 1 ? '' : 's'} (${STAT_KIND_LABEL[kind]}: ${name}).`, { kind: 'info' });
     }catch(err){
       console.warn('Could not remove tracks from the queue:', err);
       ui.toast("Couldn't remove those tracks.", { kind: 'error' });

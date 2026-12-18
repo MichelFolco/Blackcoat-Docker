@@ -362,7 +362,7 @@
 
   // ---- entry points ---------------------------------------------------------------------------------------
   function open(){
-    if(window.currentTrackId == null){ ui.toast('Nothing is playing.'); return; }
+    if(window.currentTrackId == null){ return; }
     const cur = GM.detail.current();
     if(cur && cur.kind === 'lyrics'){ GM.detail.close(); return; }      // the button and the key toggle, like the other detail buttons
     ui.loadCss(CSS_URL()).then(() => GM.detail.open('lyrics', {}));

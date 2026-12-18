@@ -37,11 +37,19 @@ const VIEWS = {
 
 // The three main tabs and their sections, in menu order. A main tab leads to the section last visited in it.
 const GROUPS = {
-  library: { label: "Library", views: [["genres", "Tracks", "note"], ["artists", "Artists", "person"], ["albums", "Albums", "disc"]] },
+  library: { label: "Library", views: [["genres", "Tracks", "note"], ["albums", "Albums", "disc"], ["artists", "Artists", "person"]] },
   explore: { label: "Explore", views: [["foryou", "For you", "sparkle"], ["discover", "Discover", "radar"], ["downloads", "Download", "download"]] },
-  playlists: { label: "Playlists", views: [["playlists", "My Playlists", "playlist"], ["audiomuse", "AudioMuse AI", "waves"]] },
+  playlists: { label: "Playlists", views: [["playlists", "My Playlists", "playlist"], ["audiomuse", "Playlist Generator", "waves"]] },
+};
+// Desktop side-panel order, used by the cycle keys (the phone's menu above keeps GROUPS' order).
+const CYCLE_ORDER = {
+  library: ["genres", "albums", "artists"],
+  explore: ["foryou", "discover", "downloads"],
+  playlists: ["playlists", "audiomuse"],
 };
 const SECTIONS_KEY = "gm.navSections";
+const CYCLE_WINDOW_MS = 2000;
+let cycleState = { group: null, time: 0, index: 0 };
 let lastSection = {};
 try { lastSection = JSON.parse(localStorage.getItem(SECTIONS_KEY)) || {}; } catch (_) { /* storage unavailable or unreadable */ }
 
@@ -58,6 +66,12 @@ const viewRoot = document.getElementById("view-root");
 const navTray = document.getElementById("navTray");
 const navBackdrop = document.getElementById("navBackdrop");
 const navTrayToggle = document.getElementById("navTrayToggle");
+const navPin = document.getElementById("navPin");
+const headerCaption = document.getElementById("headerCaption");
+const phoneQuery = window.matchMedia("(max-width: 700px)");
+const NAV_PINNED_KEY = "gm.navPinned";
+let navPinned = false;
+try { navPinned = localStorage.getItem(NAV_PINNED_KEY) === "1"; } catch (_) { /* storage unavailable: not pinned */ }
 
 let currentViewName = null;
 let currentModule = null;
@@ -88,6 +102,16 @@ function markActive(el, on) {
   if (on) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
 }
 
+// Desktop header: the glyph and name of the current section, taken from its entry in the side panel.
+function updateCaption(name) {
+  if (!headerCaption) return;
+  const item = navTray.querySelector('.nav-item[data-view="' + name + '"]');
+  headerCaption.hidden = !item;
+  if (!item) return;
+  headerCaption.querySelector(".header-caption-icon").innerHTML = item.querySelector(".nav-item-icon").innerHTML;
+  headerCaption.querySelector(".header-caption-label").textContent = item.querySelector(".nav-item-label").textContent;
+}
+
 function updateNavActive(view) {
   const name = VIEWS[view]?.tab || view;
   const group = groupOf(name);
@@ -95,19 +119,8 @@ function updateNavActive(view) {
     lastSection[group] = name;
     try { localStorage.setItem(SECTIONS_KEY, JSON.stringify(lastSection)); } catch (_) {}
   }
-  document.querySelectorAll(".nav-item, .desktop-tab[data-view]").forEach((el) => markActive(el, el.dataset.view === name));
-
-  // Desktop: the current main tab unfolds its sections. With only one section there is nothing to unfold.
-  document.querySelectorAll(".desktop-group").forEach((box) => {
-    const g = box.dataset.group;
-    const current = g === group;
-    const unfold = current && sectionsOf(g).length > 1;
-    const main = box.querySelector(".desktop-main");
-    box.classList.toggle("is-open", unfold);
-    main.classList.toggle("is-current", unfold);
-    markActive(main, current && !unfold);
-    main.setAttribute("href", "#" + targetOf(g));
-  });
+  document.querySelectorAll(".nav-item[data-view]").forEach((el) => markActive(el, el.dataset.view === name));
+  updateCaption(name);
 
   // Phone: the current main tab is named after the section on screen (there is no page header to say it).
   document.querySelectorAll(".bottom-tab").forEach((el) => {
@@ -174,19 +187,43 @@ async function showView(rawName, { recordHistory = true } = {}) {
   currentViewName = name;
   document.body.dataset.view = name; // lets CSS scope rules to one section (e.g. the Genre Manager's pending-changes bar)
   updateNavActive(name);
-  closeTray();
+  closeTrayUnlessPinned();
 }
 
+// The side panel. On a desktop it pushes the page aside (body.nav-docked sets --side-w; see shell.css) and an unpinned
+// panel folds away after a section is chosen; a pinned one stays. A phone never opens it (the bottom bar replaces it).
+function isTrayOpen() { return navTray.classList.contains("show"); }
+
 function openTray() {
+  if (phoneQuery.matches) return;
   navTray.classList.add("show");
-  navBackdrop.classList.add("show");
+  document.body.classList.add("nav-docked");
   navTrayToggle.setAttribute("aria-expanded", "true");
+  navTrayToggle.setAttribute("aria-label", "Hide the navigation panel");
 }
 
 function closeTray() {
   navTray.classList.remove("show");
   navBackdrop.classList.remove("show");
+  document.body.classList.remove("nav-docked");
   navTrayToggle.setAttribute("aria-expanded", "false");
+  navTrayToggle.setAttribute("aria-label", "Show the navigation panel");
+}
+
+// After choosing a section: an unpinned panel folds away, a pinned one stays.
+function closeTrayUnlessPinned() { if (!navPinned) closeTray(); }
+
+function toggleTray() { if (isTrayOpen()) closeTray(); else openTray(); }
+
+function setPinned(on, { persist = true } = {}) {
+  navPinned = on;
+  navPin.setAttribute("aria-pressed", on ? "true" : "false");
+  navPin.classList.toggle("is-on", on);
+  const text = on ? "Unpin the panel" : "Pin the panel open";
+  navPin.title = text;
+  navPin.setAttribute("aria-label", text);
+  if (persist) { try { localStorage.setItem(NAV_PINNED_KEY, on ? "1" : "0"); } catch (_) {} }
+  if (on) openTray();
 }
 
 window.addEventListener("hashchange", () => {
@@ -202,6 +239,20 @@ window.GM.router = {
   navigateLastView: () => {
     if (!lastViewName || lastViewName === currentViewName) return false;
     location.hash = "#" + lastViewName;
+    return true;
+  },
+  toggleNav: toggleTray,
+  // Cycle key: the first press goes to the group's first tab; further presses within CYCLE_WINDOW_MS of the previous one
+  // step on. After a pause (or a press for another group) the cycle restarts at the first tab. Nothing is remembered.
+  cycleGroup: (group) => {
+    const order = (CYCLE_ORDER[group] || []).filter(available);
+    if (!order.length) return false;
+    const t = Date.now();
+    const continuing = cycleState.group === group && t - cycleState.time <= CYCLE_WINDOW_MS;
+    cycleState = { group, time: t, index: continuing ? (cycleState.index + 1) % order.length : 0 };
+    const target = order[cycleState.index];
+    if (target === currentViewName) { showView(target); return true; }
+    location.hash = "#" + target;
     return true;
   },
   navigateTo: (name, { recordHistory = true } = {}) => {
@@ -267,19 +318,36 @@ if (bottomTabBar) bottomTabBar.addEventListener("click", (e) => {
   menu.open();
 });
 
-navTrayToggle.addEventListener("click", () => {
-  if (navTray.classList.contains("show")) {
-    closeTray();
-  } else {
-    openTray();
-  }
-});
+navTrayToggle.addEventListener("click", toggleTray);
 navBackdrop.addEventListener("click", closeTray);
+navPin.addEventListener("click", () => setPinned(!navPinned));
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeTray();
+  if (e.key === "Escape" && !navPinned) closeTray();
 });
+// A phone has no side panel: dock state must not outlive a resize into phone width.
+phoneQuery.addEventListener("change", () => { if (phoneQuery.matches) closeTray(); else if (navPinned) openTray(); });
 
-// An optional section (AudioMuse AI) appears once the server has answered.
+// Keybind tips: every <kbd data-keybind> in the panel shows the current binding of its action (empty when unbound).
+function renderKeyTips() {
+  document.querySelectorAll("kbd[data-keybind]").forEach((el) => {
+    const combo = window.GM.keybinds?.get(el.dataset.keybind);
+    el.textContent = combo ? window.GM.keybinds.label(combo) : "";
+    el.hidden = !combo;
+    const owner = el.closest(".nav-item");
+    if (owner) owner.title = combo ? owner.querySelector(".nav-item-label").textContent + " (" + el.textContent + ")" : "";
+  });
+  const tip = window.GM.keybinds?.get("nav.panel");
+  navTrayToggle.title = "Show / hide the navigation panel" + (tip ? " (" + window.GM.keybinds.label(tip) + ")" : "");
+}
+renderKeyTips();
+window.GM.keybinds?.on("change", renderKeyTips);
+
+// Pinned panels are open before the first paint of the page: no slide-in on reload.
+document.body.classList.add("nav-boot");
+setPinned(navPinned, { persist: false });
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove("nav-boot")));
+
+// An optional section (Playlist Generator) appears once the server has answered.
 window.GM.capabilities?.ready.then(() => { if (currentViewName) updateNavActive(currentViewName); });
 
 // Boot into whatever the URL says, defaulting to the genre manager.

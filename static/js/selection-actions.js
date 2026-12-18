@@ -65,7 +65,6 @@
     // Appending asks first (clear and add, or append).
     try{
       await GM.queue.add(ids, order);
-      ui.toast(`Added ${plural(ids.length)} to the queue.`);
     }catch(err){
       console.warn('Queue update failed:', err);
       ui.toast("Couldn't update the queue.", { kind: 'error' });

@@ -154,13 +154,6 @@
 @media (prefers-reduced-motion: reduce){ .dl-dot, .dl-lib-chip[data-status="downloading"]{ animation:none; } }
 @media (max-width: 700px){ .dl-grid{ --card-min: 140px; } }
 
-/* The three steps shown until something is searched */
-.dl-steps{ list-style:none; counter-reset: dl-step; margin:0 auto; padding: var(--space-4) 0; max-width:34rem; display:flex; flex-direction:column; gap: var(--space-4); }
-.dl-steps li{ counter-increment: dl-step; display:grid; grid-template-columns: auto 1fr; column-gap: var(--space-3); }
-.dl-steps li::before{ content: counter(dl-step); grid-row: span 2; font-family: var(--font-display); font-weight:700; font-size: var(--fs-xl); color: var(--amber); }
-.dl-steps strong{ font-size: var(--fs-md); }
-.dl-steps span{ color: var(--text-dim); font-size: var(--fs-md); }
-.dl-steps[hidden]{ display:none; }
 
 /* Queue drawer: one column at any width */
 .dl-drawer{ --drawer-w: 480px; }
@@ -174,4 +167,4 @@
 .dl-queue .dl-row-main{ grid-column:1; grid-row:1; }
 .dl-queue .dl-row-del{ grid-column:2; grid-row:1; align-self:start; }
 .dl-queue .dl-card-note{ flex:1 1 10em; }
-.dl-queue-foot{ display:flex; justify-content:flex-end; }
+.dl-res-label .ui-btn{ margin-left:auto; }

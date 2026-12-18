@@ -326,7 +326,6 @@ async function onGridClick(ev) {
     const add = actBtn.dataset.act === "add";
     try {
       await api.post("/api/queue/play-artists", { artists: [card.dataset.artist], mode: add ? "add" : "next", source: "artist" });
-      ui.toast(add ? "Added the artist to the queue." : "The artist plays next.");
     } catch (err) {
       ui.toast((err && err.message) || (add ? "Couldn't add the artist to the queue." : "Couldn't queue the artist."), { kind: "error" });
     }
@@ -537,7 +536,6 @@ async function playSelected(mode, shuffle = false) {
   try {
     const res = await api.post("/api/queue/play-artists", { artists: names, mode, source: "artist", shuffle });
     if (mode === "replace" && res.started_track) window.GM.player.startTrack(res.started_track);
-    if (mode !== "replace") ui.toast(`${mode === "next" ? "Playing next" : "Queued"}: ${plural(res.artist_count, "artist")} (${plural(res.track_count, "track")}).`, { kind: "ok" });
   } catch (err) {
     console.warn("Could not play selection:", err);
     ui.toast("Couldn't queue the selected artists.", { kind: "error" });
@@ -553,8 +551,7 @@ async function queueAll() {
   if (queueAllRow) queueAllRow.disabled = true;
   try {
     const names = (await pagedArtists()).map((a) => a.artist);
-    const res = await api.post("/api/queue/play-artists", { artists: names, mode: "add", source: "artist" });
-    ui.toast(`Queued ${res.track_count.toLocaleString()} tracks from ${plural(res.artist_count, "artist")}.`, { kind: "ok" });
+    await api.post("/api/queue/play-artists", { artists: names, mode: "add", source: "artist" });
   } catch (err) {
     console.warn("Could not queue artists:", err);
     ui.toast("Couldn't queue those artists.", { kind: "error" });

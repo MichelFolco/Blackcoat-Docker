@@ -73,8 +73,10 @@
       cardSize: { "default": 160 },   // the grid's minimum card width in px (View menu slider)
     },
     artistsDiscover: {
-      based:    { "default": "listening" },
-      genre:    { "default": "" },
+      preset:   { "default": "" },
+      source:   { "default": "listenbrainz" },
+      search:   { "default": "" },
+      pills:    { "default": [] },
       deep:     { "default": 0 },             // 0 familiar .. 1 deep cuts
     },
     albums: {

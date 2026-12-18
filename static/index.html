@@ -32,51 +32,62 @@
 <nav class="nav-tray" id="navTray" aria-label="Main navigation">
   <div class="nav-tray-head">
     <img class="app-logo" src="/assets/logo.png" alt="" aria-hidden="true">
-    <span>Blackcoat</span>
+    <span class="nav-tray-name">Blackcoat</span>
+    <kbd class="nav-item-key" data-keybind="nav.panel" title="Show / hide this panel"></kbd>
+    <button class="ui-icon-btn ui-icon-btn--sm nav-pin" id="navPin" type="button" title="Pin the panel open" aria-label="Pin the panel open" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg></button>
   </div>
-  <div class="settings-group-title nav-tray-group">Library</div>
-  <a class="nav-item" href="#genres" data-view="genres">
-    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
-    <span>Tracks</span>
-  </a>
-  <a class="nav-item" href="#artists" data-view="artists">
-    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2z"/></svg></span>
-    <span>Artists</span>
-  </a>
-  <a class="nav-item" href="#albums" data-view="albums">
-    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span>
-    <span>Albums</span>
-  </a>
-  <div class="settings-group-title nav-tray-group">Explore</div>
+  <div class="settings-group-title nav-tray-group"><span>Explore</span><kbd class="nav-item-key" data-keybind="ui.cycleExplore" title="Cycle the Explore tabs"></kbd></div>
   <a class="nav-item" href="#foryou" data-view="foryou">
     <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></span>
-    <span>For you</span>
+    <span class="nav-item-label">For you</span>
+    <kbd class="nav-item-key" data-keybind="ui.foryou"></kbd>
   </a>
   <a class="nav-item" href="#discover" data-view="discover">
     <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.5-6.5"/></svg></span>
-    <span>Discover</span>
+    <span class="nav-item-label">Discover</span>
+    <kbd class="nav-item-key" data-keybind="ui.discover"></kbd>
   </a>
   <a class="nav-item" href="#downloads" data-view="downloads">
     <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></span>
-    <span>Download</span>
+    <span class="nav-item-label">Download</span>
+    <kbd class="nav-item-key" data-keybind="ui.downloads"></kbd>
   </a>
-  <div class="settings-group-title nav-tray-group">Playlists</div>
+  <div class="settings-group-title nav-tray-group"><span>Library</span><kbd class="nav-item-key" data-keybind="ui.cycleLibrary" title="Cycle the Library tabs"></kbd></div>
+  <a class="nav-item" href="#genres" data-view="genres">
+    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+    <span class="nav-item-label">Tracks</span>
+    <kbd class="nav-item-key" data-keybind="ui.genres"></kbd>
+  </a>
+  <a class="nav-item" href="#albums" data-view="albums">
+    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span>
+    <span class="nav-item-label">Albums</span>
+    <kbd class="nav-item-key" data-keybind="ui.albums"></kbd>
+  </a>
+  <a class="nav-item" href="#artists" data-view="artists">
+    <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2z"/></svg></span>
+    <span class="nav-item-label">Artists</span>
+    <kbd class="nav-item-key" data-keybind="ui.artists"></kbd>
+  </a>
+  <div class="settings-group-title nav-tray-group"><span>Playlists</span><kbd class="nav-item-key" data-keybind="ui.cyclePlaylists" title="Cycle the Playlists tabs"></kbd></div>
   <a class="nav-item" href="#playlists" data-view="playlists">
     <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11"/><path d="M3 12h7"/><path d="M3 18h5"/><circle cx="16" cy="18" r="2.5"/><path d="M18.5 18V6l3 1.5"/></svg></span>
-    <span>My Playlists</span>
+    <span class="nav-item-label">My Playlists</span>
+    <kbd class="nav-item-key" data-keybind="ui.playlists"></kbd>
   </a>
   <a class="nav-item" href="#audiomuse" data-view="audiomuse" data-requires="audiomuse" hidden>
     <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2"/></svg></span>
-    <span>AudioMuse AI</span>
+    <span class="nav-item-label">Playlist Generator</span>
+    <kbd class="nav-item-key" data-keybind="ui.audiomuse"></kbd>
   </a>
-  <div class="settings-group-title nav-tray-group">Player</div>
+  <div class="settings-group-title nav-tray-group"><span>Player</span></div>
   <a class="nav-item" href="#queue" data-view="queue">
     <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M18 14.5v5l4-2.5z" fill="currentColor"/></svg></span>
-    <span>Queue</span>
+    <span class="nav-item-label">Queue</span>
+    <kbd class="nav-item-key" data-keybind="ui.queue"></kbd>
   </a>
   <a class="nav-item nav-item-dev" href="#styleguide" data-view="styleguide">
     <span class="nav-item-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
-    <span>Style guide</span>
+    <span class="nav-item-label">Style guide</span>
   </a>
 </nav>
 
@@ -101,32 +112,15 @@
 <header>
   <div class="meter-strip" id="meterStrip"></div>
   <div class="header-row">
-    <div class="title-block"><h1><img class="app-logo" src="/assets/logo.png" alt="" aria-hidden="true">Blackcoat</h1><div class="app-version" id="appVersion">Version —</div></div>
-    <nav class="desktop-tabs" aria-label="Sections">
-      <div class="desktop-group" data-group="library" role="group" aria-label="Library">
-        <a class="desktop-tab desktop-main" href="#genres" data-group="library" title="Library"><span class="desktop-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M9 4v16M14 5l5 15"/></svg></span><span class="desktop-tab-label">Library</span></a>
-        <a class="desktop-tab desktop-sub" href="#genres" data-view="genres">Tracks</a>
-        <a class="desktop-tab desktop-sub" href="#artists" data-view="artists">Artists</a>
-        <a class="desktop-tab desktop-sub" href="#albums" data-view="albums">Albums</a>
-      </div>
-      <div class="desktop-group" data-group="explore" role="group" aria-label="Explore">
-        <a class="desktop-tab desktop-main" href="#foryou" data-group="explore" title="Explore"><span class="desktop-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="desktop-tab-label">Explore</span></a>
-        <a class="desktop-tab desktop-sub" href="#foryou" data-view="foryou">For you</a>
-        <a class="desktop-tab desktop-sub" href="#discover" data-view="discover">Discover</a>
-        <a class="desktop-tab desktop-sub" href="#downloads" data-view="downloads">Download</a>
-      </div>
-      <div class="desktop-group" data-group="playlists" role="group" aria-label="Playlists">
-        <a class="desktop-tab desktop-main" href="#playlists" data-group="playlists" title="Playlists"><span class="desktop-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11M3 12h7M3 18h5"/><circle cx="16" cy="18" r="2.5"/><path d="M18.5 18V6l3 1.5"/></svg></span><span class="desktop-tab-label">Playlists</span></a>
-        <a class="desktop-tab desktop-sub" href="#playlists" data-view="playlists">My Playlists</a>
-        <a class="desktop-tab desktop-sub" href="#audiomuse" data-view="audiomuse" data-requires="audiomuse" hidden>AudioMuse AI</a>
-      </div>
-      <a class="desktop-tab" href="#queue" data-view="queue" title="Queue"><span class="desktop-tab-icon" aria-hidden="true"><svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M18 14.5v5l4-2.5z" fill="currentColor"/></svg></span><span class="desktop-tab-label">Queue</span></a>
-    </nav>
+    <div class="header-left">
+      <button class="ui-icon-btn nav-tray-toggle" id="navTrayToggle" title="Show / hide the navigation panel" aria-label="Show the navigation panel" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="title-block"><h1><img class="app-logo" src="/assets/logo.png" alt="" aria-hidden="true">Blackcoat</h1><div class="app-version" id="appVersion">Version —</div></div>
+    </div>
+    <div class="header-caption" id="headerCaption" aria-live="polite"><span class="header-caption-icon" aria-hidden="true"></span><span class="header-caption-label"></span></div>
     <div class="header-actions">
       <button class="ui-btn ui-btn--soft ui-btn--sm" id="downloadsPill" type="button" hidden aria-live="polite"></button>
       <button class="ui-icon-btn" id="reloadLibraryHeaderBtn" title="Reload the library cache" aria-label="Reload the library cache"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
       <button class="ui-icon-btn" id="openSettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
-      <button class="ui-icon-btn nav-tray-toggle" id="navTrayToggle" title="Navigate" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -720,10 +714,6 @@
     <button class="ui-icon-btn ui-icon-btn--sm p-details-lock" id="pDetailsLock" title="Lock the details screens to the playing track" aria-label="Lock the details screens to the playing track" aria-pressed="false"></button>
     <button class="ui-icon-btn ui-icon-btn--sm p-details" id="pDetails" title="Now playing details" aria-label="Now playing details"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
     <button class="ui-icon-btn ui-icon-btn--sm p-collapse" id="pCollapse" title="Collapse player" aria-label="Collapse player"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    <!-- Retired: closing/stopping via the player is no longer exposed in the UI (the player
-         is always visible, minimized or expanded). Left in place, hidden (see .p-close in
-         shell.css), since the handler in player.js is kept for possible future use. -->
-    <button class="ui-icon-btn ui-icon-btn--sm ui-icon-btn--hover-danger p-close" id="pClose" title="Stop" aria-label="Stop">×</button>
   </div>
 
   <!-- v0.24.1: inline "Up next" disabled — was taking over the whole Now Playing sheet on mobile (see

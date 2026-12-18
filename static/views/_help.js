@@ -12,7 +12,7 @@ export async function helpPage(root, { title, intro, facts, examples, feature, n
   const hash = location.hash;
   await ui.loadCss(window.GM.assetUrl("/assets/css/views/help.css"));
   if (location.hash !== hash) return;          // the reader has already moved on
-  const back = ui.button({ label: "← AudioMuse AI", tone: "soft", onClick: () => { location.hash = "#audiomuse"; } });
+  const back = ui.button({ label: "← Playlist Generator", tone: "soft", onClick: () => { location.hash = "#audiomuse"; } });
   const page = ui.page(root, { title, actions: [back] });
   const section = (heading, ...children) => h("section", { class: "help-section" }, h("h2", { text: heading }), ...children);
   page.body.append(h("div", { class: "help" },

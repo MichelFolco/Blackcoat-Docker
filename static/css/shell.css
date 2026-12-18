@@ -71,44 +71,38 @@ h1 .count{
   color: var(--teal);
 }
 
-/* Desktop section tabs in the header: the same main tabs as the phone's bottom bar, so the current screen is always
-   visible. (Phone: the bottom bar does this job; the menu tray still lists everything.) */
-.desktop-tabs{
-  display:flex; align-items:center; gap:2px; flex:0 1 auto; justify-content:center; min-width:0;
-  padding:4px; background: var(--panel); border:1px solid var(--line); border-radius:0;   /* the square track */
+/* Desktop header: hamburger and brand on the left, the current section (its side-panel glyph and name) in the middle,
+   the action buttons on the right. The side panel itself is the navigation; the phone's bottom bar does this job there. */
+.header-left{ display:flex; align-items:center; gap: var(--space-3); min-width:0; }
+.header-left .nav-tray-toggle{
+  width:40px; height:40px; border-radius:50%; flex:0 0 auto;
+  background: var(--panel); border:1px solid var(--line); color: var(--text);
 }
-.desktop-tab{
-  position:relative; display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 16px; border-radius:0;
-  color: var(--text-muted); text-decoration:none; font-family: var(--font-ui); font-size: var(--fs-base); font-weight:500; white-space:nowrap;
-  transition: color var(--dur-fast) ease, background var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+.header-left .nav-tray-toggle:hover:not(:disabled){ background: var(--panel-2); border-color: var(--amber-dim); }
+.header-left .nav-tray-toggle[aria-expanded="true"]{ color: var(--amber); border-color: var(--amber-dim); }
+.header-caption{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; flex:0 1 auto; min-width:0;
+  font-family: var(--font-ui); font-size: var(--fs-lg, 16px); font-weight:600; color: var(--amber); white-space:nowrap;
 }
-.desktop-tab:hover{ color: var(--text); background: var(--panel-2); }
-.desktop-tab:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
-.desktop-tab-icon{ display:inline-flex; width:18px; justify-content:center; font-size:14px; }
-.desktop-tab.active{ color: var(--bg); background: var(--amber); font-weight:600; box-shadow: 0 0 16px var(--amber-glow); }   /* the active section is a lit amber block */
-/* A main tab and its sections. Only the current group is unfolded. */
-.desktop-group{ display:flex; gap:2px; }
-.desktop-group.is-open{ background: var(--panel-2); }
-.desktop-main.is-current{ color: var(--amber); font-weight:600; }
-.desktop-sub{ display:none; padding:0 12px; }
-.desktop-group.is-open .desktop-sub:not([hidden]){ display:inline-flex; }
+.header-caption[hidden]{ display:none; }
+.header-caption-icon{ display:inline-flex; width:20px; height:20px; font-size:20px; filter: drop-shadow(0 0 6px var(--amber-glow)); }   /* the same glyph as its entry in the side panel */
+.header-caption-label{ overflow:hidden; text-overflow:ellipsis; }
 
-@media (max-width: 1100px){
-  .desktop-tab:not(.active) .desktop-tab-label{ display:none; }   /* narrow desktop: icons, and the name of the current one */
-  .desktop-tab:not(.active){ padding:0 12px; }
-}
 @media (min-width: 701px){
   header h1{ font-size: 28px; }
-  /* brand left, capsule truly centred, actions right: the two outer blocks share the free space equally */
-  .title-block, .header-actions{ flex:1 1 0; min-width:0; }
+  /* brand left, caption truly centred, actions right: the two outer blocks share the free space equally */
+  .header-left, .header-actions{ flex:1 1 0; min-width:0; }
 }
-/* Narrow desktop: the logo stands for the name, so the capsule never cuts it in half. */
+/* Narrow desktop: the logo stands for the name, so the caption never gets cut in half. */
 @media (min-width: 701px) and (max-width: 940px){
   .title-block h1{ font-size:0; }
   .title-block .app-version{ display:none; }
-  .title-block, .header-actions{ flex:0 0 auto; }
+  .header-left, .header-actions{ flex:0 0 auto; }
 }
-@media (max-width: 700px){ .desktop-tabs{ display:none; } }
+@media (max-width: 700px){
+  .header-caption{ display:none; }
+  .header-left{ display:contents; }   /* the phone header is just the brand and the buttons, as before */
+}
 
 .app-view.hidden{ display:none; }
 
@@ -120,7 +114,7 @@ h1 .count{
 .nav-backdrop.show{ display:block; }
 
 .nav-tray{
-  position:fixed; top:0; left:0; bottom:0; width:240px;
+  position:fixed; top:0; left:0; bottom:0; width: var(--nav-w);
   background: var(--panel); border-right:1px solid var(--line);
   z-index: var(--z-nav); transform: translateX(-100%);
   transition: transform 0.2s ease;
@@ -135,8 +129,22 @@ h1 .count{
   font-family:var(--font-display); font-weight:700; font-size:16px;
   text-transform:uppercase; letter-spacing:0.03em; color: var(--text);
 }
+.nav-tray-name{ flex:1 1 auto; min-width:0; }
 
 .nav-tray-head .app-logo{ width:24px; height:24px; object-fit:contain; }
+.nav-pin{ flex:0 0 auto; color: var(--text-dim); }
+.nav-pin.is-on{ color: var(--amber); background: var(--amber-glow-soft); }
+.nav-pin.is-on svg{ transform: rotate(45deg); }
+
+/* Keybind tips: a small key cap at the right of each entry (and of each group title, for its cycle key). */
+.nav-item-key{
+  flex:0 0 auto; margin-left:auto; padding:1px 6px; min-width:20px; text-align:center;
+  font-family: var(--font-mono); font-size: var(--fs-xs); font-weight:400; letter-spacing:0; text-transform:none; line-height:16px;
+  color: var(--text-dim); background: var(--panel-2); border:1px solid var(--line); border-bottom-width:2px; border-radius: var(--radius-sm, 4px);
+}
+.nav-item-key[hidden]{ display:none; }
+.nav-item.active .nav-item-key{ color: var(--amber); border-color: var(--amber-dim); }
+.nav-tray-head .nav-item-key{ margin-left:0; }
 
 .nav-item{
   display:flex; align-items:center; gap:12px;
@@ -437,25 +445,21 @@ input[type="range"].bar-range::-webkit-slider-thumb{-webkit-appearance:none;widt
 .player-actions .p-rating,
 .player-actions .p-favorite,
 .player-actions .p-vol-btn,
-.player-actions .p-collapse,
-.player-actions .p-close{
+.player-actions .p-collapse{
   align-self:center;
 }
 .p-favorite{font-size:18px}
 .p-rating{display:flex;align-items:center;gap:0;padding:0 var(--space-1);white-space:nowrap}
 .player-volume{position:relative;flex-shrink:0;align-self:center}.p-vol-btn{color:var(--text-dim)}.p-vol-btn.active{color:var(--amber);background:var(--amber-glow-soft)}
 .vol-popup{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:0 8px 20px rgba(0,0,0,.4);width:36px;height:136px}.vol-popup.show{display:block}.vol-popup input[type="range"].bar-range{--range-color:var(--teal);position:absolute;left:50%;top:50%;width:104px;height:24px;padding:10px 0;box-sizing:border-box;background-clip:content-box;-webkit-background-clip:content-box;transform:translate(-50%,-50%) rotate(-90deg)}
-.player-bar .p-mini-playpause{display:none}.p-collapse,.p-close{flex-shrink:0}
-/* Retired: no UI path closes the player anymore — it's always visible,
-   minimized or expanded. Kept in the DOM/JS (see player.js) for later use. */
-.p-close{display:none}
+.player-bar .p-mini-playpause{display:none}.p-collapse{flex-shrink:0}
 
 .player-bar.minimized{width:auto;min-width:0;height:52px;min-height:52px;padding:0 8px;border-radius:var(--radius-xl);display:flex;gap:0;right:24px;left:auto;transform:translateX(0);overflow:hidden}
 
 /* Inline "Up next" list on the mobile Now Playing sheet. Hidden everywhere else — desktop and the mini
    dock keep the full Queue drawer (queue-panel.js) behind the queue button. */
 .player-queue{ display:none; }
-.player-bar.minimized.show{transform:translateX(0)}.player-bar.minimized .p-art{width:36px;height:36px}.player-bar.minimized .player-meta,.player-bar.minimized .player-main,.player-bar.minimized .player-actions,.player-bar.minimized .p-collapse,.player-bar.minimized .p-close{display:none}
+.player-bar.minimized.show{transform:translateX(0)}.player-bar.minimized .p-art{width:36px;height:36px}.player-bar.minimized .player-meta,.player-bar.minimized .player-main,.player-bar.minimized .player-actions,.player-bar.minimized .p-collapse{display:none}
 /* Mini-player play button: state-dependent, inverse of the main transport
    button — paused (shows the play/arrow glyph) = amber with glow;
    playing (shows the pause glyph) = white, no glow. */
@@ -823,8 +827,6 @@ body:not(.player-visible) .queue-tray .q-panel--player{ display:none; }
 @media (max-width: 700px){
   .nav-tray-toggle{ display:none; }
   /* the bottom tab bar replaces the tray on mobile */
-  .p-close{ display:none; }
-  /* the minimized pill / collapse button cover it on mobile */
 }
 
 /* Desktop: the app header stays pinned so its buttons (reload, rules, settings, nav) are always reachable.
@@ -1261,7 +1263,7 @@ body:not(.player-visible) .queue-tray .q-panel--player{ display:none; }
 .view-menu.nav-menu.show{ display:flex; flex-direction:column; gap: var(--space-2); }
 .nav-menu .view-menu-opt{ display:flex; align-items:center; gap: var(--space-3); min-height: var(--control-h); text-decoration:none; }
 
-.nav-tray-group{ padding-left:12px; padding-right:12px; }
+.nav-tray-group{ display:flex; align-items:center; justify-content:space-between; gap: var(--space-2); padding-left:12px; padding-right:12px; }
 
 /* v0.70.28 mobile player refresh: track card, balanced control clusters, visible duration. */
 @media (max-width:700px){
@@ -1427,3 +1429,20 @@ body:not(.player-visible) .queue-tray .q-panel--player{ display:none; }
 .player-bar.bloom-pick .p-backdrop-img{ opacity:0.34; }
 .player-bar.bloom-banner .p-backdrop-img{ inset:0; background-size: 100% auto; filter: blur(2px) saturate(1.15); opacity:0.42; }
 .player-bar.bloom-logo .p-backdrop-img{ inset:8% 4%; background-size: contain; filter: none; opacity:0.3; }
+
+/* ==========================================================================
+   Side panel docked (desktop): the page narrows by the panel's width instead of sitting under it.
+   body.nav-docked sets --side-w; the in-flow page takes it as padding, and everything fixed to the window follows.
+   ========================================================================== */
+:root{ --nav-w: 260px; --side-w: 0px; }
+@media (min-width: 701px){
+  body{ padding-left: var(--side-w); transition: padding-left 0.2s ease; }
+  body.nav-docked{ --side-w: var(--nav-w); }
+  .player-bar{ left: calc(50% + var(--side-w) / 2); width: min(980px, calc(100% - var(--side-w) - 32px)); transition: left 0.2s ease; }
+  .queue-tray--float{ left: calc(50% + var(--side-w) / 2); width: min(440px, calc(100vw - var(--side-w) - 32px)); }
+  .vol-hud{ left: calc(50% + var(--side-w) / 2); }
+  .ui-toast-host{ left: calc(50% + var(--side-w) / 2); }
+  .detail-screen, .viz-screen{ left: var(--side-w); }
+  body.nav-boot, body.nav-boot .nav-tray, body.nav-boot .player-bar{ transition:none; }
+}
+@media (prefers-reduced-motion: reduce){ body, .nav-tray, .player-bar{ transition:none; } }
