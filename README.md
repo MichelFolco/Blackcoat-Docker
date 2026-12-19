@@ -1,6 +1,6 @@
 # Blackcoat
 
-A self-hosted web app for your music library: browse, play, edit genres, build playlists and download new music.
+A self-hosted web app music manager: browse, play, edit genres, build playlists, download music.
 The Docker setup runs Blackcoat, [Navidrome](https://www.navidrome.org/) and [AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI) together.
 
 ## Requirements
