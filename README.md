@@ -1,4 +1,4 @@
-# Blackcoat-Docker
+# Blackcoat
 
 A self-hosted web app for your music library: browse, play, edit genres, build playlists and download new music.
 The Docker setup runs Blackcoat, [Navidrome](https://www.navidrome.org/) and [AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI) together.
@@ -9,12 +9,17 @@ The Docker setup runs Blackcoat, [Navidrome](https://www.navidrome.org/) and [Au
 - Three folders: music library, downloads and backups.
 
 ## Install
+Docker
+Confirm virtualization and WSL 2 support (Docker Desktop on Windows relies on WSL 2).
+Download the installer from Docker Desktop (x86_64 or Arm).
+Run the installer, follow the prompts (restart Windows if requested), then launch Docker Desktop from the Start menu and accept the agreement.   
 
+Blackcoat
 1. Download this repository (**Code > Download ZIP**, then extract) or clone it.
 2. Double-click `Blackcoat-Docker.bat`.
 3. Choose the three folders when asked.
 
-The first start takes several minutes. The browser then opens Blackcoat; if the page does not load yet, wait and refresh.
+The first start may take several minutes. The browser then opens Blackcoat; if the page does not load yet, wait and refresh.
 The launcher saves your choices and generated passwords in `.env`. Settings, the Beets files and the Navidrome account are set up automatically.
 
 ## Addresses
