@@ -115,6 +115,42 @@ def alchemy(items: list, count: int) -> list:
     return [i for i in _ids(data.get("results") if isinstance(data, dict) else None) if i not in seeds]
 
 
+def clustering_start() -> bool:
+    """Starts AudioMuse's clustering with its configured defaults (HTTP 202). False when a run is already in progress (409)."""
+    try:
+        _request("/api/clustering/start", {}, timeout=30)
+    except AudioMuseError as e:
+        if e.status == 409:
+            return False
+        raise
+    return True
+
+
+def active_task() -> dict:
+    """The main task AudioMuse is running now (analysis, clustering, ...), or {} when idle. Keys used: task_type, status,
+    progress (0-100), details.message."""
+    data = _request("/api/active_tasks", timeout=15)
+    return data if isinstance(data, dict) else {}
+
+
+def last_task() -> dict:
+    """The most recent main task, finished or not."""
+    data = _request("/api/last_task", timeout=15)
+    return data if isinstance(data, dict) else {}
+
+
+def cron_list() -> list:
+    data = _request("/api/cron", timeout=15)
+    if not isinstance(data, list):
+        raise AudioMuseError("AudioMuse sent an unexpected answer.")
+    return [r for r in data if isinstance(r, dict)]
+
+
+def cron_save(entry: dict) -> None:
+    """Creates a schedule, or updates the one whose `id` is in `entry`."""
+    _request("/api/cron", entry, timeout=15)
+
+
 def _ids(rows) -> list:
     if not isinstance(rows, list):
         raise AudioMuseError("AudioMuse sent an unexpected answer.")

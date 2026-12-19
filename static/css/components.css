@@ -721,6 +721,10 @@ td.meta{ color: var(--text-dim); font-size: 13px; }
 
 .ui-drawer--wide{ --drawer-w: 820px; }
 
+/* A docked (pinned) side panel sits above drawers (--z-nav): the drawer keeps to the space beside it. */
+body.nav-docked .ui-drawer{ max-width: min(var(--drawer-w, 420px), calc(100vw - var(--side-w, 0px))); }
+body.nav-docked .ui-drawer--left{ left: var(--side-w, 0px); }
+
 .ui-drawer-overlay.show .ui-drawer{ transform: translateX(0); }
 
 .ui-drawer-head{

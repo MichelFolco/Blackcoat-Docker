@@ -125,7 +125,7 @@
   // JSON API client. Every failure surfaces as Error(detail) so callers can show err.message.
   //   GM.api.get('/api/tracks?...')   GM.api.post(path, body)   GM.api.put(path, body)   GM.api.del(path)
   // This device's id. Every device has its own queue (app/queue_store.py), found by this id: it is sent as the
-  // X-Client-Id header on /api/queue requests and as ?client_id= on the queue WebSocket. Kept in localStorage, so
+  // X-Client-Id header on /api/queue and /api/foryou requests and as ?client_id= on the queue WebSocket. Kept in localStorage, so
   // it is per browser storage, not per tab: an installed PWA and a normal tab on one phone are two devices, and
   // clearing site data starts a fresh queue. getRandomValues (not randomUUID) because randomUUID needs https.
   GM.clientId = (() => {
@@ -145,7 +145,7 @@
   async function request(path, method, body){
     const headers = {};
     if(body !== undefined) headers['Content-Type'] = 'application/json';
-    if(path.startsWith('/api/queue')) headers['X-Client-Id'] = GM.clientId;
+    if(path.startsWith('/api/queue') || path.startsWith('/api/foryou')) headers['X-Client-Id'] = GM.clientId;   // For you's Continue shelf reads this device's queue
     const res = await fetch(path, {
       method,
       headers: Object.keys(headers).length ? headers : undefined,

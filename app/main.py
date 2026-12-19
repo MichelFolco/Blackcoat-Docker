@@ -16,7 +16,7 @@ from .config import load_config
 from .delivery import CompressTextMiddleware, VersionedStaticFiles, etag_matches, render_index
 from .downloads import router as downloads_router, service as downloads_service
 from . import audiomuse
-from .routes import artists, beets, commit, criteria, discover as discover_routes, listenbrainz as listenbrainz_routes, lyrics as lyrics_routes, loudness as loudness_routes, navidrome, now_playing, playlists, queue, rules, settings, tracks
+from .routes import artists, beets, commit, criteria, discover as discover_routes, foryou as foryou_routes, listenbrainz as listenbrainz_routes, lyrics as lyrics_routes, loudness as loudness_routes, navidrome, now_playing, playlists, queue, rules, settings, tracks
 
 logger = logging.getLogger(__name__)
 
@@ -81,6 +81,7 @@ app = FastAPI(title="Blackcoat", lifespan=lifespan)
 
 app.include_router(tracks.router)
 app.include_router(discover_routes.router)
+app.include_router(foryou_routes.router)
 app.include_router(artists.router)
 app.include_router(fanart.router)
 app.include_router(settings.router)

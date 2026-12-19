@@ -1,4 +1,53 @@
-﻿## 1.4.4
+﻿## 1.5.13
+- For you: the shelf settings glyph sits in the top-right corner of each shelf header instead of on a line of its own.
+
+## 1.5.12
+- For you: each shelf header has a dimmed settings glyph that opens Customize with that shelf's settings expanded.
+
+## 1.5.11
+- For you > Customize: removing a shelf no longer asks for confirmation; the drawer keeps clear of the pinned side panel instead of opening under it.
+- For you: default shelf subtitles rewritten in a concise technical style.
+
+## 1.5.10
+- For you > Customize: each shelf has an editable Subtitle (the line under its title, up to 160 characters); empty keeps the default.
+
+## 1.5.9
+- For you: no more play and queue buttons on cards, track rows and Continue; clicking the item plays it (replaces the queue), the text under an album or artist card opens its screen. Enter and Space work.
+- For you: track rows hide a reason that every row shares.
+
+## 1.5.8
+- For you: the Sonic track shelves (Your sound, Because you love, Unexpected neighbors) show at most 5 tracks; a higher saved setting is lowered to 5.
+
+## 1.5.7
+- For you: round artist cards show the artist picture (the one the Artists tab uses) instead of an album cover; the cover is the fallback.
+
+## 1.5.6
+- For you > Customize: a shelf can be added more than once again. In "Add a shelf", the cards of shelves already on the page are dimmed and show a count (×2); their Add button stays active.
+
+## 1.5.5
+- For you: the play button on cards sits in the centre of the artwork.
+- For you > Customize: a shelf that is already on the page is greyed in "Add a shelf" (it reads "Added") until it is removed.
+
+## 1.5.4
+- For you, phone: fixed the shelf header being about 240 px tall; it now sizes to its content (the subtitle is cut at two lines) and the stacked layout starts at the app's 700 px phone breakpoint.
+
+## 1.5.3
+- For you: new AudioMuse playlists shelf (the _automatic playlists). Its refresh starts AudioMuse clustering, with a progress bar and a note to be patient; the shelf settings set the automatic update frequency and hour.
+- The automatic update is an entry in AudioMuse's own schedule, so it runs while Blackcoat is closed; other schedules are never touched.
+
+## 1.5.2
+- For you: redesigned shelf headers (category label, larger title, brighter subtitle, controls in one well) and a colour accent per shelf category; cards, rows, stations and mixes use it.
+- For you: card rows run edge to edge so the first and last card keep the page gutter; track rows sit in a panel so their controls no longer touch the frame.
+
+## 1.5.1
+- For you: new Continue shelf (this device's queue and the rest of its last album), Loved albums (hearted) and Unheard tracks. A shelf's Show choice now sets how it is drawn.
+- For you > Customize: drag the grip to reorder shelves (touch too); the up/down buttons stay.
+
+## 1.5.0
+- For you: a page of shelves built from your own library (DJ stations, instant mixes, dormant favorites, never played, your sound, sounds like, a Discover link). Customize adds, removes, orders and tunes them; the layout is saved on the server.
+- Library: tracks carry their last-played date. Reload the library once to fill it in (dormant favorites needs it).
+
+## 1.4.4
 - Download: the instructions name the supported sites and link to the official yt-dlp list; the search box says "album link".
 - Download queue: "Clear completed" sits in the Done header; removing a single download no longer asks for confirmation.
 - Notifications: removed "Nothing is playing", queue/play-next confirmations, "Staged N fields", "Nothing to clear" and the genre choice confirmation. Errors stay.

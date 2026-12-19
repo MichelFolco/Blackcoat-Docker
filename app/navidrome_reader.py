@@ -192,6 +192,7 @@ def _song_to_track(song: dict) -> dict:
         # Times the user has played the track (Subsonic omits it when 0). Lets the Library filter on play count.
         # Absent on a cache built before this field existed: reload the library once to fill it in.
         "play_count": _int_or_zero(song.get("playCount")),
+        "last_played": (str(song.get("played")) if song.get("played") else None),   # when Navidrome last saw it played (For you: dormant favorites)
         # MusicBrainz recording id (OpenSubsonic `musicBrainzId`): what ListenBrainz popularity is looked up by.
         # Absent on a cache built before this field existed: reload the library once to fill it in.
         "mbid": (song.get("musicBrainzId") or "").strip().lower(),
@@ -394,6 +395,7 @@ def bump_cached_play_count(track_id: str) -> None:
             if t["id"] == track_id:
                 if isinstance(t.get("play_count"), int):
                     t["play_count"] += 1
+                t["last_played"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                 break
         _bump_gen()
 
