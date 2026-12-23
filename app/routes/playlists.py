@@ -42,6 +42,7 @@ def _summary(p: dict, native: Optional[dict] = None, me: str = "") -> dict:
         "changed": p.get("changed") or "",
         "public": bool(native["public"]) if native else bool(p.get("public")),
         "smart": bool(native and native["smart"]),
+        "static": bool(native) and not native["smart"],     # a regular Navidrome playlist, confirmed by its record (unknown counts as not static)
         "mine": bool(me) and (p.get("owner") or "").strip().lower() == me,
     }
 
@@ -50,7 +51,7 @@ def _summary_native(rec: dict, song_count: int, me: str = "") -> dict:
     return {
         "id": rec["id"], "name": rec["name"] or "(unnamed)", "owner": rec["owner"], "comment": rec["comment"],
         "song_count": song_count, "duration": rec["duration"], "changed": rec["updated_at"],
-        "public": rec["public"], "smart": rec["smart"], "mine": bool(me) and rec["owner"].strip().lower() == me,
+        "public": rec["public"], "smart": rec["smart"], "static": not rec["smart"], "mine": bool(me) and rec["owner"].strip().lower() == me,
     }
 
 
@@ -229,14 +230,15 @@ def list_playlists():
         raw = navidrome_client.get_playlists(*_creds(config))
     except navidrome_client.NavidromeError as e:
         raise HTTPException(status_code=400, detail=str(e))
+    types_known = True
     try:
         native = {p["id"]: p for p in navidrome_native.list_playlists(*_creds(config))}
     except navidrome_native.NavidromeNativeError:
-        native = {}          # flags unavailable: still list the playlists (public as Subsonic reports it, none smart)
+        native, types_known = {}, False          # flags unavailable: still list the playlists (public as Subsonic reports it, none static or smart)
     me = _me(config)
     items = [_summary(p, native.get(p.get("id")), me) for p in raw]
     items.sort(key=lambda p: p["name"].lower())
-    return {"playlists": items}
+    return {"playlists": items, "types_known": types_known}
 
 
 def _local_ids(config: dict, data: dict) -> List[str]:
@@ -249,7 +251,7 @@ def _local_ids(config: dict, data: dict) -> List[str]:
 
 def _local_summary(d: dict, count: int) -> dict:
     return {"id": "local:" + d["file"], "file": d["file"], "name": d.get("name") or "(unnamed)", "owner": "", "comment": d.get("comment") or "",
-            "song_count": count, "duration": 0, "changed": d.get("updated", ""), "public": False, "smart": True, "mine": False,
+            "song_count": count, "duration": 0, "changed": d.get("updated", ""), "public": False, "smart": True, "static": False, "mine": False,
             "local": True, "navidrome_id": d.get("navidrome_id"), "reason": d.get("reason", "")}
 
 

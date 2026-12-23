@@ -1,0 +1,2842 @@
+{
+ "version": 1,
+ "note": "Genre relationships for Blackcoat. 'parents' are broader genres (a genre may have several); 'aliases' are other spellings. Add your own entries in data/genre_taxonomy.json (same format): they are merged over this file. See docs/FORYOU.md.",
+ "genres": {
+  "Rock": {
+   "parents": [],
+   "aliases": [
+    "Rock & Roll",
+    "Rock and Roll",
+    "Rock n Roll"
+   ]
+  },
+  "Alternative Rock": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": [
+    "Alt Rock",
+    "Alternative",
+    "Alt-Rock"
+   ]
+  },
+  "Grunge": {
+   "parents": [
+    "Alternative Rock"
+   ],
+   "aliases": []
+  },
+  "Shoegaze": {
+   "parents": [
+    "Alternative Rock"
+   ],
+   "aliases": [
+    "Dream Pop Rock"
+   ]
+  },
+  "Britpop": {
+   "parents": [
+    "Alternative Rock"
+   ],
+   "aliases": []
+  },
+  "Post-Grunge": {
+   "parents": [
+    "Alternative Rock"
+   ],
+   "aliases": []
+  },
+  "Noise Rock": {
+   "parents": [
+    "Alternative Rock"
+   ],
+   "aliases": []
+  },
+  "Math Rock": {
+   "parents": [
+    "Alternative Rock"
+   ],
+   "aliases": []
+  },
+  "Post-Rock": {
+   "parents": [
+    "Alternative Rock"
+   ],
+   "aliases": [
+    "Post Rock"
+   ]
+  },
+  "Emo": {
+   "parents": [
+    "Alternative Rock"
+   ],
+   "aliases": [
+    "Emocore"
+   ]
+  },
+  "Slowcore": {
+   "parents": [
+    "Alternative Rock"
+   ],
+   "aliases": []
+  },
+  "Jangle Pop": {
+   "parents": [
+    "Alternative Rock",
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "College Rock": {
+   "parents": [
+    "Alternative Rock"
+   ],
+   "aliases": []
+  },
+  "Indie Rock": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": [
+    "Indie",
+    "Indie Alternative"
+   ]
+  },
+  "Lo-Fi": {
+   "parents": [
+    "Indie Rock"
+   ],
+   "aliases": [
+    "Lofi",
+    "Lo-Fi Indie"
+   ]
+  },
+  "Garage Rock Revival": {
+   "parents": [
+    "Indie Rock"
+   ],
+   "aliases": []
+  },
+  "Indie Folk": {
+   "parents": [
+    "Indie Rock",
+    "Folk"
+   ],
+   "aliases": []
+  },
+  "Chamber Pop": {
+   "parents": [
+    "Indie Rock",
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Hard Rock": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": []
+  },
+  "Glam Rock": {
+   "parents": [
+    "Hard Rock"
+   ],
+   "aliases": [
+    "Glam"
+   ]
+  },
+  "Arena Rock": {
+   "parents": [
+    "Hard Rock"
+   ],
+   "aliases": []
+  },
+  "Heartland Rock": {
+   "parents": [
+    "Hard Rock"
+   ],
+   "aliases": []
+  },
+  "Southern Rock": {
+   "parents": [
+    "Hard Rock"
+   ],
+   "aliases": []
+  },
+  "Blues Rock": {
+   "parents": [
+    "Hard Rock",
+    "Blues"
+   ],
+   "aliases": []
+  },
+  "Classic Rock": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": []
+  },
+  "Progressive Rock": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": [
+    "Prog Rock",
+    "Prog",
+    "Art Rock"
+   ]
+  },
+  "Krautrock": {
+   "parents": [
+    "Progressive Rock"
+   ],
+   "aliases": [
+    "Kosmische"
+   ]
+  },
+  "Symphonic Rock": {
+   "parents": [
+    "Progressive Rock"
+   ],
+   "aliases": []
+  },
+  "Psychedelic Rock": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": [
+    "Psychedelia",
+    "Psych Rock",
+    "Acid Rock"
+   ]
+  },
+  "Neo-Psychedelia": {
+   "parents": [
+    "Psychedelic Rock"
+   ],
+   "aliases": [
+    "Neo Psychedelia"
+   ]
+  },
+  "Space Rock": {
+   "parents": [
+    "Psychedelic Rock"
+   ],
+   "aliases": []
+  },
+  "Stoner Rock": {
+   "parents": [
+    "Psychedelic Rock",
+    "Metal"
+   ],
+   "aliases": []
+  },
+  "Folk Rock": {
+   "parents": [
+    "Rock",
+    "Folk"
+   ],
+   "aliases": []
+  },
+  "Country Rock": {
+   "parents": [
+    "Rock",
+    "Country"
+   ],
+   "aliases": []
+  },
+  "Pop Rock": {
+   "parents": [
+    "Rock",
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Soft Rock": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": []
+  },
+  "Garage Rock": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": [
+    "Garage"
+   ]
+  },
+  "Surf Rock": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": [
+    "Surf"
+   ]
+  },
+  "Rockabilly": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": []
+  },
+  "Punk Rock": {
+   "parents": [
+    "Rock",
+    "Punk"
+   ],
+   "aliases": []
+  },
+  "New Wave": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": []
+  },
+  "Post-Punk": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": [
+    "Post Punk"
+   ]
+  },
+  "Gothic Rock": {
+   "parents": [
+    "Post-Punk"
+   ],
+   "aliases": [
+    "Goth Rock",
+    "Goth",
+    "Gothic"
+   ]
+  },
+  "Darkwave": {
+   "parents": [
+    "Post-Punk"
+   ],
+   "aliases": [
+    "Dark Wave"
+   ]
+  },
+  "No Wave": {
+   "parents": [
+    "Post-Punk"
+   ],
+   "aliases": []
+  },
+  "Funk Rock": {
+   "parents": [
+    "Rock",
+    "Funk"
+   ],
+   "aliases": [
+    "Funk Metal"
+   ]
+  },
+  "Rap Rock": {
+   "parents": [
+    "Rock",
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "Industrial Rock": {
+   "parents": [
+    "Rock",
+    "Industrial"
+   ],
+   "aliases": []
+  },
+  "Rock Opera": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": []
+  },
+  "Instrumental Rock": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": []
+  },
+  "Experimental Rock": {
+   "parents": [
+    "Rock"
+   ],
+   "aliases": []
+  },
+  "Metal": {
+   "parents": [],
+   "aliases": [
+    "Heavy Metal"
+   ]
+  },
+  "Thrash Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": [
+    "Thrash"
+   ]
+  },
+  "Death Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": [
+    "Death"
+   ]
+  },
+  "Melodic Death Metal": {
+   "parents": [
+    "Death Metal"
+   ],
+   "aliases": []
+  },
+  "Technical Death Metal": {
+   "parents": [
+    "Death Metal"
+   ],
+   "aliases": []
+  },
+  "Black Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": []
+  },
+  "Doom Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": [
+    "Doom"
+   ]
+  },
+  "Sludge Metal": {
+   "parents": [
+    "Doom Metal"
+   ],
+   "aliases": [
+    "Sludge"
+   ]
+  },
+  "Power Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": []
+  },
+  "Progressive Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": [
+    "Prog Metal"
+   ]
+  },
+  "Nu Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": [
+    "Nu-Metal"
+   ]
+  },
+  "Metalcore": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": []
+  },
+  "Deathcore": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": []
+  },
+  "Groove Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": []
+  },
+  "Folk Metal": {
+   "parents": [
+    "Metal",
+    "Folk"
+   ],
+   "aliases": []
+  },
+  "Gothic Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": []
+  },
+  "Symphonic Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": []
+  },
+  "Industrial Metal": {
+   "parents": [
+    "Metal",
+    "Industrial"
+   ],
+   "aliases": []
+  },
+  "Speed Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": []
+  },
+  "Hair Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": [
+    "Glam Metal"
+   ]
+  },
+  "Post-Metal": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": []
+  },
+  "Grindcore": {
+   "parents": [
+    "Metal"
+   ],
+   "aliases": []
+  },
+  "Punk": {
+   "parents": [],
+   "aliases": [
+    "Punk Rock",
+    "Punk-Rock"
+   ]
+  },
+  "Hardcore Punk": {
+   "parents": [
+    "Punk"
+   ],
+   "aliases": [
+    "Hardcore"
+   ]
+  },
+  "Pop Punk": {
+   "parents": [
+    "Punk",
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Skate Punk": {
+   "parents": [
+    "Punk"
+   ],
+   "aliases": []
+  },
+  "Ska Punk": {
+   "parents": [
+    "Punk",
+    "Ska"
+   ],
+   "aliases": []
+  },
+  "Folk Punk": {
+   "parents": [
+    "Punk",
+    "Folk"
+   ],
+   "aliases": []
+  },
+  "Post-Hardcore": {
+   "parents": [
+    "Punk"
+   ],
+   "aliases": []
+  },
+  "Crust Punk": {
+   "parents": [
+    "Punk"
+   ],
+   "aliases": []
+  },
+  "Oi!": {
+   "parents": [
+    "Punk"
+   ],
+   "aliases": []
+  },
+  "Anarcho-Punk": {
+   "parents": [
+    "Punk"
+   ],
+   "aliases": []
+  },
+  "Street Punk": {
+   "parents": [
+    "Punk"
+   ],
+   "aliases": []
+  },
+  "Queercore": {
+   "parents": [
+    "Punk"
+   ],
+   "aliases": []
+  },
+  "Pop": {
+   "parents": [],
+   "aliases": [
+    "Pop Music"
+   ]
+  },
+  "Synth-Pop": {
+   "parents": [
+    "Pop",
+    "New Wave",
+    "Electronic"
+   ],
+   "aliases": [
+    "Synthpop",
+    "Synth Pop"
+   ]
+  },
+  "Dream Pop": {
+   "parents": [
+    "Pop",
+    "Alternative Rock"
+   ],
+   "aliases": []
+  },
+  "Indie Pop": {
+   "parents": [
+    "Pop",
+    "Indie Rock"
+   ],
+   "aliases": []
+  },
+  "Electropop": {
+   "parents": [
+    "Pop",
+    "Electronic"
+   ],
+   "aliases": [
+    "Electro Pop"
+   ]
+  },
+  "Dance-Pop": {
+   "parents": [
+    "Pop",
+    "Dance"
+   ],
+   "aliases": [
+    "Dance Pop"
+   ]
+  },
+  "Teen Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Power Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Art Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Baroque Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Sunshine Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Bubblegum Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": [
+    "Bubblegum"
+   ]
+  },
+  "Europop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": [
+    "Euro Pop"
+   ]
+  },
+  "K-Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": [
+    "Kpop"
+   ]
+  },
+  "J-Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": [
+    "Jpop"
+   ]
+  },
+  "Latin Pop": {
+   "parents": [
+    "Pop",
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Hyperpop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Noise Pop": {
+   "parents": [
+    "Pop",
+    "Alternative Rock"
+   ],
+   "aliases": []
+  },
+  "Sophisti-Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Pop Soul": {
+   "parents": [
+    "Pop",
+    "Soul"
+   ],
+   "aliases": []
+  },
+  "Adult Contemporary": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": [
+    "Easy Listening"
+   ]
+  },
+  "Vocal Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Schlager": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Chanson": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "City Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Bedroom Pop": {
+   "parents": [
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Singer-Songwriter": {
+   "parents": [
+    "Pop",
+    "Folk"
+   ],
+   "aliases": [
+    "Singer Songwriter",
+    "Singer/Songwriter"
+   ]
+  },
+  "Electronic": {
+   "parents": [],
+   "aliases": [
+    "Electronica",
+    "Electro"
+   ]
+  },
+  "House": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "House Music"
+   ]
+  },
+  "Deep House": {
+   "parents": [
+    "House"
+   ],
+   "aliases": []
+  },
+  "Tech House": {
+   "parents": [
+    "House"
+   ],
+   "aliases": []
+  },
+  "Progressive House": {
+   "parents": [
+    "House"
+   ],
+   "aliases": []
+  },
+  "Acid House": {
+   "parents": [
+    "House"
+   ],
+   "aliases": []
+  },
+  "Chicago House": {
+   "parents": [
+    "House"
+   ],
+   "aliases": []
+  },
+  "Electro House": {
+   "parents": [
+    "House"
+   ],
+   "aliases": []
+  },
+  "French House": {
+   "parents": [
+    "House"
+   ],
+   "aliases": []
+  },
+  "Future House": {
+   "parents": [
+    "House"
+   ],
+   "aliases": []
+  },
+  "Tropical House": {
+   "parents": [
+    "House"
+   ],
+   "aliases": []
+  },
+  "Techno": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Minimal Techno": {
+   "parents": [
+    "Techno"
+   ],
+   "aliases": []
+  },
+  "Detroit Techno": {
+   "parents": [
+    "Techno"
+   ],
+   "aliases": []
+  },
+  "Acid Techno": {
+   "parents": [
+    "Techno"
+   ],
+   "aliases": []
+  },
+  "Hard Techno": {
+   "parents": [
+    "Techno"
+   ],
+   "aliases": []
+  },
+  "Trance": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Psytrance": {
+   "parents": [
+    "Trance"
+   ],
+   "aliases": [
+    "Psychedelic Trance",
+    "Goa Trance"
+   ]
+  },
+  "Progressive Trance": {
+   "parents": [
+    "Trance"
+   ],
+   "aliases": []
+  },
+  "Uplifting Trance": {
+   "parents": [
+    "Trance"
+   ],
+   "aliases": []
+  },
+  "Drum and Bass": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "Drum & Bass",
+    "DnB",
+    "D&B",
+    "Jungle"
+   ]
+  },
+  "Liquid Drum and Bass": {
+   "parents": [
+    "Drum and Bass"
+   ],
+   "aliases": [
+    "Liquid DnB"
+   ]
+  },
+  "Neurofunk": {
+   "parents": [
+    "Drum and Bass"
+   ],
+   "aliases": []
+  },
+  "Dubstep": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Brostep": {
+   "parents": [
+    "Dubstep"
+   ],
+   "aliases": []
+  },
+  "Riddim": {
+   "parents": [
+    "Dubstep"
+   ],
+   "aliases": []
+  },
+  "UK Garage": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "Garage House",
+    "2-Step",
+    "Speed Garage"
+   ]
+  },
+  "Grime": {
+   "parents": [
+    "Electronic",
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "Breakbeat": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "Breaks"
+   ]
+  },
+  "Big Beat": {
+   "parents": [
+    "Breakbeat"
+   ],
+   "aliases": []
+  },
+  "IDM": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "Intelligent Dance Music"
+   ]
+  },
+  "Glitch": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Electro": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "Electro Funk"
+   ]
+  },
+  "Downtempo": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Trip Hop": {
+   "parents": [
+    "Downtempo"
+   ],
+   "aliases": [
+    "Trip-Hop",
+    "Bristol Sound"
+   ]
+  },
+  "Chillout": {
+   "parents": [
+    "Downtempo"
+   ],
+   "aliases": [
+    "Chill Out",
+    "Chill"
+   ]
+  },
+  "Lounge": {
+   "parents": [
+    "Downtempo"
+   ],
+   "aliases": []
+  },
+  "Synthwave": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "Retrowave",
+    "Outrun"
+   ]
+  },
+  "Vaporwave": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Chiptune": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "8-Bit",
+    "Bitpop"
+   ]
+  },
+  "Hardstyle": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Hardcore Techno": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "Gabber"
+   ]
+  },
+  "Happy Hardcore": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Industrial": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "Industrial Music"
+   ]
+  },
+  "EBM": {
+   "parents": [
+    "Industrial"
+   ],
+   "aliases": [
+    "Electronic Body Music"
+   ]
+  },
+  "Aggrotech": {
+   "parents": [
+    "Industrial"
+   ],
+   "aliases": []
+  },
+  "Futurepop": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Italo Disco": {
+   "parents": [
+    "Electronic",
+    "Disco"
+   ],
+   "aliases": []
+  },
+  "Eurodance": {
+   "parents": [
+    "Electronic",
+    "Dance"
+   ],
+   "aliases": [
+    "Euro Dance"
+   ]
+  },
+  "Dance": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "Dance Music",
+    "Club"
+   ]
+  },
+  "Electroclash": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Footwork": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "Juke"
+   ]
+  },
+  "Bass Music": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Future Bass": {
+   "parents": [
+    "Bass Music"
+   ],
+   "aliases": []
+  },
+  "Trap EDM": {
+   "parents": [
+    "Bass Music"
+   ],
+   "aliases": []
+  },
+  "Moombahton": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Dub Techno": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Electroacoustic": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Experimental Electronic": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Hi-NRG": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": [
+    "Hi NRG"
+   ]
+  },
+  "Nu-Disco": {
+   "parents": [
+    "Electronic",
+    "Disco"
+   ],
+   "aliases": [
+    "Nu Disco"
+   ]
+  },
+  "Complextro": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Wonky": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Leftfield": {
+   "parents": [
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Ambient": {
+   "parents": [],
+   "aliases": [
+    "Ambient Music",
+    "Drone"
+   ]
+  },
+  "Dark Ambient": {
+   "parents": [
+    "Ambient"
+   ],
+   "aliases": []
+  },
+  "Space Ambient": {
+   "parents": [
+    "Ambient"
+   ],
+   "aliases": []
+  },
+  "New Age": {
+   "parents": [
+    "Ambient"
+   ],
+   "aliases": []
+  },
+  "Drone": {
+   "parents": [
+    "Ambient"
+   ],
+   "aliases": []
+  },
+  "Dungeon Synth": {
+   "parents": [
+    "Ambient"
+   ],
+   "aliases": []
+  },
+  "Soundscape": {
+   "parents": [
+    "Ambient"
+   ],
+   "aliases": []
+  },
+  "Hip Hop": {
+   "parents": [],
+   "aliases": [
+    "Hip-Hop",
+    "Hiphop",
+    "Rap",
+    "Hip Hop/Rap"
+   ]
+  },
+  "Trap": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "Trap Rap"
+   ]
+  },
+  "Gangsta Rap": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "Gangsta"
+   ]
+  },
+  "Conscious Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "Conscious Rap",
+    "Political Hip Hop"
+   ]
+  },
+  "Alternative Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "Alt Hip Hop",
+    "Alternative Rap"
+   ]
+  },
+  "Abstract Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "Boom Bap": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "East Coast Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "East Coast Rap"
+   ]
+  },
+  "West Coast Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "West Coast Rap",
+    "G-Funk"
+   ]
+  },
+  "Southern Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "Dirty South",
+    "Crunk"
+   ]
+  },
+  "Underground Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "Underground Rap"
+   ]
+  },
+  "Instrumental Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "Hip Hop Instrumental"
+   ]
+  },
+  "Cloud Rap": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "Drill": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "Emo Rap": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "Horrorcore": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "Hardcore Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "Jazz Rap": {
+   "parents": [
+    "Hip Hop",
+    "Jazz"
+   ],
+   "aliases": [
+    "Jazz Hop"
+   ]
+  },
+  "Lo-Fi Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "Lofi Hip Hop",
+    "Chillhop"
+   ]
+  },
+  "Latin Hip Hop": {
+   "parents": [
+    "Hip Hop",
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Old School Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "Old School Rap"
+   ]
+  },
+  "Turntablism": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "UK Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "French Hip Hop": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": [
+    "French Rap"
+   ]
+  },
+  "Mumble Rap": {
+   "parents": [
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "Pop Rap": {
+   "parents": [
+    "Hip Hop",
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "R&B": {
+   "parents": [],
+   "aliases": [
+    "RnB",
+    "R and B",
+    "Rhythm and Blues",
+    "Rhythm & Blues",
+    "Contemporary R&B"
+   ]
+  },
+  "Neo Soul": {
+   "parents": [
+    "R&B"
+   ],
+   "aliases": [
+    "Neo-Soul"
+   ]
+  },
+  "Alternative R&B": {
+   "parents": [
+    "R&B"
+   ],
+   "aliases": [
+    "Alt R&B",
+    "PBR&B"
+   ]
+  },
+  "New Jack Swing": {
+   "parents": [
+    "R&B"
+   ],
+   "aliases": []
+  },
+  "Quiet Storm": {
+   "parents": [
+    "R&B"
+   ],
+   "aliases": []
+  },
+  "Urban Contemporary": {
+   "parents": [
+    "R&B"
+   ],
+   "aliases": [
+    "Urban"
+   ]
+  },
+  "Soul": {
+   "parents": [],
+   "aliases": [
+    "Soul Music"
+   ]
+  },
+  "Northern Soul": {
+   "parents": [
+    "Soul"
+   ],
+   "aliases": []
+  },
+  "Southern Soul": {
+   "parents": [
+    "Soul"
+   ],
+   "aliases": []
+  },
+  "Motown": {
+   "parents": [
+    "Soul"
+   ],
+   "aliases": []
+  },
+  "Psychedelic Soul": {
+   "parents": [
+    "Soul"
+   ],
+   "aliases": []
+  },
+  "Blue-Eyed Soul": {
+   "parents": [
+    "Soul"
+   ],
+   "aliases": []
+  },
+  "Deep Soul": {
+   "parents": [
+    "Soul"
+   ],
+   "aliases": []
+  },
+  "Funk Soul": {
+   "parents": [
+    "Soul"
+   ],
+   "aliases": []
+  },
+  "Gospel Soul": {
+   "parents": [
+    "Soul"
+   ],
+   "aliases": []
+  },
+  "Funk": {
+   "parents": [],
+   "aliases": [
+    "Funk Music"
+   ]
+  },
+  "P-Funk": {
+   "parents": [
+    "Funk"
+   ],
+   "aliases": [
+    "Parliament-Funkadelic"
+   ]
+  },
+  "Funk Carioca": {
+   "parents": [
+    "Funk"
+   ],
+   "aliases": []
+  },
+  "Go-Go": {
+   "parents": [
+    "Funk"
+   ],
+   "aliases": []
+  },
+  "Afrofunk": {
+   "parents": [
+    "Funk"
+   ],
+   "aliases": [
+    "Afro-Funk"
+   ]
+  },
+  "Disco": {
+   "parents": [],
+   "aliases": [
+    "Disco Music"
+   ]
+  },
+  "Gospel": {
+   "parents": [],
+   "aliases": [
+    "Gospel Music",
+    "Christian",
+    "Contemporary Christian",
+    "Christian Rock",
+    "Worship",
+    "CCM"
+   ]
+  },
+  "Southern Gospel": {
+   "parents": [
+    "Gospel"
+   ],
+   "aliases": []
+  },
+  "Contemporary Gospel": {
+   "parents": [
+    "Gospel"
+   ],
+   "aliases": []
+  },
+  "Jazz": {
+   "parents": [],
+   "aliases": [
+    "Jazz Music"
+   ]
+  },
+  "Bebop": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": [
+    "Bop"
+   ]
+  },
+  "Cool Jazz": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Hard Bop": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Modal Jazz": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Free Jazz": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Avant-Garde Jazz": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": [
+    "Avant Garde Jazz"
+   ]
+  },
+  "Jazz Fusion": {
+   "parents": [
+    "Jazz",
+    "Rock"
+   ],
+   "aliases": [
+    "Fusion",
+    "Jazz-Rock",
+    "Jazz Rock"
+   ]
+  },
+  "Smooth Jazz": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Acid Jazz": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Swing": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": [
+    "Big Band",
+    "Swing Jazz"
+   ]
+  },
+  "Dixieland": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": [
+    "Trad Jazz",
+    "Traditional Jazz"
+   ]
+  },
+  "Latin Jazz": {
+   "parents": [
+    "Jazz",
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Vocal Jazz": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": [
+    "Jazz Vocals"
+   ]
+  },
+  "Soul Jazz": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Nu Jazz": {
+   "parents": [
+    "Jazz",
+    "Electronic"
+   ],
+   "aliases": [
+    "Future Jazz"
+   ]
+  },
+  "Gypsy Jazz": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": [
+    "Jazz Manouche"
+   ]
+  },
+  "Ragtime": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Post-Bop": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Spiritual Jazz": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Contemporary Jazz": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Jazz Funk": {
+   "parents": [
+    "Jazz",
+    "Funk"
+   ],
+   "aliases": []
+  },
+  "Jazz Blues": {
+   "parents": [
+    "Jazz",
+    "Blues"
+   ],
+   "aliases": []
+  },
+  "Bossa Nova": {
+   "parents": [
+    "Jazz",
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Cabaret": {
+   "parents": [
+    "Jazz"
+   ],
+   "aliases": []
+  },
+  "Blues": {
+   "parents": [],
+   "aliases": [
+    "Blues Music"
+   ]
+  },
+  "Delta Blues": {
+   "parents": [
+    "Blues"
+   ],
+   "aliases": []
+  },
+  "Chicago Blues": {
+   "parents": [
+    "Blues"
+   ],
+   "aliases": []
+  },
+  "Electric Blues": {
+   "parents": [
+    "Blues"
+   ],
+   "aliases": []
+  },
+  "Country Blues": {
+   "parents": [
+    "Blues"
+   ],
+   "aliases": [
+    "Acoustic Blues"
+   ]
+  },
+  "Texas Blues": {
+   "parents": [
+    "Blues"
+   ],
+   "aliases": []
+  },
+  "Piano Blues": {
+   "parents": [
+    "Blues"
+   ],
+   "aliases": [
+    "Boogie-Woogie",
+    "Boogie Woogie"
+   ]
+  },
+  "Jump Blues": {
+   "parents": [
+    "Blues"
+   ],
+   "aliases": []
+  },
+  "British Blues": {
+   "parents": [
+    "Blues"
+   ],
+   "aliases": []
+  },
+  "Soul Blues": {
+   "parents": [
+    "Blues"
+   ],
+   "aliases": []
+  },
+  "Country": {
+   "parents": [],
+   "aliases": [
+    "Country Music",
+    "Country & Western",
+    "Country and Western"
+   ]
+  },
+  "Alt-Country": {
+   "parents": [
+    "Country"
+   ],
+   "aliases": [
+    "Alt Country",
+    "Alternative Country",
+    "Americana",
+    "Roots Rock"
+   ]
+  },
+  "Bluegrass": {
+   "parents": [
+    "Country"
+   ],
+   "aliases": []
+  },
+  "Outlaw Country": {
+   "parents": [
+    "Country"
+   ],
+   "aliases": []
+  },
+  "Honky Tonk": {
+   "parents": [
+    "Country"
+   ],
+   "aliases": []
+  },
+  "Country Pop": {
+   "parents": [
+    "Country",
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Contemporary Country": {
+   "parents": [
+    "Country"
+   ],
+   "aliases": [
+    "Modern Country",
+    "Nashville Sound"
+   ]
+  },
+  "Western Swing": {
+   "parents": [
+    "Country"
+   ],
+   "aliases": []
+  },
+  "Red Dirt": {
+   "parents": [
+    "Country"
+   ],
+   "aliases": []
+  },
+  "Cowpunk": {
+   "parents": [
+    "Country",
+    "Punk"
+   ],
+   "aliases": []
+  },
+  "Neotraditional Country": {
+   "parents": [
+    "Country"
+   ],
+   "aliases": []
+  },
+  "Bro-Country": {
+   "parents": [
+    "Country"
+   ],
+   "aliases": []
+  },
+  "Country Folk": {
+   "parents": [
+    "Country",
+    "Folk"
+   ],
+   "aliases": []
+  },
+  "Folk": {
+   "parents": [],
+   "aliases": [
+    "Folk Music",
+    "Traditional Folk",
+    "Contemporary Folk"
+   ]
+  },
+  "Folk Pop": {
+   "parents": [
+    "Folk",
+    "Pop"
+   ],
+   "aliases": []
+  },
+  "Freak Folk": {
+   "parents": [
+    "Folk"
+   ],
+   "aliases": [
+    "Psych Folk",
+    "Psychedelic Folk",
+    "Weird Folk"
+   ]
+  },
+  "Neofolk": {
+   "parents": [
+    "Folk"
+   ],
+   "aliases": [
+    "Apocalyptic Folk"
+   ]
+  },
+  "Celtic": {
+   "parents": [
+    "Folk"
+   ],
+   "aliases": [
+    "Celtic Folk",
+    "Irish Folk",
+    "Irish"
+   ]
+  },
+  "Anti-Folk": {
+   "parents": [
+    "Folk"
+   ],
+   "aliases": []
+  },
+  "Acoustic": {
+   "parents": [
+    "Folk"
+   ],
+   "aliases": [
+    "Unplugged"
+   ]
+  },
+  "Protest Song": {
+   "parents": [
+    "Folk"
+   ],
+   "aliases": []
+  },
+  "Folktronica": {
+   "parents": [
+    "Folk",
+    "Electronic"
+   ],
+   "aliases": []
+  },
+  "Appalachian Folk": {
+   "parents": [
+    "Folk"
+   ],
+   "aliases": [
+    "Old-Time",
+    "Old Time"
+   ]
+  },
+  "Nordic Folk": {
+   "parents": [
+    "Folk"
+   ],
+   "aliases": [
+    "Scandinavian Folk"
+   ]
+  },
+  "Sea Shanty": {
+   "parents": [
+    "Folk"
+   ],
+   "aliases": [
+    "Shanty"
+   ]
+  },
+  "Classical": {
+   "parents": [],
+   "aliases": [
+    "Classical Music",
+    "Art Music"
+   ]
+  },
+  "Baroque": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": []
+  },
+  "Romantic": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": []
+  },
+  "Contemporary Classical": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": [
+    "Modern Classical",
+    "20th Century Classical"
+   ]
+  },
+  "Minimalism": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": [
+    "Minimalist"
+   ]
+  },
+  "Opera": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": []
+  },
+  "Orchestral": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": [
+    "Orchestra",
+    "Symphony",
+    "Symphonic"
+   ]
+  },
+  "Chamber Music": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": [
+    "Chamber"
+   ]
+  },
+  "Choral": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": [
+    "Choir"
+   ]
+  },
+  "Piano": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": [
+    "Solo Piano"
+   ]
+  },
+  "Renaissance": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": []
+  },
+  "Medieval": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": []
+  },
+  "Neoclassical": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": [
+    "Neo-Classical",
+    "Neoclassical Darkwave"
+   ]
+  },
+  "Early Music": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": []
+  },
+  "Concerto": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": []
+  },
+  "Impressionism": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": []
+  },
+  "String Quartet": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": []
+  },
+  "Gregorian Chant": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": [
+    "Chant",
+    "Sacred"
+   ]
+  },
+  "Crossover Classical": {
+   "parents": [
+    "Classical"
+   ],
+   "aliases": []
+  },
+  "Soundtrack": {
+   "parents": [],
+   "aliases": [
+    "Score",
+    "OST",
+    "Film Score",
+    "Movie Soundtrack",
+    "Film Music",
+    "Original Score",
+    "Video Game Music",
+    "Game Soundtrack",
+    "Anime"
+   ]
+  },
+  "Musical": {
+   "parents": [
+    "Soundtrack"
+   ],
+   "aliases": [
+    "Musicals",
+    "Show Tunes",
+    "Broadway",
+    "Stage & Screen"
+   ]
+  },
+  "Cinematic": {
+   "parents": [
+    "Soundtrack"
+   ],
+   "aliases": []
+  },
+  "Reggae": {
+   "parents": [],
+   "aliases": []
+  },
+  "Roots Reggae": {
+   "parents": [
+    "Reggae"
+   ],
+   "aliases": []
+  },
+  "Dub": {
+   "parents": [
+    "Reggae"
+   ],
+   "aliases": []
+  },
+  "Dancehall": {
+   "parents": [
+    "Reggae"
+   ],
+   "aliases": [
+    "Ragga"
+   ]
+  },
+  "Ska": {
+   "parents": [
+    "Reggae"
+   ],
+   "aliases": []
+  },
+  "Two-Tone": {
+   "parents": [
+    "Ska"
+   ],
+   "aliases": [
+    "2 Tone",
+    "2-Tone"
+   ]
+  },
+  "Rocksteady": {
+   "parents": [
+    "Ska"
+   ],
+   "aliases": []
+  },
+  "Third Wave Ska": {
+   "parents": [
+    "Ska"
+   ],
+   "aliases": []
+  },
+  "Lovers Rock": {
+   "parents": [
+    "Reggae"
+   ],
+   "aliases": []
+  },
+  "Reggaeton": {
+   "parents": [
+    "Reggae",
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Reggae Fusion": {
+   "parents": [
+    "Reggae"
+   ],
+   "aliases": []
+  },
+  "Soca": {
+   "parents": [
+    "Reggae"
+   ],
+   "aliases": [
+    "Calypso"
+   ]
+  },
+  "Dub Poetry": {
+   "parents": [
+    "Reggae"
+   ],
+   "aliases": []
+  },
+  "Ragga Jungle": {
+   "parents": [
+    "Reggae"
+   ],
+   "aliases": []
+  },
+  "Latin": {
+   "parents": [],
+   "aliases": [
+    "Latin Music",
+    "Latino",
+    "Latin American",
+    "World Latin"
+   ]
+  },
+  "Salsa": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Bachata": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Merengue": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Cumbia": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Tango": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": [
+    "Nuevo Tango"
+   ]
+  },
+  "Mariachi": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": [
+    "Ranchera"
+   ]
+  },
+  "Bolero": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Samba": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": [
+    "Pagode"
+   ]
+  },
+  "MPB": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": [
+    "Musica Popular Brasileira",
+    "Brazilian"
+   ]
+  },
+  "Tropicalia": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": [
+    "Tropicália"
+   ]
+  },
+  "Flamenco": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Latin Rock": {
+   "parents": [
+    "Latin",
+    "Rock"
+   ],
+   "aliases": []
+  },
+  "Tejano": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": [
+    "Tex-Mex"
+   ]
+  },
+  "Norteño": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": [
+    "Norteno",
+    "Banda",
+    "Regional Mexican"
+   ]
+  },
+  "Latin Trap": {
+   "parents": [
+    "Latin",
+    "Hip Hop"
+   ],
+   "aliases": []
+  },
+  "Son Cubano": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": [
+    "Son",
+    "Cuban"
+   ]
+  },
+  "Mambo": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Cha-Cha-Cha": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Forró": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": [
+    "Forro"
+   ]
+  },
+  "Vallenato": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "Nueva Canción": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": [
+    "Nueva Cancion"
+   ]
+  },
+  "Rock en Español": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": [
+    "Rock en Espanol",
+    "Latin Alternative"
+   ]
+  },
+  "Bachatón": {
+   "parents": [
+    "Latin"
+   ],
+   "aliases": []
+  },
+  "World": {
+   "parents": [],
+   "aliases": [
+    "World Music",
+    "Worldbeat",
+    "Ethnic",
+    "International",
+    "Global"
+   ]
+  },
+  "Afrobeat": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Afrobeats",
+    "Afro-Pop",
+    "Afropop",
+    "Highlife",
+    "Afro Beat"
+   ]
+  },
+  "African": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "African Music",
+    "Mbalax",
+    "Soukous",
+    "Juju"
+   ]
+  },
+  "Raï": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Rai"
+   ]
+  },
+  "Gnawa": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Fado": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Klezmer": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Bhangra": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Bollywood": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Filmi",
+    "Indian"
+   ]
+  },
+  "Hindustani": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Indian Classical",
+    "Carnatic",
+    "Raga"
+   ]
+  },
+  "Qawwali": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Gamelan": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Celtic Punk": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "K-Indie": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Arabic": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Arab",
+    "Middle Eastern",
+    "Arabesque",
+    "Turkish",
+    "Turkish Folk"
+   ]
+  },
+  "Balkan": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Balkan Brass",
+    "Turbo-Folk"
+   ]
+  },
+  "Polka": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Oompah"
+   ]
+  },
+  "Zouk": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Kompa"
+   ]
+  },
+  "Enka": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Mongolian Throat Singing": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Andean": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Andean Folk",
+    "Latin Folk"
+   ]
+  },
+  "Hawaiian": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Slack-Key"
+   ]
+  },
+  "Polynesian": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Pacific"
+   ]
+  },
+  "Cape Verdean": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Morna"
+   ]
+  },
+  "Tuareg Blues": {
+   "parents": [
+    "World",
+    "Blues"
+   ],
+   "aliases": [
+    "Desert Blues"
+   ]
+  },
+  "Rebetiko": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Chinese Traditional": {
+   "parents": [
+    "World"
+   ],
+   "aliases": [
+    "Cantopop",
+    "Mandopop"
+   ]
+  },
+  "Gospel Choir": {
+   "parents": [
+    "World",
+    "Gospel"
+   ],
+   "aliases": []
+  },
+  "Iberian Folk": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Yiddish": {
+   "parents": [
+    "World"
+   ],
+   "aliases": []
+  },
+  "Experimental": {
+   "parents": [],
+   "aliases": [
+    "Avant-Garde",
+    "Avantgarde",
+    "Avant Garde"
+   ]
+  },
+  "Noise": {
+   "parents": [
+    "Experimental"
+   ],
+   "aliases": [
+    "Harsh Noise",
+    "Power Electronics"
+   ]
+  },
+  "Musique Concrète": {
+   "parents": [
+    "Experimental"
+   ],
+   "aliases": [
+    "Musique Concrete",
+    "Concrete"
+   ]
+  },
+  "Free Improvisation": {
+   "parents": [
+    "Experimental"
+   ],
+   "aliases": [
+    "Improvised Music"
+   ]
+  },
+  "Sound Art": {
+   "parents": [
+    "Experimental"
+   ],
+   "aliases": []
+  },
+  "Tape Music": {
+   "parents": [
+    "Experimental"
+   ],
+   "aliases": []
+  },
+  "Lowercase": {
+   "parents": [
+    "Experimental"
+   ],
+   "aliases": []
+  },
+  "Sound Collage": {
+   "parents": [
+    "Experimental"
+   ],
+   "aliases": [
+    "Plunderphonics"
+   ]
+  },
+  "Spoken Word": {
+   "parents": [],
+   "aliases": [
+    "Spoken",
+    "Audiobook",
+    "Poetry",
+    "Comedy",
+    "Stand-Up",
+    "Podcast",
+    "Speech"
+   ]
+  },
+  "Children's Music": {
+   "parents": [],
+   "aliases": [
+    "Kids",
+    "Children",
+    "Childrens",
+    "Nursery Rhymes",
+    "Lullaby"
+   ]
+  },
+  "Holiday": {
+   "parents": [],
+   "aliases": [
+    "Christmas",
+    "Christmas Music",
+    "Seasonal",
+    "Xmas",
+    "Halloween"
+   ]
+  },
+  "Easy Listening Vocal": {
+   "parents": [],
+   "aliases": [
+    "Vocal",
+    "Standards",
+    "Traditional Pop",
+    "American Songbook",
+    "Crooner",
+    "Vocal Standards"
+   ]
+  },
+  "Exotica": {
+   "parents": [],
+   "aliases": [
+    "Space Age Pop",
+    "Tiki",
+    "Library Music",
+    "Lounge Exotica"
+   ]
+  },
+  "Oldies": {
+   "parents": [],
+   "aliases": [
+    "Doo-Wop",
+    "Doo Wop",
+    "50s",
+    "Rock Oldies"
+   ]
+  }
+ }
+}

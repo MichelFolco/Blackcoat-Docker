@@ -1,4 +1,99 @@
-﻿## 1.5.13
+﻿## 1.9.2
+- For you: album captions show the year.
+- Tag editor: metadata fields use one column on desktop, as on mobile.
+
+## 1.9.1
+- For you: shelves fade from their colour on the left to black on the right; Tint strength sets the colour.
+
+## 1.9.0
+- Discover: redesigned results with three top picks and a ranked list, link strength, tappable library artists, and shorter instructions.
+
+## 1.8.4
+- For you: Because You Love starts with the seed song (press Pick again to update a saved pick).
+
+## 1.8.3
+- For you: Because You Love shows the song in small text, Sounds Like no longer repeats itself, DJ Set cards show the name only (recipe on hover).
+
+## 1.8.2
+- For you: shelves have a bevelled, raised look.
+
+## 1.8.1
+- For you: Customize has a Tint strength slider (0 to 25%, default 13) for the shelf colour bands.
+
+## 1.8.0
+- For you: each shelf has its own colour band and a one-row header; extra actions and the description moved into a ⋯ menu.
+- Covers are no longer tinted, shared captions show once, wide screens list tracks in two columns.
+
+## 1.7.8
+- For you: DJ Set cards name the actual genre or artist, which stays until you refresh the shelf.
+
+## 1.7.7
+- For you: picks stay until you refresh them; a first visit opens it; unplayable DJ sets are hidden, with hints on unlocking shelves.
+- Desktop titles no longer repeat the header; Discover and Download explain themselves; sources are named Similar listeners and Similar sound.
+
+## 1.7.6
+- Album card controls and actions moved to one module shared by Albums and For you.
+
+## 1.7.5
+- Desktop: opening a settings panel or other overlay no longer scrolls the page to the top.
+
+## 1.7.4
+- For you: restored the coloured source label above shelf titles; the refresh frequency stays removed.
+
+## 1.7.3
+- For you: removed the source and refresh line above each shelf title.
+
+## 1.7.2
+- For you Customize: fixed custom titles, subtitles and shelf settings losing edits made after the first autosave.
+
+## 1.7.1
+- For you: every card shelf (albums, artists, mixes) and DJ Sets shows all items; only track lists keep Show all/less.
+
+## 1.7.0
+- For you: desktop wheel snaps shelf by shelf, scroll position is kept, album shelves show all albums with Albums-tab card controls.
+- Discover: the filter block no longer stays pinned while scrolling.
+
+## 1.6.11
+- For you (tablet/desktop): scroll restore now waits for late shelves to fill in; it stops when you scroll.
+- Player add-to-playlist menus hide playlists ending in _instant or _automatic.
+
+## 1.6.10
+- For you (desktop): returning to the page restores its scroll position.
+- Add to playlist menu: lists only regular Navidrome playlists confirmed by the server (new `static` flag on /api/playlists); never smart or local ones.
+
+## 1.6.9
+- Text Search: Ideas button with 20 random queries from the Mood Mixes generator. In both tabs Ideas shows the list, Ideas again refreshes it, and a search no longer discards it.
+
+## 1.6.8
+- Instant Playlist: new Ideas button clears the list and shows 20 random prompts (app/promptgen, 350 templates; artist prompts use your library). Picking one fills the box for editing.
+
+## 1.6.7
+- For you (phone): coming back to the page returns to the shelf you left.
+
+## 1.6.6
+- For you (phone): one shelf per screen between the header and the player, swipe up/down to snap; card shelves are a sideways carousel; shelf dots on the right edge.
+- For you (phone): compact header, no subtitle, Customize is a glyph on the title line.
+
+## 1.6.5
+- For you: Backlog has the "Play only tracks never played (0 plays)" setting too (matters with "Most tracks were not played"). Recently Added already has it as "Exclude already played tracks".
+
+## 1.6.4
+- For you: ♥ Hearted Albums has a new setting, "Play only tracks never played (0 plays)": cards and Play/Shuffle queue only 0-play tracks, albums with none left are hidden.
+
+## 1.6.3
+- For you: Mood Mixes queries are now 2 to 4 words (feel, genre, instrument, sometimes a voice), e.g. "energetic rock guitar"; new Query source setting: Blackcoat word banks, AudioMuse suggested queries (/api/clap/top_queries) or Both.
+
+## 1.6.2
+- For you: DJ stations became DJ Sets: up to 5 sets per shelf, each a base, a twist and a ratio; own set builder; editor in Customize with prefab sets, delete and restore.
+
+## 1.6.1
+- For you: Instant mixes became Mood Mixes: random queries from word banks and your own genres, no time-of-day weighting, query shown on the card, arc mixes (calm, build, peak), each mix can be saved as an _instant playlist.
+
+## 1.6.0
+- For you: two categories (Algorithm, Collection), renamed shelves, removed Continue, Unheard Tracks, Deep Cuts and Discover; Global favorite definition with live count; Items up to 50 with a 5-item preview and totals; Play/Shuffle set the queue's shuffle.
+- For you: Sounds Like (random seed, minimum tracks, tolerant name matching, 8 seeds); Unexpected Neighbors (seed option, genre taxonomy).
+
+## 1.5.13
 - For you: the shelf settings glyph sits in the top-right corner of each shelf header instead of on a line of its own.
 
 ## 1.5.12

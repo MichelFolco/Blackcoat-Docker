@@ -801,6 +801,12 @@ body:not(.player-visible) .queue-tray .q-panel--player{ display:none; }
 
 .page-subtitle{ color: var(--text-dim); font-size: var(--fs-md); margin-top:2px; }
 
+/* Desktop: the app header already names the section, so the page title is kept for screen readers only. */
+@media (min-width: 701px){
+  .page--captioned .page-head{ padding-block: var(--space-3); }
+  .page--captioned .page-title{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+}
+
 .page-actions{ display:flex; align-items:center; gap: var(--space-2); flex-wrap:wrap; }
 
 .page-toolbar{
@@ -1333,16 +1339,16 @@ body:not(.player-visible) .queue-tray .q-panel--player{ display:none; }
 
 /* Album / artist cards: the small action buttons beside the play button. The artist screen's album cards have two trays (identify,
    library | queue, play next); the Albums and Artists tabs have one, on the right (add to queue, play next). */
-:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card-tray{ position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:0 6px; pointer-events:none; opacity:0; transition: opacity var(--dur-fast) ease; }
-:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card-tray-side{ display:flex; flex-direction:column; gap:4px; }
-:is(#albumGrid, #artistGrid) .album-card-tray-side:only-child{ margin-left:auto; }
-:is(#albumGrid, #artistGrid) .album-card-tray{ padding-top:30px; }          /* centred a little lower, clear of the heart under the stars */
-:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card-act{ width:26px; height:26px; padding:0; pointer-events:none; background:linear-gradient(180deg, rgba(255,238,210,0.05), rgba(0,0,0,0.10)), #26211b !important; }
-:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card-act svg{ width:15px; height:15px; }
-:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card:hover .album-card-tray,
-:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card[data-revealed="true"] .album-card-tray{ opacity:1; }
-:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card:hover .album-card-act,
-:is(.detail-album-cards, #albumGrid, #artistGrid) .album-card[data-revealed="true"] .album-card-act{ pointer-events:auto; }
+:is(.detail-album-cards, #albumGrid, #artistGrid, .fy-row) .album-card-tray{ position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:0 6px; pointer-events:none; opacity:0; transition: opacity var(--dur-fast) ease; }
+:is(.detail-album-cards, #albumGrid, #artistGrid, .fy-row) .album-card-tray-side{ display:flex; flex-direction:column; gap:4px; }
+:is(#albumGrid, #artistGrid, .fy-row) .album-card-tray-side:only-child{ margin-left:auto; }
+:is(#albumGrid, #artistGrid, .fy-row) .album-card-tray{ padding-top:30px; }          /* centred a little lower, clear of the heart under the stars */
+:is(.detail-album-cards, #albumGrid, #artistGrid, .fy-row) .album-card-act{ width:26px; height:26px; padding:0; pointer-events:none; background:linear-gradient(180deg, rgba(255,238,210,0.05), rgba(0,0,0,0.10)), #26211b !important; }
+:is(.detail-album-cards, #albumGrid, #artistGrid, .fy-row) .album-card-act svg{ width:15px; height:15px; }
+:is(.detail-album-cards, #albumGrid, #artistGrid, .fy-row) .album-card:hover .album-card-tray,
+:is(.detail-album-cards, #albumGrid, #artistGrid, .fy-row) .album-card[data-revealed="true"] .album-card-tray{ opacity:1; }
+:is(.detail-album-cards, #albumGrid, #artistGrid, .fy-row) .album-card:hover .album-card-act,
+:is(.detail-album-cards, #albumGrid, #artistGrid, .fy-row) .album-card[data-revealed="true"] .album-card-act{ pointer-events:auto; }
 
 /* Phone drawer gear (Mode 3 switch), first in the top-right cluster, left of the play count. A plain button: the glyph is the
    only content (no shared icon-button chrome, no text). */

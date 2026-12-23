@@ -350,5 +350,10 @@ requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.
 // An optional section (Playlist Generator) appears once the server has answered.
 window.GM.capabilities?.ready.then(() => { if (currentViewName) updateNavActive(currentViewName); });
 
+// A browser's first visit (no section in the address, none remembered) opens For you.
+try {
+  if (!location.hash && localStorage.getItem(SECTIONS_KEY) === null) history.replaceState(null, "", "#foryou");
+} catch (_) { /* storage unavailable: the genre manager */ }
+
 // Boot into whatever the URL says, defaulting to the genre manager.
 showView(currentHashView(), { recordHistory: false });

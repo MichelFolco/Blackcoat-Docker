@@ -10,16 +10,9 @@
 // unified view-state store on mount and written back on every change. Page
 // number is deliberately never persisted — it always starts at 1.
 import { createFilterField, cardSizeMenuHTML, bindCardSize, applyCardSize, clampCardSize } from "./_shared.js";
+import { albumCardControlsHTML, albumCardAction } from "./_album_card.js";
 
 const { escapeHtml, api, ui } = window.GM;
-const {
-  favoriteButtonHTML,
-  ratingHTML,
-  ratingSummaryHTML,
-  playPauseButtonHTML,
-  setFavoriteState,
-  setRatingState,
-} = window.GM.controls;
 
 let root = null;
 let renderToken = 0;
@@ -275,11 +268,7 @@ function renderCard(a) {
         <button type="button" class="album-card-select" aria-label="Select album" aria-pressed="false">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
         </button>
-        ${ratingHTML({ rating, extraClass: "album-card-rating" })}
-        ${favoriteButtonHTML({ starred, extraClass: "album-card-fav" })}
-        ${ratingSummaryHTML({ rating, extraClass: "album-card-rating-summary" })}
-        ${playPauseButtonHTML({ extraClass: "album-card-play" })}
-        ${cardTrayHTML()}
+        ${albumCardControlsHTML({ rating, starred })}
       </div>
 
       <div class="album-card-info">
@@ -291,10 +280,6 @@ function renderCard(a) {
       </div>
     </div>`;
 }
-
-// Add to queue / play next: the small buttons to the right of the play button (the same tray as the album cards on the artist
-// screen). Revealed with the card's other controls; one request, never a dialog.
-const cardTrayHTML = () => `<div class="album-card-tray"><div class="album-card-tray-side">${window.GM.controls.queueButtonHTML("add")}${window.GM.controls.queueButtonHTML("next")}</div></div>`;
 
 /* ------------------------------------------------------------- behavior */
 
@@ -335,79 +320,7 @@ async function onGridClick(ev) {
     return;
   }
 
-  // Add to queue / play next (no dialogs): the album's tracks, in disc/track order.
-  const actBtn = ev.target.closest(".album-card-act");
-  if (actBtn && card.contains(actBtn)) {
-    const add = actBtn.dataset.act === "add";
-    try {
-      await api.post("/api/queue/play-albums", { albums: [{ album: card.dataset.album, artist: card.dataset.artist }], mode: add ? "add" : "next", source: "album" });
-    } catch (err) {
-      ui.toast((err && err.message) || (add ? "Couldn't add the album to the queue." : "Couldn't queue the album."), { kind: "error" });
-    }
-    return;
-  }
-
-  // Play — clear the queue, load the whole album in disc/track order and start it. One backend call
-  // makes the first track current and queues the rest; the player then starts that track locally.
-  const playBtn = ev.target.closest('.album-card-play');
-  if (playBtn && card.contains(playBtn)) {
-    if (playBtn.disabled) return;
-    playBtn.disabled = true;
-    try {
-      const res = await api.post("/api/queue/play-album", {
-        album: card.dataset.album,
-        artist: card.dataset.artist,
-        source: "album",
-      });
-      if (res.started_track) window.GM.player.startTrack(res.started_track);
-    } catch (err) {
-      console.warn("Could not play album:", err);
-      ui.toast("Couldn't play that album.", { kind: "error" });
-    } finally {
-      playBtn.disabled = false;
-    }
-    return;
-  }
-
-  // Favorite — glyph visibility is CSS-driven; JS only flips state.
-  const favBtn = ev.target.closest(".p-favorite");
-  if (favBtn && card.contains(favBtn)) {
-    if (!albumId) { ui.toast("This album has no Navidrome id yet — reload the library.", { kind: "error" }); return; }
-    const starred = favBtn.getAttribute("aria-pressed") !== "true";
-    setFavoriteState(favBtn, starred);
-    favBtn.disabled = true;
-    try {
-      const res = await api.post(`/api/albums/${encodeURIComponent(albumId)}/favorite`, { starred });
-      if (!res.ok) throw new Error(res.error || "favorite failed");
-    } catch (err) {
-      setFavoriteState(favBtn, !starred); // roll back
-      console.warn("Could not update favorite:", albumId, err);
-      // Say why: Navidrome refused (an album id that changed after a rescan, a timeout while it is busy, bad credentials ...).
-      ui.toast(`Couldn't update the favourite: ${(err && err.message) || "unknown error"}`, { kind: "error" });
-    } finally {
-      favBtn.disabled = false;
-    }
-    return;
-  }
-
-  // Rating — same toggle-off-if-same-star rule player.js uses.
-  const starBtn = ev.target.closest('.p-rating button[data-rating]');
-  if (starBtn) {
-    if (!albumId) { ui.toast("This album has no Navidrome id yet — reload the library.", { kind: "error" }); return; }
-    const host = starBtn.closest(".p-rating");
-    const clicked = Number(starBtn.dataset.rating);
-    const current = Number(host.dataset.rating) || 0;
-    const next = current === clicked ? 0 : clicked;
-    setRatingState(host, next);
-    try {
-      const res = await api.post(`/api/albums/${encodeURIComponent(albumId)}/rating`, { rating: next });
-      if (!res.ok) throw new Error(res.error || "rating failed");
-    } catch (err) {
-      setRatingState(host, current); // roll back
-      console.warn("Could not update rating:", albumId, err);
-      ui.toast(`Couldn't update the rating: ${(err && err.message) || "unknown error"}`, { kind: "error" });
-    }
-  }
+  albumCardAction(ev, card, { album: card.dataset.album, artist: card.dataset.artist, albumId });
 }
 
 /* Touch only: a tap anywhere outside a card (toolbar, nav, elsewhere on the

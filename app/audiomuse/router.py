@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 from .. import navidrome_reader
 from ..config import load_config
+from .. import promptgen
 from . import client, service
 
 router = APIRouter()
@@ -46,6 +47,40 @@ def _library_tracks(fetch) -> dict:
     by_id = {t["id"]: t for t in navidrome_reader.get_tracks_by_ids(load_config(), ids)} if ids else {}
     tracks = [by_id[i] for i in ids if i in by_id]
     return {"tracks": tracks, "missing": len(ids) - len(tracks)}
+
+
+_GENRES_TTL = 600.0
+_genre_memo: dict = {"at": 0.0, "genres": []}
+
+
+def _query_genres() -> List[str]:
+    """The library's genres that are fit to be a word in a text-search query (the Mood Mixes shelf's list), kept ten minutes."""
+    import time
+    if time.monotonic() - _genre_memo["at"] > _GENRES_TTL or not _genre_memo["genres"]:
+        from ..foryou import moods
+        from ..foryou.library import Library
+        lib = Library(navidrome_reader.get_all_tracks(load_config()))
+        _genre_memo.update(at=time.monotonic(), genres=[g.lower() for g in moods.qualifying_genres(lib.genre_stats())])
+    return _genre_memo["genres"]
+
+
+@router.get("/api/audiomuse/prompts")
+def prompts(kind: Literal["instant", "text"] = "instant", count: int = Query(20, ge=1, le=50)) -> dict:
+    """Random ideas for the Instant Playlist box (kind=instant: prompts; artist prompts use artists from the library) or the Text Search
+    box (kind=text: queries from the generator behind the Mood Mixes shelf)."""
+    _require_audiomuse()
+    if kind == "text":
+        from ..foryou import moods
+        genres, rng, out = _query_genres(), random.Random(), []
+        for _ in range(count * 10):
+            spec = moods.single(rng, genres)
+            if spec and spec["query"] not in out:
+                out.append(spec["query"])
+            if len(out) >= count:
+                break
+        return {"prompts": out}
+    artists = [r["artist"] for r in navidrome_reader.get_artist_rows(load_config()) if r.get("artist")]
+    return {"prompts": promptgen.random_prompts(count, artists)}
 
 
 @router.post("/api/audiomuse/fingerprint")

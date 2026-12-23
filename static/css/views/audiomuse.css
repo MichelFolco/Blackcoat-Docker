@@ -21,3 +21,14 @@
 
 /* Twice the size, drawn with a transform so the button keeps its own. */
 .am-go-glyph{ display:inline-block; transform:scale(2); }
+
+/* Instant Playlist: random prompt ideas */
+.am-ideas{ padding: 0 var(--page-pad); display:flex; flex-direction:column; gap: var(--space-3); }
+.am-ideas-head{ display:flex; flex-direction:column; gap:2px; }
+.am-ideas-hint{ color: var(--text-muted); font-size: var(--fs-sm); }
+.am-ideas-list{ display:flex; flex-direction:column; gap: var(--space-2); }
+.am-idea{ width:100%; text-align:left; padding: var(--space-2) var(--space-3); border:1px solid var(--line); border-left:3px solid var(--line); border-radius: var(--radius-md);
+  background: var(--panel); color: var(--text); font: inherit; line-height:1.35; cursor:pointer; transition: border-color var(--dur-fast), background var(--dur-fast); }
+.am-idea:hover{ border-left-color: var(--amber); background: var(--panel-2); }
+.am-idea:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+.am-idea.is-picked{ border-color: var(--amber); background: var(--amber-glow-soft); }

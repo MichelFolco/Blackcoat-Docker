@@ -74,6 +74,13 @@ def text_search(query: str, count: int) -> list:
     return _ids(data.get("results") if isinstance(data, dict) else None)
 
 
+def top_queries() -> list:
+    """AudioMuse's suggested text-search queries (about 50 short ones it keeps for the library). [] while it has none ready or CLAP is off."""
+    data = _request("/api/clap/top_queries", timeout=15)
+    rows = data.get("queries") if isinstance(data, dict) and data.get("ready") else None
+    return [" ".join(q.split()) for q in rows if isinstance(q, str) and q.strip()] if isinstance(rows, list) else []
+
+
 def song_path(start_id: str, end_id: str, count: int) -> list:
     """Ids of a gradual route from one track to another, in playing order."""
     query = urllib.parse.urlencode({"start_song_id": start_id, "end_song_id": end_id, "max_steps": count})

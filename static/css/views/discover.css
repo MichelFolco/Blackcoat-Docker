@@ -1,32 +1,49 @@
-/* Explore > Discover: artists you do not own, as album-style cards. */
+/* Explore > Discover: artists you do not own, as three top picks and a ranked list. */
 .discover-preset{ max-width:200px; background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 8px; }
 .discover-row{ display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-3) var(--space-5); padding: var(--space-2) var(--page-pad) var(--space-3); }
 .discover-menu{ display:flex; flex-direction:column; align-items:stretch; gap: var(--space-3); }
 .discover-menu .discover-preset{ max-width:none; }
-.discover-source{ display:inline-flex; gap:4px; }
-.discover-source [aria-pressed="true"]{ color: var(--amber); border-color: var(--amber); }
+.discover-source{ display:inline-flex; gap:2px; padding:3px; border:1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.discover-source [aria-pressed="true"]{ color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, transparent); border-color: var(--amber); }
+.discover-source [aria-pressed="true"][data-source="audiomuse"]{ color: var(--teal); background: color-mix(in srgb, var(--teal) 16%, transparent); border-color: var(--teal); }
 .discover-source [disabled]{ opacity:.4; cursor:not-allowed; }
 .discover-deep{ display:inline-flex; align-items:center; gap:8px; color:var(--text-muted); font-size:13px; white-space:nowrap; }
 .discover-deep[hidden]{ display:none; }
-.discover-deep input{ width:64px; accent-color: var(--amber); }
-.discover-why{ display:block; width:100%; padding:0; border:0; background:none; text-align:left; font-family:inherit; cursor:pointer; }
+.discover-deep em{ font-style:normal; font-size: var(--fs-sm); }
+.discover-deep input{ width:80px; accent-color: var(--amber); }
 .discover-tip{ position:fixed; z-index: calc(var(--z-player) + 1); max-width:260px; max-height:50vh; overflow:auto; padding: var(--space-3); background: var(--panel-2); color: var(--text); border:1px solid var(--line); border-radius: var(--radius); box-shadow: var(--elev-2); font-size:13px; }
 .discover-progress{ display:block; width:100%; height:3px; margin-bottom: var(--space-3); accent-color: var(--amber); }
 .discover-progress[hidden]{ display:none; }
-.discover-card .album-card-artist{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.discover-actions{ display:flex; gap:6px; margin-top:8px; }
-.discover-actions .ui-btn{ flex:1; padding:4px 6px; font-size:12px; text-align:center; text-decoration:none; }
-.discover-card .album-card-art[data-act="open"], .discover-card .album-card-title[data-act="open"]{ cursor:pointer; }
-.discover-card .album-card-title[data-act="open"]:hover{ color: var(--amber); }
-.discover-block{
-  position:absolute; top:8px; right:8px; width:30px; height:30px; display:grid; place-items:center; padding:0;
-  border:1px solid rgba(255,238,210,0.18); border-radius:50%; cursor:pointer;
-  background: rgba(10,8,6,0.72); color: var(--text); backdrop-filter: blur(4px);
-  opacity:0; transition: opacity .15s, color .15s, border-color .15s;
-}
-.discover-card:hover .discover-block, .discover-card:focus-within .discover-block, .discover-block:focus-visible{ opacity:1; }
+/* Results. --dc is the source's colour: amber for listeners, teal for sound. */
+.discover-results{ --dc: var(--amber); max-width:1200px; margin-inline:auto; }
+.discover-results[data-source="audiomuse"]{ --dc: var(--teal); }
+.discover-head{ display:flex; align-items:baseline; gap: var(--space-3); margin: var(--space-3) 0; font-family: var(--font-display); font-size:24px; color: var(--dc); }
+.discover-head span{ font-family: var(--font-ui); font-size: var(--fs-sm); font-weight:400; color: var(--text-muted); }
+.discover-spot{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-4); margin-bottom: var(--space-5); }
+.discover-list{ display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px),1fr)); gap: var(--space-3); }
+.discover-card{ position:relative; display:flex; gap: var(--space-3); min-width:0; padding: var(--space-3); border:1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.discover-spot .discover-card{ flex-direction:column; border-top:3px solid var(--dc); background: linear-gradient(180deg, color-mix(in srgb, var(--dc) 13%, var(--panel)), var(--panel)); }
+.discover-pic{ position:relative; flex:0 0 96px; align-self:flex-start; }
+.discover-spot .discover-pic{ flex:none; width:100%; }
+.discover-art{ position:relative; display:grid; place-items:center; width:100%; aspect-ratio:1; padding:0; overflow:hidden; border:0; border-radius:6px; background: var(--panel-2); cursor:pointer; }
+.discover-art span{ font-family: var(--font-display); font-size:42px; color: var(--dc); }   /* initial: shows when there is no picture */
+.discover-art img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.discover-rank{ position:absolute; left:0; bottom:0; min-width:26px; padding:2px 6px; border-radius:0 6px 0 6px; background: var(--bg); color: var(--dc); font-family: var(--font-display); font-size:16px; text-align:center; pointer-events:none; }
+.discover-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
+.discover-name{ padding:0; border:0; background:none; color: var(--text); font-family: var(--font-ui); font-size: var(--fs-lg); font-weight:600; text-align:left; overflow-wrap:anywhere; cursor:pointer; }
+button.discover-name:hover{ color: var(--dc); }
+.discover-list .discover-name{ padding-right:34px; }
+.discover-facts{ display:flex; flex-wrap:wrap; gap:2px var(--space-3); font-size: var(--fs-sm); color: var(--text-muted); }
+.discover-meter{ height:3px; border-radius:2px; background: var(--line); }
+.discover-meter i{ display:block; height:100%; border-radius:2px; background: var(--dc); }
+.discover-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.discover-chip{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background: var(--bg); color: var(--text); font: inherit; font-size: var(--fs-sm); cursor:pointer; }
+.discover-chip:hover{ border-color: var(--dc); color: var(--dc); }
+.discover-art:focus-visible, .discover-name:focus-visible, .discover-chip:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+.discover-card.is-hidden{ align-items:center; justify-content:space-between; }
+.discover-block{ position:absolute; top: var(--space-3); right: var(--space-3); width:30px; height:30px; display:grid; place-items:center; padding:0; border:1px solid var(--line); border-radius:50%; background: rgba(10,8,6,0.72); color: var(--text-dim); cursor:pointer; }
+.discover-spot .discover-block{ top:20px; right:20px; color: var(--text); }
 .discover-block:hover{ color: var(--red); border-color: var(--red); }
-@media (hover: none){ .discover-block{ opacity:.85; } }   /* touch: no hover, so the glyph stays visible */
 
 /* Ribbon: the pills on their own row, then "Based on ..." at the left and Clear at the right of one line. */
 .discover-tools .pill-ribbon{ flex-wrap:wrap; row-gap:2px; }
@@ -40,8 +57,21 @@
 @media (min-width: 701px){ .discover-tools .view-btn{ display:none; } }
 @media (max-width: 700px){
   .discover-row{ display:none; }
+  .discover-spot{ grid-template-columns:1fr; gap: var(--space-3); }
+  .discover-spot .discover-card{ flex-direction:row; border-top-width:1px; border-left:3px solid var(--dc); }
+  .discover-spot .discover-pic{ width:112px; flex:0 0 112px; }
+  .discover-spot .discover-name{ padding-right:34px; }
+  .discover-spot .discover-block{ top: var(--space-3); right: var(--space-3); }
+  .discover-pic{ flex-basis:80px; }
 }
 
 /* Instructions shown until the first search: the Download tab's numbered steps, a little wider for the longer text. */
 .discover-intro{ max-width:40rem; }
-.discover-intro[hidden], .discover-grid[hidden]{ display:none; }
+.discover-intro{ margin-inline:auto; }
+.discover-intro[hidden], .discover-results[hidden]{ display:none; }
+.discover-intro b.is-lb{ color: var(--amber); }
+.discover-intro b.is-am{ color: var(--teal); }
+.discover-engine{ margin-left:6px; font-size: var(--fs-xs); opacity:.65; }
+
+/* The filter block is tall: it scrolls with the page instead of pinning. */
+.discover-tools.discover-tools{ position:relative; top:auto; }

@@ -1,49 +1,51 @@
 /* Explore > For you. Shelves of cards, track rows and tiles; the Customize drawer. Buttons, page header and drawer are the shared ones.
-   Colour: every shelf takes the accent of its category (data-cat on the section): Start amber, Mood pink, Rediscovery teal, Sonic green,
-   Bridge violet. --fy-a is the colour, --fy-rgb the same colour as a triplet for translucent tints. Mixes and stations rotate through four. */
-.fy-page{ display:flex; flex-direction:column; gap: var(--space-8); padding-bottom: var(--space-5); }
-.fy-shelf, .fy-cust-row, .fy-store-cat{ --fy-a: var(--amber); --fy-rgb: 232,163,61; }
-.fy-shelf[data-cat="Mood"], .fy-cust-row[data-cat="Mood"], .fy-store-cat[data-cat="Mood"]{ --fy-a: var(--pink); --fy-rgb: 232,138,166; }
-.fy-shelf[data-cat="Rediscovery"], .fy-cust-row[data-cat="Rediscovery"], .fy-store-cat[data-cat="Rediscovery"]{ --fy-a: var(--teal); --fy-rgb: 95,168,160; }
-.fy-shelf[data-cat="Sonic"], .fy-cust-row[data-cat="Sonic"], .fy-store-cat[data-cat="Sonic"]{ --fy-a: var(--green); --fy-rgb: 111,174,90; }
-.fy-shelf[data-cat="Bridge"], .fy-cust-row[data-cat="Bridge"], .fy-store-cat[data-cat="Bridge"]{ --fy-a: #a393e6; --fy-rgb: 163,147,230; }
+   Colour: each shelf type has its own accent (data-type) and sits on a band tinted with it. --fy-a is the colour, --fy-rgb the same
+   colour as a triplet for translucent tints. Mixes and stations rotate through four. */
+.fy-view{ background:#0e0d0b; }
+.fy-page{ display:flex; flex-direction:column; gap: var(--space-6); padding-bottom: var(--space-5); }
+.fy-shelf, .fy-cust-row, .fy-dot{ --fy-a:#b79cff; --fy-rgb:183,156,255; }
+[data-type="mood_mixes"]{ --fy-a:#ff8fc0; --fy-rgb:255,143,192; }
+[data-type="recently_added"]{ --fy-a:#4fd1c0; --fy-rgb:79,209,192; }
+[data-type="forgotten_gems"]{ --fy-a:#d9b38c; --fy-rgb:217,179,140; }
+[data-type="hearted_albums"], [data-type="because_you_love"]{ --fy-a:#ff8a70; --fy-rgb:255,138,112; }
+[data-type="backlog"], [data-type="automatic_playlists"]{ --fy-a:#6cb8ff; --fy-rgb:108,184,255; }
+[data-type="sonic_fingerprint"]{ --fy-a:#a6d46a; --fy-rgb:166,212,106; }
+[data-type="sounds_like_artist"]{ --fy-a:#f2c14e; --fy-rgb:242,193,78; }
+.fy-shelf[data-tpl="stations"] .fy-tile:nth-child(4n+1), .fy-card--mix:nth-child(4n+1){ --fy-a:#6fae5a; --fy-rgb:111,174,90; }
 .fy-shelf[data-tpl="stations"] .fy-tile:nth-child(4n+2), .fy-card--mix:nth-child(4n+2){ --fy-a: var(--teal); --fy-rgb: 95,168,160; }
 .fy-shelf[data-tpl="stations"] .fy-tile:nth-child(4n+3), .fy-card--mix:nth-child(4n+3){ --fy-a: var(--pink); --fy-rgb: 232,138,166; }
 .fy-shelf[data-tpl="stations"] .fy-tile:nth-child(4n+4), .fy-card--mix:nth-child(4n+4){ --fy-a: #a393e6; --fy-rgb: 163,147,230; }
 
-.fy-shelf{ position:relative; isolation:isolate; min-width:0; }
-.fy-shelf::before{ content:""; position:absolute; z-index:-1; pointer-events:none; inset: -18px calc(var(--page-pad) * -1) auto; height:150px;
-  background: radial-gradient(70% 100% at 0% 0%, rgba(var(--fy-rgb), .10), transparent); }
+.fy-shelf{ --fy-pad:20px; position:relative; min-width:0; padding: var(--space-4) var(--fy-pad) var(--space-3); border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, rgba(255,255,255,.035), transparent 40%, rgba(0,0,0,.10)), linear-gradient(90deg, color-mix(in srgb, var(--fy-a) calc(var(--fy-tint, 13%) * 2), var(--bg)), #000);
+  /* Bevel: lit top and left edges, shaded bottom and right, a solid lip and a cast shadow. */
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.14), inset 2px 0 0 rgba(255,255,255,.07), inset 0 -3px 0 rgba(0,0,0,.42), inset -2px 0 0 rgba(0,0,0,.30),
+    0 4px 0 color-mix(in srgb, var(--fy-a) 12%, #000), 0 12px 22px rgba(0,0,0,.55); }
 .fy-shelf[aria-busy="true"] .fy-row, .fy-shelf[aria-busy="true"] .fy-tracks{ opacity:.5; transition: opacity var(--dur-fast); }
 .fy-note{ display:flex; align-items:center; gap: var(--space-3); flex-wrap:wrap; padding: var(--space-3) var(--space-4); border:1px solid var(--line); border-left:3px solid var(--fy-a); border-radius: var(--radius-lg); background: var(--panel); color: var(--text-muted); font-size: var(--fs-sm); }
 .fy-note--error{ color: var(--text); border-color: var(--red-pale-border); border-left-color: var(--red); background: var(--red-pale); }
 
-/* Shelf header: category eyebrow, display-type title, readable subtitle, a rule with an accent tab, and the controls in one well */
-.fy-shelf-head{ position:relative; display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap: var(--space-2) var(--space-4);
-  padding-bottom: var(--space-3); margin-bottom: var(--space-4); border-bottom:1px solid var(--line); }
-.fy-shelf-head::after{ content:""; position:absolute; left:0; bottom:-1px; width:64px; height:2px; background: var(--fy-a); box-shadow: 0 0 12px rgba(var(--fy-rgb), .6); }
-.fy-shelf-titles{ flex: 1 1 240px; min-width:0; padding-right:36px; }   /* keeps the text clear of the settings glyph */
-.fy-shelf-eyebrow{ display:flex; align-items:center; gap: var(--space-2); margin-bottom:2px; color: var(--fy-a); font-family: var(--font-mono); font-size: var(--fs-xs); font-weight:500; letter-spacing:.12em; text-transform:uppercase; }
-.fy-shelf-dot{ flex:none; width:7px; height:7px; border-radius:50%; background: var(--fy-a); box-shadow: 0 0 8px rgba(var(--fy-rgb), .8); }
-.fy-shelf-when{ color: var(--text-dim); letter-spacing:.06em; }
-.fy-shelf-when::before{ content:"·"; margin-right: var(--space-2); }
-.fy-shelf-title{ margin:0; color: var(--text); font-family: var(--font-display); font-weight:700; font-size:28px; line-height:1.1; letter-spacing:.015em; overflow-wrap:anywhere; }
-.fy-shelf-sub{ margin-top:3px; color: var(--text-muted); font-size: var(--fs-md); line-height:1.35; }
-.fy-shelf-actions{ display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap: var(--space-1); flex:0 1 auto; max-width:100%; padding:3px;
-  background: var(--panel); border:1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 1px 0 rgba(255,238,210,.05) inset; }
-.fy-shelf-actions:empty{ display:none; }
-/* Top-right corner of the header, out of the flow: it no longer takes a row of its own when the header stacks or wraps. */
-.fy-shelf-cfg{ position:absolute; top:0; right:0; opacity:.35; transition: opacity var(--dur-fast) ease; }
-.fy-shelf-cfg:hover, .fy-shelf-cfg:focus-visible, .fy-shelf:hover .fy-shelf-cfg{ opacity:.7; }
-.fy-shelf-cfg:hover, .fy-shelf-cfg:focus-visible{ opacity:1; }
-.fy-shelf-actions .play-actions{ gap: var(--space-1); }
+/* Shelf header: title and count on the left, Play, Pick again and the menu on the right */
+.fy-shelf-head{ display:flex; align-items:center; justify-content:space-between; gap: var(--space-3); margin-bottom: var(--space-2); }
+.fy-shelf-titles{ display:flex; align-items:baseline; flex-wrap:wrap; gap: 2px var(--space-3); min-width:0; }
+.fy-shelf-title{ margin:0; color: var(--fy-a); font-family: var(--font-display); font-weight:700; font-size:28px; line-height:1.1; letter-spacing:.015em; overflow-wrap:anywhere; }
+.fy-shelf-seed{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color: var(--text); font-size: var(--fs-lg); font-weight:600; }
+.fy-shelf-count{ color: var(--text-muted); font-size: var(--fs-sm); }
+.fy-more{ display:flex; justify-content:flex-start; margin-top: var(--space-2); }
+.fy-shelf-actions{ display:flex; align-items:center; gap: var(--space-2); flex:none; }
+.fy-shelf-actions .play-actions-play{ background: var(--fy-a) !important; color:#14110e !important; border:0 !important; box-shadow:none !important; }
+.fy-shelf-more{ font-size:18px; line-height:1; }
+.fy-menu{ position:fixed; z-index: var(--z-drawer); width:240px; display:flex; flex-direction:column; padding:4px; background: var(--panel-2); border:1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 12px 30px rgba(0,0,0,.55); }
+.fy-menu-about{ padding: var(--space-2) var(--space-3); color: var(--text-muted); font-size: var(--fs-sm); line-height:1.4; border-bottom:1px solid var(--line); margin-bottom:4px; }
+.fy-menu-item{ min-height:36px; padding:0 var(--space-3); text-align:left; background:none; border:0; border-radius: var(--radius-md); color: var(--text); font: inherit; cursor:pointer; }
+.fy-menu-item:hover, .fy-menu-item:focus-visible{ background: rgba(255,238,210,.09); }
 
 /* Card rows bleed to the page edges, so the first and last card keep the page gutter, nothing is cut off at the frame, and hover lift,
    shadows and focus rings have room inside the scroller. */
-.fy-row, .fy-skel{ margin-inline: calc(var(--page-pad) * -1); padding: 10px var(--page-pad) 18px; scroll-padding-inline: var(--page-pad); }
+.fy-row, .fy-skel{ margin-inline: calc(var(--fy-pad) * -1); padding: 8px var(--fy-pad) 10px; scroll-padding-inline: var(--fy-pad); }
 .fy-row{ display:flex; gap: var(--space-4); overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color: var(--line) transparent;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--page-pad), #000 calc(100% - var(--page-pad)), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 var(--page-pad), #000 calc(100% - var(--page-pad)), transparent); }
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fy-pad), #000 calc(100% - var(--fy-pad)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fy-pad), #000 calc(100% - var(--fy-pad)), transparent); }
 
 /* Cards: albums, artists (round), mixes (tinted) */
 .fy-card{ flex: 0 0 168px; min-width:0; scroll-snap-align:start; cursor:pointer; }
@@ -52,26 +54,33 @@
   background: linear-gradient(145deg, rgba(var(--fy-rgb), .30), var(--panel-2) 72%); box-shadow: 0 4px 14px rgba(0,0,0,.35);
   transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur-fast); }
 .fy-card-art img{ position:relative; width:100%; height:100%; object-fit:cover; display:block; }
-.fy-card-art::after{ content:""; position:absolute; inset:auto 0 0 0; height:42%; pointer-events:none; background: linear-gradient(0deg, rgba(var(--fy-rgb), .30), transparent); }
-.fy-card--mix .fy-card-art::after{ inset:0; height:auto; background: linear-gradient(155deg, rgba(var(--fy-rgb), .62), rgba(var(--fy-rgb), .10) 75%); }
+.fy-card--mix .fy-card-art::after{ content:""; position:absolute; inset:0; pointer-events:none; background: linear-gradient(155deg, rgba(var(--fy-rgb), .38), transparent 70%); }
 .fy-card--artist .fy-card-art{ border-radius:50%; }
 .fy-card-art.is-empty::before, .fy-track-art.is-empty::before{ content:"♪"; position:absolute; inset:0; display:grid; place-items:center; color: var(--fy-a); font-size:2rem; }
 .fy-card:hover .fy-card-art, .fy-card:focus-within .fy-card-art{ border-color: rgba(var(--fy-rgb), .85);
   box-shadow: 0 12px 26px rgba(0,0,0,.5), 0 0 0 1px rgba(var(--fy-rgb), .35), 0 0 24px rgba(var(--fy-rgb), .20); }
 @media (prefers-reduced-motion: no-preference){ .fy-card:hover .fy-card-art, .fy-card:focus-within .fy-card-art{ transform: translateY(-3px); } }
-.fy-card:focus-visible, .fy-track:focus-visible, .fy-resume:focus-visible{ outline:2px solid var(--fy-a); outline-offset:2px; }
+.fy-card:focus-visible, .fy-track:focus-visible{ outline:2px solid var(--fy-a); outline-offset:2px; }
 .fy-card:focus-visible .fy-card-art{ border-color: rgba(var(--fy-rgb), .85); }
+.fy-card-save{ position:absolute; top:6px; right:6px; z-index:1; display:grid; place-items:center; width:30px; height:30px; padding:0; border-radius:50%; cursor:pointer;
+  color: var(--text); background: rgba(12,10,8,.62); border:1px solid rgba(var(--fy-rgb), .55); opacity:.85; transition: opacity var(--dur-fast), background var(--dur-fast); }
+.fy-card-save:hover, .fy-card-save:focus-visible{ opacity:1; background: rgba(var(--fy-rgb), .55); }
+.fy-card-save svg{ width:16px; height:16px; }
+.fy-card--mix .fy-card-reason{ -webkit-line-clamp:3; }
 .fy-card-info{ padding-top: var(--space-3); }
 .fy-card--artist .fy-card-info{ text-align:center; }
 .fy-card-title{ color: var(--text); font-size: var(--fs-base); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fy-card-title.has-year{ display:flex; gap:.3em; }
+.fy-card-title.has-year span:first-child{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.fy-card-title.has-year span:last-child{ flex:none; }
 .fy-card-sub{ color: var(--text-muted); font-size: var(--fs-sm); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .fy-card-reason{ color: var(--fy-a); font-size: var(--fs-xs); font-weight:500; margin-top:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 
 /* Track rows: one panel with an accent edge; controls sit inside it, never against the page frame */
-.fy-tracks{ display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-left:3px solid var(--fy-a); border-radius: var(--radius-lg);
-  background: linear-gradient(90deg, rgba(var(--fy-rgb), .08), transparent 55%), var(--panel); }
+.fy-tracks{ display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius: var(--radius-lg);
+  background: rgba(0,0,0,.24); }
+@media (min-width: 1100px){ .fy-tracks{ display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap:1px; } }
 .fy-track{ cursor:pointer; display:flex; align-items:center; gap: var(--space-3); padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3); border-bottom:1px solid var(--line); transition: background var(--dur-fast); }
-.fy-track:last-child{ border-bottom:0; }
 .fy-track:hover{ background: rgba(255,238,210,.045); }
 .fy-track-art{ position:relative; flex:none; width:48px; height:48px; border-radius: var(--radius-md); overflow:hidden; background: linear-gradient(145deg, rgba(var(--fy-rgb), .30), var(--panel-2) 72%); box-shadow: 0 2px 8px rgba(0,0,0,.35); }
 .fy-track-art img{ width:100%; height:100%; object-fit:cover; display:block; }
@@ -80,18 +89,7 @@
 .fy-track-sub{ color: var(--text-muted); font-size: var(--fs-sm); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .fy-track-reason{ color: var(--fy-a); font-size: var(--fs-xs); font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-/* Continue */
-.fy-resumes{ display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-3); }
-.fy-resume{ display:flex; align-items:center; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3); min-width:0; cursor:pointer;
-  border:1px solid var(--line); border-left:3px solid var(--fy-a); border-radius: var(--radius-lg);
-  background: linear-gradient(100deg, rgba(var(--fy-rgb), .18), rgba(var(--fy-rgb), .04) 55%, transparent), var(--panel);
-  box-shadow: 0 4px 14px rgba(0,0,0,.28); transition: border-color var(--dur-fast), box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
-.fy-resume--album{ --fy-a: var(--teal); --fy-rgb: 95,168,160; }
-.fy-resume:hover{ border-color: rgba(var(--fy-rgb), .85); box-shadow: 0 10px 24px rgba(0,0,0,.42), 0 0 22px rgba(var(--fy-rgb), .16); }
-@media (prefers-reduced-motion: no-preference){ .fy-resume:hover{ transform: translateY(-2px); } }
-.fy-resume .fy-track-art{ width:60px; height:60px; }
-
-/* Stations and links */
+/* Stations */
 .fy-tiles{ display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-3); }
 .fy-tile{ display:flex; align-items:center; gap: var(--space-3); text-align:left; padding: var(--space-3) var(--space-4); border:1px solid var(--line); border-radius: var(--radius-lg);
   background: linear-gradient(135deg, rgba(var(--fy-rgb), .22), rgba(var(--fy-rgb), .04) 60%), var(--panel); color: var(--text); font: inherit; cursor:pointer;
@@ -103,7 +101,6 @@
   background: rgba(var(--fy-rgb), .16); border:1px solid rgba(var(--fy-rgb), .45); box-shadow: 0 0 14px rgba(var(--fy-rgb), .22); }
 .fy-tile-text{ display:flex; flex-direction:column; min-width:0; }
 .fy-tile-title{ font-weight:600; }
-.fy-tile-sub{ color: var(--text-muted); font-size: var(--fs-sm); }
 
 /* AudioMuse clustering in progress (the AudioMuse playlists shelf) */
 .fy-run{ display:flex; flex-direction:column; gap: var(--space-2); margin-bottom: var(--space-4); padding: var(--space-3) var(--space-4);
@@ -125,6 +122,7 @@
 /* Customize */
 .fy-cust{ display:flex; flex-direction:column; gap: var(--space-3); }
 .fy-cust-h{ margin: var(--space-3) 0 0; font-size: var(--fs-md); }
+.fy-cust-h + .fy-cust-meta{ margin-top: calc(var(--space-2) * -1); }
 .fy-cust-list, .fy-store{ display:flex; flex-direction:column; gap: var(--space-2); }
 .fy-cust-row{ border:1px solid var(--line); border-left:3px solid var(--fy-a); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); background: var(--panel); }
 .fy-cust-row.is-off .fy-cust-name{ opacity:.55; }
@@ -142,8 +140,13 @@
 .fy-field{ display:flex; align-items:center; justify-content:space-between; gap: var(--space-3); font-size: var(--fs-sm); width:100%; }
 .fy-field input[type="text"], .fy-field input[type="number"], .fy-field select{ max-width:58%; min-width:0; background: var(--panel-2); color: var(--text); border:1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 8px; font: inherit; }
 .fy-field input[type="number"]{ width:90px; }
-.fy-field--bool{ justify-content:flex-start; flex-direction:row-reverse; }
-.fy-store-cat{ display:flex; align-items:center; gap: var(--space-2); margin-top: var(--space-2); color: var(--fy-a); font-family: var(--font-mono); font-size: var(--fs-xs); text-transform:uppercase; letter-spacing:.12em; }
+.fy-field--range input{ flex:1 1 auto; min-width:0; accent-color: var(--amber); }
+.fy-field--range output{ flex:none; width:4ch; text-align:right; font-family: var(--font-mono); }
+.fy-field--bool{ justify-content:flex-start; gap: var(--space-2); }
+.fy-field-wrap{ width:100%; }
+.fy-cust-count{ margin-top:2px; color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-xs); min-height:1em; }
+.fy-field-wrap .fy-cust-count{ text-align:right; }
+.fy-store-cat{ --fy-a: var(--amber); display:flex; align-items:center; gap: var(--space-2); margin-top: var(--space-2); color: var(--fy-a); font-family: var(--font-mono); font-size: var(--fs-xs); text-transform:uppercase; letter-spacing:.12em; }
 .fy-store-cat::before{ content:""; width:7px; height:7px; border-radius:50%; background: var(--fy-a); }
 .fy-store-item.is-added .fy-store-text{ opacity:.6; }
 .fy-store-name{ display:flex; align-items:center; gap: var(--space-2); }
@@ -158,10 +161,85 @@
   .fy-page{ gap: var(--space-6); }
   /* The header stacks here. Its title block must size to its content: the 240px flex-basis it has in the row layout would
      become a 240px height in a column. */
-  .fy-shelf-head{ flex-direction:column; align-items:stretch; gap: var(--space-2); padding-bottom: var(--space-2); margin-bottom: var(--space-3); }
-  .fy-shelf-titles{ flex: 0 0 auto; width:100%; }
-  .fy-shelf-title{ font-size:24px; }
-  .fy-shelf-sub{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .fy-shelf-actions{ align-self:flex-start; justify-content:flex-start; }
-  .fy-resumes, .fy-tiles{ grid-template-columns: 1fr; }
+  .fy-shelf-title{ font-size:22px; }
+  .fy-tiles{ grid-template-columns: 1fr; }
 }
+
+/* DJ Sets editor */
+.fy-sets{ display:flex; flex-direction:column; gap: var(--space-2); }
+.fy-set{ display:flex; flex-direction:column; gap: var(--space-2); padding: var(--space-2); border:1px solid var(--line); border-radius: var(--radius-md); background: var(--panel-2); }
+.fy-set-top{ display:flex; align-items:center; gap: var(--space-2); }
+.fy-set-top input{ flex:1 1 auto; min-width:0; background: var(--panel); color: var(--text); border:1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 8px; font: inherit; }
+.fy-set-grid{ display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.fy-set-field{ display:flex; flex-direction:column; gap:2px; font-size: var(--fs-xs); color: var(--text-muted); min-width:0; }
+.fy-set-field select, .fy-set-field input{ background: var(--panel); color: var(--text); border:1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 8px; font: inherit; min-width:0; width:100%; }
+.fy-set-btns{ display:flex; flex-wrap:wrap; gap: var(--space-2); }
+
+/* ---- Phone: one shelf per screen --------------------------------------------------------------------------------
+   While For you is open, body.fy-snap (set in foryou.js) stops the page from scrolling and fits #view-root between the app header and the
+   player/tab bar. .fy-page then scrolls by whole shelves (scroll-snap, mandatory). Card shelves become a swipe-sideways carousel in the
+   middle of the screen; track and station shelves scroll inside their own area. --fy-h is the scroller's height (set from JS). */
+.fy-rail{ display:none; }
+@media (max-width: 700px){
+  /* Header: the title and the Customize glyph share one short line; no subtitle. */
+  .fy-view .page-head{ flex-wrap:nowrap; align-items:center; gap: var(--space-2); padding: var(--space-2) var(--page-pad); }
+  .fy-view .page-head > div:first-child{ flex:1 1 auto; min-width:0; }
+  .fy-view .page-title{ font-size: var(--fs-xl); line-height:1.1; }
+  .fy-view .page-subtitle{ display:none; }
+  .fy-view .page-actions{ flex:none; flex-wrap:nowrap; margin-left:auto; }
+  .fy-view .page-actions .m-glyph{ width:36px; height:36px; min-height:0; }
+
+  html:has(body.fy-snap), body.fy-snap{ overflow:hidden; overscroll-behavior:none; }
+  body.fy-snap{
+    --fy-bottom: calc(var(--tabbar-h) + var(--tabbar-inset) + var(--player-dock-gap) + env(safe-area-inset-bottom, 0px));
+    height:100vh; height:100dvh; padding-bottom:0 !important;
+  }
+  body.fy-snap.player-visible{
+    --fy-bottom: calc(var(--player-dock-bottom) + max(var(--player-dock-h), var(--player-stack-h, 0px)) + var(--player-dock-gap) + env(safe-area-inset-bottom, 0px));
+  }
+  body.fy-snap #view-root{ display:flex; flex-direction:column; overflow:hidden;
+    height: calc(100vh - var(--header-h, 56px) - var(--fy-bottom)); height: calc(100dvh - var(--header-h, 56px) - var(--fy-bottom)); }
+  body.fy-snap #view-root > .page{ position:relative; flex:1 1 auto; min-height:0; }
+
+  .page-body.fy-page{ flex:1 1 auto; min-height:0; padding:0; gap:0; overflow-y:auto; overflow-x:hidden; scroll-snap-type:y mandatory;
+    overscroll-behavior-y:contain; scrollbar-width:none; --fy-card-w: clamp(150px, min(72vw, calc(var(--fy-h, 560px) - 300px)), 320px); }
+  .page-body.fy-page::-webkit-scrollbar{ display:none; }
+
+  .fy-page > .fy-shelf{ flex:0 0 auto; height: var(--fy-h, 100%); scroll-snap-align:start; scroll-snap-stop:always; --fy-pad: var(--page-pad); border-radius:0; display:flex; flex-direction:column;
+    padding: var(--space-3) calc(var(--page-pad) + 12px) var(--space-2) var(--page-pad); overflow:hidden; }
+  .fy-page .fy-shelf-head{ flex:none; margin-bottom: var(--space-2); }
+  .fy-page .fy-run{ flex:none; }
+  .fy-page > .fy-shelf > .fy-note{ flex:none; }
+  .fy-page .fy-more{ flex:none; margin-top:0; }
+
+  /* Cards: a carousel, vertically centred in what is left of the screen; the next card peeks in from the right. */
+  .fy-page .fy-row, .fy-page .fy-skel{ margin-right: calc((var(--page-pad) + 12px) * -1); }
+  .fy-page .fy-row{ flex:1 1 auto; min-height:0; align-items:center; gap: var(--space-3); overflow-y:hidden; padding-block:0; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .fy-page .fy-row::-webkit-scrollbar{ display:none; }
+  .fy-page .fy-card{ flex: 0 0 var(--fy-card-w); }
+  .fy-page .fy-skel{ flex:1 1 auto; align-items:center; padding-block:0; }
+  .fy-page .fy-skel-card{ flex: 0 0 var(--fy-card-w); }
+
+  /* Track rows and stations: scroll inside the shelf; the page snaps on once they reach their end. */
+  .fy-page .fy-tracks, .fy-page .fy-tiles{ flex: 0 1 auto; min-height:0; overflow-y:auto; overscroll-behavior-y:auto; scrollbar-width:none; align-content:start; }
+  .fy-page .fy-tracks{ border-radius: var(--radius-lg); }
+  .fy-page .fy-empty{ margin:auto; }
+
+  /* Shelf rail */
+  body.fy-snap .fy-rail{ display:flex; flex-direction:column; align-items:center; gap:0; position:absolute; top:50%; right:2px; transform:translateY(-50%); z-index:3; }
+  body.fy-snap .fy-rail[hidden]{ display:none; }
+  .fy-dot{ display:grid; place-items:center; width:20px; height:18px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .fy-dot::before{ content:""; width:5px; height:5px; border-radius:3px; background: var(--text-dim); opacity:.55; transition: height var(--dur-fast), background var(--dur-fast), opacity var(--dur-fast); }
+  .fy-dot.is-on::before{ height:14px; background: var(--fy-a); opacity:1; box-shadow: 0 0 8px rgba(var(--fy-rgb, 111,174,90), .7); }
+}
+
+/* Desktop: room below the last shelf so it can snap to the top. */
+@media (min-width: 701px){ .fy-page > .fy-shelf:last-of-type{ margin-bottom: max(0px, calc(100vh - var(--header-h, 56px) - 420px)); }
+  .fy-view .page-head{ display:none; } }
+@media (max-width: 700px){ .fy-top-customize{ display:none !important; } }
+/* Touch: a tapped album card shows its queue buttons too. */
+@media (hover: none){ .fy-row .album-card[data-revealed="true"] .album-card-tray{ opacity:1; }
+  .fy-row .album-card[data-revealed="true"] .album-card-act{ pointer-events:auto; } }
+
+.fy-hints{ color: var(--text-dim); font-size: var(--fs-md); text-align:center; }
+@media (max-width: 700px){ .fy-page > .fy-hints{ flex:none; scroll-snap-align:end; padding: var(--space-3) var(--page-pad); } }

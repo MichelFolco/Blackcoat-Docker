@@ -11,7 +11,9 @@ from .. import audiomuse, navidrome_reader
 from ..config import load_config
 from ..audiomuse import client as am
 from ..foryou import clustering, engine, store
-from ..foryou.shelves import SHELVES, STATIONS
+from ..foryou.library import Library, fav_from_settings
+from ..foryou.model import ShelfUnavailable
+from ..foryou.shelves import SHELVES
 from .queue import client_session
 
 logger = logging.getLogger(__name__)
@@ -25,6 +27,7 @@ class LayoutRow(BaseModel):
     title: str = ""
     subtitle: str = ""
     params: dict = Field(default_factory=dict)
+    data: object = None
 
 
 class LayoutBody(BaseModel):
@@ -32,9 +35,17 @@ class LayoutBody(BaseModel):
     settings: dict = Field(default_factory=dict)
 
 
-class StationBody(BaseModel):
-    preset: str
-    size: int = Field(30, ge=5, le=100)
+class CountsBody(BaseModel):
+    """What the Customize drawer shows live: how many tracks a favorite definition selects, how many artists have enough tracks."""
+    fav_hearted: bool = False
+    fav_rating: int = Field(3, ge=0, le=5)
+    fav_top: int = Field(0, ge=0, le=100)
+    min_tracks: int = Field(1, ge=1, le=100)
+
+
+class SetBody(BaseModel):
+    shelf: str
+    set: str
 
 
 def _library_guard(fn):
@@ -55,6 +66,17 @@ def catalog():
         d["reason"] = "" if d["available"] else "Needs AudioMuse."
         types.append(d)
     return {"types": types, "settings": [p.describe() for p in store.SETTINGS_PARAMS]}
+
+
+@router.post("/counts")
+def counts(body: CountsBody):
+    """Live counts for Customize (library tracks rated 1-2 are left out, as on the page)."""
+    def run():
+        lib = Library(navidrome_reader.get_all_tracks(load_config()), fav_from_settings(body.model_dump()))
+        artists = lib.artists()
+        return {"tracks_qualify": len(lib.loved_tracks()), "tracks_total": len(lib.tracks),
+                "artists_qualify": sum(1 for r in artists if len(r["tracks"]) >= body.min_tracks), "artists_total": len(artists)}
+    return _library_guard(run)
 
 
 @router.get("/layout")
@@ -114,7 +136,9 @@ def clustering_start():
 def page(hour: int = Query(None, ge=0, le=23), session: str = Depends(client_session)):
     """Every enabled shelf in order. Shelves that call AudioMuse come back as status "pending"."""
     shelves = _library_guard(lambda: engine.build(load_config(), hour=hour, session=session))
-    return {"shelves": shelves, "settings": store.read_layout()[1]}
+    tracks = navidrome_reader.get_all_tracks(load_config())
+    unrated = not any(t.get("rating") or t.get("starred") or t.get("album_starred") for t in tracks)
+    return {"shelves": shelves, "settings": store.read_layout()[1], "unrated": unrated, "audiomuse": audiomuse.service.available()}
 
 
 @router.get("/shelf/{shelf_id}")
@@ -126,17 +150,23 @@ def shelf(shelf_id: str, hour: int = Query(None, ge=0, le=23), refresh: bool = F
     return rows[0]
 
 
-@router.post("/station")
-def station(body: StationBody):
-    if body.preset not in STATIONS:
-        raise HTTPException(status_code=400, detail="Unknown station.")
+@router.post("/set")
+def start_set(body: SetBody):
+    """Build and return one DJ set of a DJ Sets shelf (the set is read from the saved layout, never from the request)."""
+    layout, settings = store.read_layout()
+    inst = next((r for r in layout if r["id"] == body.shelf and r["type"] == "dj_sets"), None)
+    spec = next((x for x in (inst or {}).get("data") or [] if x["id"] == body.set), None)
+    if not spec:
+        raise HTTPException(status_code=404, detail="This set no longer exists. Reload the page.")
     try:
-        result = _library_guard(lambda: engine.station(load_config(), body.preset, body.size))
-    except Exception as e:   # ShelfUnavailable and anything the DJ raises: the user sees one sentence
-        if isinstance(e, HTTPException):
-            raise
-        logger.exception("For you station failed")
-        raise HTTPException(status_code=502, detail=str(e) or "The station could not be started.")
+        result = _library_guard(lambda: engine.start_set(load_config(), spec, settings, body.shelf))
+    except HTTPException:
+        raise
+    except ShelfUnavailable as e:
+        raise HTTPException(status_code=409, detail=str(e))
+    except Exception as e:
+        logger.exception("For you set failed")
+        raise HTTPException(status_code=502, detail=str(e) or "The set could not be started.")
     if not result["lead"]:
-        raise HTTPException(status_code=404, detail="The station found nothing to play.")
+        raise HTTPException(status_code=404, detail="The set found nothing to play.")
     return result

@@ -1,0 +1,2452 @@
+[
+  {
+    "id": "A01",
+    "category": "Everyday Listening",
+    "name": "Sunday morning road trip",
+    "enabled": true,
+    "prompt": "An upbeat playlist for a Sunday morning road trip."
+  },
+  {
+    "id": "A02",
+    "category": "Everyday Listening",
+    "name": "Working late instrumental",
+    "enabled": true,
+    "prompt": "Relaxed music for working late, mostly instrumental."
+  },
+  {
+    "id": "A03",
+    "category": "Everyday Listening",
+    "name": "Workout ramp-up",
+    "enabled": true,
+    "prompt": "A workout mix that starts moderate and gets more intense."
+  },
+  {
+    "id": "A04",
+    "category": "Everyday Listening",
+    "name": "Quiet evening at home",
+    "enabled": true,
+    "prompt": "Music for a quiet evening at home, nothing too energetic."
+  },
+  {
+    "id": "A05",
+    "category": "Everyday Listening",
+    "name": "Countryside drive",
+    "enabled": true,
+    "prompt": "A playlist for driving through the countryside on a sunny day."
+  },
+  {
+    "id": "A06",
+    "category": "Everyday Listening",
+    "name": "Getting ready in the morning",
+    "enabled": true,
+    "prompt": "Something cheerful to put on while getting ready in the morning."
+  },
+  {
+    "id": "A07",
+    "category": "Everyday Listening",
+    "name": "Concentration without distraction",
+    "enabled": true,
+    "prompt": "Music that helps me concentrate without becoming distracting."
+  },
+  {
+    "id": "A08",
+    "category": "Everyday Listening",
+    "name": "Long night drive",
+    "enabled": true,
+    "prompt": "A collection of songs for a long night drive."
+  },
+  {
+    "id": "A09",
+    "category": "Everyday Listening",
+    "name": "Weekend gathering",
+    "enabled": true,
+    "prompt": "Put together something lively for a weekend gathering with friends."
+  },
+  {
+    "id": "A10",
+    "category": "Everyday Listening",
+    "name": "Reading a book",
+    "enabled": true,
+    "prompt": "Relaxing music for reading a book."
+  },
+  {
+    "id": "A11",
+    "category": "Everyday Listening",
+    "name": "Long journey",
+    "enabled": true,
+    "prompt": "Songs that make a long journey feel shorter."
+  },
+  {
+    "id": "A12",
+    "category": "Everyday Listening",
+    "name": "Cooking dinner",
+    "enabled": true,
+    "prompt": "Music for cooking dinner, with a relaxed but upbeat feel."
+  },
+  {
+    "id": "A13",
+    "category": "Everyday Listening",
+    "name": "Monday morning energy",
+    "enabled": true,
+    "prompt": "Something energetic to get me moving on a Monday morning."
+  },
+  {
+    "id": "A14",
+    "category": "Everyday Listening",
+    "name": "Unwinding after a long day",
+    "enabled": true,
+    "prompt": "A playlist for unwinding after a particularly long day."
+  },
+  {
+    "id": "A15",
+    "category": "Everyday Listening",
+    "name": "Quiet afternoon",
+    "enabled": true,
+    "prompt": "Music for a quiet afternoon spent at home."
+  },
+  {
+    "id": "A16",
+    "category": "Everyday Listening",
+    "name": "Background music for work",
+    "enabled": true,
+    "prompt": "Give me something suitable for background music while working."
+  },
+  {
+    "id": "A17",
+    "category": "Everyday Listening",
+    "name": "Late-night walk",
+    "enabled": true,
+    "prompt": "A playlist for a late-night walk."
+  },
+  {
+    "id": "A18",
+    "category": "Everyday Listening",
+    "name": "Summer barbecue",
+    "enabled": true,
+    "prompt": "Music for a summer barbecue with friends."
+  },
+  {
+    "id": "A19",
+    "category": "Everyday Listening",
+    "name": "Rainy afternoon uplift",
+    "enabled": true,
+    "prompt": "Something uplifting for a rainy afternoon."
+  },
+  {
+    "id": "A20",
+    "category": "Everyday Listening",
+    "name": "Long gym session",
+    "enabled": true,
+    "prompt": "A playlist that would work well during a long gym session."
+  },
+  {
+    "id": "B21",
+    "category": "Mood and Atmosphere",
+    "name": "Uplifting and optimistic",
+    "enabled": true,
+    "prompt": "Find songs that feel genuinely uplifting and optimistic."
+  },
+  {
+    "id": "B22",
+    "category": "Mood and Atmosphere",
+    "name": "Melancholic but not depressing",
+    "enabled": true,
+    "prompt": "A collection of melancholic songs that aren't overly depressing."
+  },
+  {
+    "id": "B23",
+    "category": "Mood and Atmosphere",
+    "name": "Dark and mysterious",
+    "enabled": true,
+    "prompt": "Music with a dark, mysterious atmosphere."
+  },
+  {
+    "id": "B24",
+    "category": "Mood and Atmosphere",
+    "name": "Nostalgic",
+    "enabled": true,
+    "prompt": "Songs that feel nostalgic, like looking back on old memories."
+  },
+  {
+    "id": "B25",
+    "category": "Mood and Atmosphere",
+    "name": "Dreamy late-night",
+    "enabled": true,
+    "prompt": "Something dreamy and atmospheric for late at night."
+  },
+  {
+    "id": "B26",
+    "category": "Mood and Atmosphere",
+    "name": "Peaceful and reassuring",
+    "enabled": true,
+    "prompt": "Find music that feels peaceful and reassuring."
+  },
+  {
+    "id": "B27",
+    "category": "Mood and Atmosphere",
+    "name": "Energetic and euphoric",
+    "enabled": true,
+    "prompt": "A playlist full of energetic, euphoric songs."
+  },
+  {
+    "id": "B28",
+    "category": "Mood and Atmosphere",
+    "name": "Rebellious and defiant",
+    "enabled": true,
+    "prompt": "Songs with a rebellious and defiant attitude."
+  },
+  {
+    "id": "B29",
+    "category": "Mood and Atmosphere",
+    "name": "Intimate and personal",
+    "enabled": true,
+    "prompt": "Music that feels intimate, emotional, and personal."
+  },
+  {
+    "id": "B30",
+    "category": "Mood and Atmosphere",
+    "name": "Dramatic and cinematic",
+    "enabled": true,
+    "prompt": "Something dramatic and cinematic, with a strong emotional impact."
+  },
+  {
+    "id": "B31",
+    "category": "Mood and Atmosphere",
+    "name": "Sadness with hope",
+    "enabled": true,
+    "prompt": "A playlist that balances sadness with a sense of hope."
+  },
+  {
+    "id": "B32",
+    "category": "Mood and Atmosphere",
+    "name": "Playful and quirky",
+    "enabled": true,
+    "prompt": "Songs that feel playful, quirky, and slightly unconventional."
+  },
+  {
+    "id": "B33",
+    "category": "Mood and Atmosphere",
+    "name": "Tense and unsettling",
+    "enabled": true,
+    "prompt": "Find music with a tense and unsettling atmosphere."
+  },
+  {
+    "id": "B34",
+    "category": "Mood and Atmosphere",
+    "name": "Warm and comforting",
+    "enabled": true,
+    "prompt": "Something warm, comforting, and familiar."
+  },
+  {
+    "id": "B35",
+    "category": "Mood and Atmosphere",
+    "name": "Adventurous",
+    "enabled": true,
+    "prompt": "Music that feels adventurous and makes me want to explore."
+  },
+  {
+    "id": "B36",
+    "category": "Mood and Atmosphere",
+    "name": "Builds to emotional climax",
+    "enabled": true,
+    "prompt": "A playlist of powerful songs that build towards an emotional climax."
+  },
+  {
+    "id": "B37",
+    "category": "Mood and Atmosphere",
+    "name": "Carefree summer feeling",
+    "enabled": true,
+    "prompt": "Find tracks with a relaxed, carefree summer feeling."
+  },
+  {
+    "id": "B38",
+    "category": "Mood and Atmosphere",
+    "name": "Moody but not slow",
+    "enabled": true,
+    "prompt": "Something moody and introspective without being too slow."
+  },
+  {
+    "id": "B39",
+    "category": "Mood and Atmosphere",
+    "name": "Triumphant and celebratory",
+    "enabled": true,
+    "prompt": "Music that feels triumphant and celebratory."
+  },
+  {
+    "id": "B40",
+    "category": "Mood and Atmosphere",
+    "name": "Haunting and otherworldly",
+    "enabled": true,
+    "prompt": "A collection of songs with a haunting, almost otherworldly quality."
+  },
+  {
+    "id": "C41",
+    "category": "Genre and Era",
+    "name": "Great [genre] tracks",
+    "enabled": true,
+    "prompt": "Give me a selection of great {genre} tracks from across my library."
+  },
+  {
+    "id": "C42",
+    "category": "Genre and Era",
+    "name": "Energetic [genre] for exercise",
+    "enabled": true,
+    "prompt": "Find some energetic {genre} music that would work well for exercising."
+  },
+  {
+    "id": "C43",
+    "category": "Genre and Era",
+    "name": "[genre] from [year range], avoiding hits",
+    "enabled": true,
+    "prompt": "A playlist of {genre} from the {year range}, avoiding the obvious hits."
+  },
+  {
+    "id": "C44",
+    "category": "Genre and Era",
+    "name": "Melodic side of [genre]",
+    "enabled": true,
+    "prompt": "Explore the more melodic side of {genre}."
+  },
+  {
+    "id": "C45",
+    "category": "Genre and Era",
+    "name": "Heavier [genre] without extremes",
+    "enabled": true,
+    "prompt": "Find some heavier {genre} tracks without going too extreme."
+  },
+  {
+    "id": "C46",
+    "category": "Genre and Era",
+    "name": "Relaxed evening [genre]",
+    "enabled": true,
+    "prompt": "A relaxed selection of {genre} for listening in the evening."
+  },
+  {
+    "id": "C47",
+    "category": "Genre and Era",
+    "name": "Experimental [genre]",
+    "enabled": true,
+    "prompt": "Show me the more experimental side of my {genre} collection."
+  },
+  {
+    "id": "C48",
+    "category": "Genre and Era",
+    "name": "Timeless [genre]",
+    "enabled": true,
+    "prompt": "Find {genre} songs that have aged particularly well."
+  },
+  {
+    "id": "C49",
+    "category": "Genre and Era",
+    "name": "Familiar and less obvious [genre]",
+    "enabled": true,
+    "prompt": "Give me a mix of familiar and less obvious {genre} tracks."
+  },
+  {
+    "id": "C50",
+    "category": "Genre and Era",
+    "name": "Diversity within [genre]",
+    "enabled": true,
+    "prompt": "A playlist that highlights the diversity within {genre}."
+  },
+  {
+    "id": "C51",
+    "category": "Genre and Era",
+    "name": "Music from [year range] that still sounds fresh",
+    "enabled": true,
+    "prompt": "Find music from the {year range} that still sounds fresh today."
+  },
+  {
+    "id": "C52",
+    "category": "Genre and Era",
+    "name": "Older timeless recordings",
+    "enabled": true,
+    "prompt": "Put together a playlist of older recordings that have a timeless sound."
+  },
+  {
+    "id": "C53",
+    "category": "Genre and Era",
+    "name": "Early [decade] overlooked",
+    "enabled": true,
+    "prompt": "Explore music from the early {decade} that I might have overlooked."
+  },
+  {
+    "id": "C54",
+    "category": "Genre and Era",
+    "name": "Later part of [decade]",
+    "enabled": true,
+    "prompt": "Find some great tracks from the later part of the {decade}."
+  },
+  {
+    "id": "C55",
+    "category": "Genre and Era",
+    "name": "[genre] + [genre] mix",
+    "enabled": true,
+    "prompt": "Give me a mix of {genre} and {genre} that work well together."
+  },
+  {
+    "id": "C56",
+    "category": "Genre and Era",
+    "name": "Blend of [genre] and [genre]",
+    "enabled": true,
+    "prompt": "Find music that blends elements of {genre} with {genre}."
+  },
+  {
+    "id": "C57",
+    "category": "Genre and Era",
+    "name": "Atmospheric side of [genre]",
+    "enabled": true,
+    "prompt": "A playlist focused on the more atmospheric side of {genre}."
+  },
+  {
+    "id": "C58",
+    "category": "Genre and Era",
+    "name": "Most energetic [genre]",
+    "enabled": true,
+    "prompt": "Show me some of the most energetic tracks in my {genre} collection."
+  },
+  {
+    "id": "C59",
+    "category": "Genre and Era",
+    "name": "Non-mainstream [genre]",
+    "enabled": true,
+    "prompt": "Find interesting {genre} music that isn't particularly mainstream."
+  },
+  {
+    "id": "C60",
+    "category": "Genre and Era",
+    "name": "Eras of my collection",
+    "enabled": true,
+    "prompt": "Put together a playlist that represents the different eras of my music collection."
+  },
+  {
+    "id": "D61",
+    "category": "Artists and Similar Music",
+    "name": "Similar to [artist], calmer",
+    "enabled": true,
+    "prompt": "Find songs similar to {artist}, but with a slightly calmer feel."
+  },
+  {
+    "id": "D62",
+    "category": "Artists and Similar Music",
+    "name": "[artist] + similar artists",
+    "enabled": true,
+    "prompt": "Give me a playlist featuring {artist} and other artists with a similar sound."
+  },
+  {
+    "id": "D63",
+    "category": "Artists and Similar Music",
+    "name": "Atmosphere of [artist]",
+    "enabled": true,
+    "prompt": "Find tracks that capture the same atmosphere as {artist}."
+  },
+  {
+    "id": "D64",
+    "category": "Artists and Similar Music",
+    "name": "Influences of [artist]",
+    "enabled": true,
+    "prompt": "Explore music from artists who influenced {artist}."
+  },
+  {
+    "id": "D65",
+    "category": "Artists and Similar Music",
+    "name": "Vocal style of [artist]",
+    "enabled": true,
+    "prompt": "Find artists who have a similar vocal style to {artist}."
+  },
+  {
+    "id": "D66",
+    "category": "Artists and Similar Music",
+    "name": "Could-be [artist]",
+    "enabled": true,
+    "prompt": "Give me songs that sound like they could have been made by {artist}."
+  },
+  {
+    "id": "D67",
+    "category": "Artists and Similar Music",
+    "name": "Energy of [artist]",
+    "enabled": true,
+    "prompt": "Find music that shares the same energy as {artist} without repeating their sound exactly."
+  },
+  {
+    "id": "D68",
+    "category": "Artists and Similar Music",
+    "name": "Between [artist] and related",
+    "enabled": true,
+    "prompt": "Put together a playlist that moves between {artist} and related artists."
+  },
+  {
+    "id": "D69",
+    "category": "Artists and Similar Music",
+    "name": "Lesser-known like [artist]",
+    "enabled": true,
+    "prompt": "Find lesser-known tracks by artists similar to {artist}."
+  },
+  {
+    "id": "D70",
+    "category": "Artists and Similar Music",
+    "name": "Connection [artist] - [artist]",
+    "enabled": true,
+    "prompt": "Explore the musical connections between {artist} and {artist}."
+  },
+  {
+    "id": "D71",
+    "category": "Artists and Similar Music",
+    "name": "Instrumental sound of [artist]",
+    "enabled": true,
+    "prompt": "Find songs that have a similar instrumental sound to {artist}."
+  },
+  {
+    "id": "D72",
+    "category": "Artists and Similar Music",
+    "name": "For fans of [artist]",
+    "enabled": true,
+    "prompt": "Give me a selection of tracks that fans of {artist} might enjoy."
+  },
+  {
+    "id": "D73",
+    "category": "Artists and Similar Music",
+    "name": "Early [artist] sound",
+    "enabled": true,
+    "prompt": "Find music that captures the sound of {artist}'s earlier work."
+  },
+  {
+    "id": "D74",
+    "category": "Artists and Similar Music",
+    "name": "Experimental [artist] sound",
+    "enabled": true,
+    "prompt": "Explore artists with a more experimental approach to the sound of {artist}."
+  },
+  {
+    "id": "D75",
+    "category": "Artists and Similar Music",
+    "name": "Combine [artist] and [artist]",
+    "enabled": true,
+    "prompt": "Find songs that combine the musical qualities of {artist} and {artist}."
+  },
+  {
+    "id": "E76",
+    "category": "Tempo and Energy",
+    "name": "Relaxed [BPM range]",
+    "enabled": true,
+    "prompt": "A playlist of relaxed songs in the {BPM range} range."
+  },
+  {
+    "id": "E77",
+    "category": "Tempo and Energy",
+    "name": "Upbeat rhythmic drive",
+    "enabled": true,
+    "prompt": "Find upbeat music with a strong rhythmic drive."
+  },
+  {
+    "id": "E78",
+    "category": "Tempo and Energy",
+    "name": "Fast-paced consistent",
+    "enabled": true,
+    "prompt": "Give me fast-paced tracks that maintain a consistent level of energy."
+  },
+  {
+    "id": "E79",
+    "category": "Tempo and Energy",
+    "name": "Workout ramp",
+    "enabled": true,
+    "prompt": "A workout playlist that gradually increases in intensity."
+  },
+  {
+    "id": "E80",
+    "category": "Tempo and Energy",
+    "name": "Relaxed to energetic",
+    "enabled": true,
+    "prompt": "Start with relaxed music and build towards something energetic."
+  },
+  {
+    "id": "E81",
+    "category": "Tempo and Energy",
+    "name": "Slow but rhythmic",
+    "enabled": true,
+    "prompt": "Find slower songs that still have plenty of rhythmic movement."
+  },
+  {
+    "id": "E82",
+    "category": "Tempo and Energy",
+    "name": "Steady groove",
+    "enabled": true,
+    "prompt": "A playlist with a steady groove and no sudden changes in energy."
+  },
+  {
+    "id": "E83",
+    "category": "Tempo and Energy",
+    "name": "Powerful beats and basslines",
+    "enabled": true,
+    "prompt": "Give me music with powerful beats and prominent basslines."
+  },
+  {
+    "id": "E84",
+    "category": "Tempo and Energy",
+    "name": "Energetic, not aggressive",
+    "enabled": true,
+    "prompt": "Find tracks that feel energetic without being aggressive."
+  },
+  {
+    "id": "E85",
+    "category": "Tempo and Energy",
+    "name": "Moderate-tempo long listen",
+    "enabled": true,
+    "prompt": "A mix of moderate-tempo songs that are easy to listen to for hours."
+  },
+  {
+    "id": "E86",
+    "category": "Tempo and Energy",
+    "name": "Alternating energy",
+    "enabled": true,
+    "prompt": "Build a playlist that alternates between high-energy and relaxed tracks."
+  },
+  {
+    "id": "E87",
+    "category": "Tempo and Energy",
+    "name": "Running rhythm",
+    "enabled": true,
+    "prompt": "Find songs with a driving rhythm suitable for running."
+  },
+  {
+    "id": "E88",
+    "category": "Tempo and Energy",
+    "name": "Winds down",
+    "enabled": true,
+    "prompt": "Give me a sequence of tracks that gradually winds down towards the end."
+  },
+  {
+    "id": "E89",
+    "category": "Tempo and Energy",
+    "name": "Quiet to explosive",
+    "enabled": true,
+    "prompt": "A playlist that starts quietly and finishes with something explosive."
+  },
+  {
+    "id": "E90",
+    "category": "Tempo and Energy",
+    "name": "Strong groove, any genre",
+    "enabled": true,
+    "prompt": "Find songs with a strong groove, regardless of genre."
+  },
+  {
+    "id": "F91",
+    "category": "Instrumentation",
+    "name": "Prominent [instrument]",
+    "enabled": true,
+    "prompt": "Find songs featuring prominent {instrument}."
+  },
+  {
+    "id": "F92",
+    "category": "Instrumentation",
+    "name": "Warm piano melodies",
+    "enabled": true,
+    "prompt": "A playlist with warm piano melodies and expressive arrangements."
+  },
+  {
+    "id": "F93",
+    "category": "Instrumentation",
+    "name": "Interesting guitar work",
+    "enabled": true,
+    "prompt": "Give me tracks with interesting guitar work."
+  },
+  {
+    "id": "F94",
+    "category": "Instrumentation",
+    "name": "Deep basslines",
+    "enabled": true,
+    "prompt": "Find music with deep, prominent basslines."
+  },
+  {
+    "id": "F95",
+    "category": "Instrumentation",
+    "name": "Expressive strings",
+    "enabled": true,
+    "prompt": "A collection of songs with expressive string arrangements."
+  },
+  {
+    "id": "F96",
+    "category": "Instrumentation",
+    "name": "Interesting percussion",
+    "enabled": true,
+    "prompt": "Find tracks with particularly interesting percussion."
+  },
+  {
+    "id": "F97",
+    "category": "Instrumentation",
+    "name": "Rich harmonies",
+    "enabled": true,
+    "prompt": "Give me music with rich harmonies and layered instrumentation."
+  },
+  {
+    "id": "F98",
+    "category": "Instrumentation",
+    "name": "Unusual rhythms",
+    "enabled": true,
+    "prompt": "Find songs with unusual or complex rhythmic patterns."
+  },
+  {
+    "id": "F99",
+    "category": "Instrumentation",
+    "name": "Atmospheric synths",
+    "enabled": true,
+    "prompt": "A playlist focused on atmospheric synthesizers and electronic textures."
+  },
+  {
+    "id": "F100",
+    "category": "Instrumentation",
+    "name": "Strong instrumental performances",
+    "enabled": true,
+    "prompt": "Show me tracks with particularly strong instrumental performances."
+  },
+  {
+    "id": "G101",
+    "category": "Musical Discovery",
+    "name": "Cross-genre similar mood",
+    "enabled": true,
+    "prompt": "Find songs from completely different genres that share a similar mood."
+  },
+  {
+    "id": "G102",
+    "category": "Musical Discovery",
+    "name": "Different surface, similar rhythm",
+    "enabled": true,
+    "prompt": "Give me tracks that sound different on the surface but have similar underlying rhythms."
+  },
+  {
+    "id": "G103",
+    "category": "Musical Discovery",
+    "name": "Unexpected artist combos",
+    "enabled": true,
+    "prompt": "Find unexpected combinations of artists that work surprisingly well together."
+  },
+  {
+    "id": "G104",
+    "category": "Musical Discovery",
+    "name": "Chained musical commonality",
+    "enabled": true,
+    "prompt": "Create a playlist where each song has something musically interesting in common with the previous one."
+  },
+  {
+    "id": "G105",
+    "category": "Musical Discovery",
+    "name": "Same atmosphere, different decades",
+    "enabled": true,
+    "prompt": "Find songs that share a similar atmosphere despite being from different decades."
+  },
+  {
+    "id": "G106",
+    "category": "Musical Discovery",
+    "name": "Acoustic to electronic",
+    "enabled": true,
+    "prompt": "Explore connections between acoustic and electronic music."
+  },
+  {
+    "id": "G107",
+    "category": "Musical Discovery",
+    "name": "Contrasting styles",
+    "enabled": true,
+    "prompt": "Find tracks that combine contrasting musical styles in an interesting way."
+  },
+  {
+    "id": "G108",
+    "category": "Musical Discovery",
+    "name": "Genre moves without jarring",
+    "enabled": true,
+    "prompt": "Give me a playlist that moves between different genres without feeling disjointed."
+  },
+  {
+    "id": "G109",
+    "category": "Musical Discovery",
+    "name": "Similar melody, different production",
+    "enabled": true,
+    "prompt": "Find songs with similar melodic structures but very different production styles."
+  },
+  {
+    "id": "G110",
+    "category": "Musical Discovery",
+    "name": "Unusual connections in library",
+    "enabled": true,
+    "prompt": "Explore unusual musical connections within my library."
+  },
+  {
+    "id": "H111",
+    "category": "Library Exploration",
+    "name": "Not listened recently",
+    "enabled": true,
+    "prompt": "Find great tracks in my library that I haven't listened to recently."
+  },
+  {
+    "id": "H112",
+    "category": "Library Exploration",
+    "name": "Best never played",
+    "enabled": true,
+    "prompt": "Show me some of the best songs I've never played."
+  },
+  {
+    "id": "H113",
+    "category": "Library Exploration",
+    "name": "Overlooked from frequent artists",
+    "enabled": true,
+    "prompt": "Find overlooked tracks from artists I listen to frequently."
+  },
+  {
+    "id": "H114",
+    "category": "Library Exploration",
+    "name": "Forgotten high-rated",
+    "enabled": true,
+    "prompt": "Give me a selection of highly rated songs that I may have forgotten about."
+  },
+  {
+    "id": "H115",
+    "category": "Library Exploration",
+    "name": "Hidden gems",
+    "enabled": true,
+    "prompt": "Find some hidden gems in my music collection."
+  },
+  {
+    "id": "H116",
+    "category": "Library Exploration",
+    "name": "Long-unheard albums",
+    "enabled": true,
+    "prompt": "Explore albums in my library that I haven't listened to in a long time."
+  },
+  {
+    "id": "H117",
+    "category": "Library Exploration",
+    "name": "Deserve more attention",
+    "enabled": true,
+    "prompt": "Find songs that deserve more attention based on their ratings."
+  },
+  {
+    "id": "H118",
+    "category": "Library Exploration",
+    "name": "Different from usual habits",
+    "enabled": true,
+    "prompt": "Show me tracks that are different from my usual listening habits."
+  },
+  {
+    "id": "H119",
+    "category": "Library Exploration",
+    "name": "Rarely listened artists",
+    "enabled": true,
+    "prompt": "Find music from artists I rarely listen to."
+  },
+  {
+    "id": "H120",
+    "category": "Library Exploration",
+    "name": "Recently added, unexplored",
+    "enabled": true,
+    "prompt": "Give me a playlist of recently added music that I haven't explored yet."
+  },
+  {
+    "id": "I121",
+    "category": "Listening History",
+    "name": "Favourite [genre] by rating",
+    "enabled": true,
+    "prompt": "Find my favourite {genre} tracks based on my ratings."
+  },
+  {
+    "id": "I122",
+    "category": "Listening History",
+    "name": "Highest-rated electronic",
+    "enabled": true,
+    "prompt": "Give me my highest-rated electronic music."
+  },
+  {
+    "id": "I123",
+    "category": "Listening History",
+    "name": "Frequent over [time period]",
+    "enabled": true,
+    "prompt": "Find songs I've played frequently over the last {time period}."
+  },
+  {
+    "id": "I124",
+    "category": "Listening History",
+    "name": "High-rated unplayed in [time period]",
+    "enabled": true,
+    "prompt": "Show me highly rated tracks that I haven't played in the last {time period}."
+  },
+  {
+    "id": "I125",
+    "category": "Listening History",
+    "name": "Recent tracks that go together",
+    "enabled": true,
+    "prompt": "Find songs I've listened to recently that would work well together."
+  },
+  {
+    "id": "I126",
+    "category": "Listening History",
+    "name": "Like recent listening",
+    "enabled": true,
+    "prompt": "Give me something similar to the music I've been listening to lately."
+  },
+  {
+    "id": "I127",
+    "category": "Listening History",
+    "name": "Match recent mood",
+    "enabled": true,
+    "prompt": "Find tracks that match the general mood of my recent listening history."
+  },
+  {
+    "id": "I128",
+    "category": "Listening History",
+    "name": "Used to play",
+    "enabled": true,
+    "prompt": "Explore music that I used to listen to frequently but haven't played recently."
+  },
+  {
+    "id": "I129",
+    "category": "Listening History",
+    "name": "Most-played [year range]",
+    "enabled": true,
+    "prompt": "Find my most-played songs from the {year range}."
+  },
+  {
+    "id": "I130",
+    "category": "Listening History",
+    "name": "High-rated, [artist limit]",
+    "enabled": true,
+    "prompt": "Give me a playlist of highly rated tracks with no more than {artist limit}."
+  },
+  {
+    "id": "J131",
+    "category": "Musical Qualities",
+    "name": "Memorable melodies",
+    "enabled": true,
+    "prompt": "Find songs with particularly memorable melodies."
+  },
+  {
+    "id": "J132",
+    "category": "Musical Qualities",
+    "name": "Memorable choruses",
+    "enabled": true,
+    "prompt": "Give me music with powerful, memorable choruses."
+  },
+  {
+    "id": "J133",
+    "category": "Musical Qualities",
+    "name": "Excellent vocals",
+    "enabled": true,
+    "prompt": "A playlist featuring excellent vocal performances."
+  },
+  {
+    "id": "J134",
+    "category": "Musical Qualities",
+    "name": "Expressive singing",
+    "enabled": true,
+    "prompt": "Find tracks with expressive and emotional singing."
+  },
+  {
+    "id": "J135",
+    "category": "Musical Qualities",
+    "name": "Interesting changes",
+    "enabled": true,
+    "prompt": "Show me songs with interesting changes in rhythm or arrangement."
+  },
+  {
+    "id": "J136",
+    "category": "Musical Qualities",
+    "name": "Long instrumental sections",
+    "enabled": true,
+    "prompt": "Find music with long instrumental sections."
+  },
+  {
+    "id": "J137",
+    "category": "Musical Qualities",
+    "name": "Strong opening",
+    "enabled": true,
+    "prompt": "Give me songs with a particularly strong opening."
+  },
+  {
+    "id": "J138",
+    "category": "Musical Qualities",
+    "name": "Gradual development",
+    "enabled": true,
+    "prompt": "Find tracks that gradually develop into something much bigger."
+  },
+  {
+    "id": "J139",
+    "category": "Musical Qualities",
+    "name": "Minimal production",
+    "enabled": true,
+    "prompt": "A playlist with minimal production and plenty of space in the arrangements."
+  },
+  {
+    "id": "J140",
+    "category": "Musical Qualities",
+    "name": "Layered production",
+    "enabled": true,
+    "prompt": "Find songs with rich, layered production that reward careful listening."
+  },
+  {
+    "id": "J141",
+    "category": "Musical Qualities",
+    "name": "Live-performance feel",
+    "enabled": true,
+    "prompt": "Give me music with a distinctive live-performance feel."
+  },
+  {
+    "id": "J142",
+    "category": "Musical Qualities",
+    "name": "Experimental production",
+    "enabled": true,
+    "prompt": "Find tracks with unusual sound design or experimental production."
+  },
+  {
+    "id": "J143",
+    "category": "Musical Qualities",
+    "name": "Bass + drum combos",
+    "enabled": true,
+    "prompt": "A collection of songs with memorable bass and drum combinations."
+  },
+  {
+    "id": "J144",
+    "category": "Musical Qualities",
+    "name": "Beautiful melodies, simple",
+    "enabled": true,
+    "prompt": "Find music with beautiful melodies but relatively simple arrangements."
+  },
+  {
+    "id": "J145",
+    "category": "Musical Qualities",
+    "name": "Interesting chord progressions",
+    "enabled": true,
+    "prompt": "Show me tracks with particularly interesting chord progressions."
+  },
+  {
+    "id": "K146",
+    "category": "Specific Filters",
+    "name": "[track count] from [year range]",
+    "enabled": true,
+    "prompt": "Find {track count} songs from the {year range}."
+  },
+  {
+    "id": "K147",
+    "category": "Specific Filters",
+    "name": "About [duration]",
+    "enabled": true,
+    "prompt": "Create a playlist lasting approximately {duration}."
+  },
+  {
+    "id": "K148",
+    "category": "Specific Filters",
+    "name": "[track count] shorter than [track length]",
+    "enabled": true,
+    "prompt": "Give me {track count} songs, each shorter than {track length}."
+  },
+  {
+    "id": "K149",
+    "category": "Specific Filters",
+    "name": "Rated at least [rating]",
+    "enabled": true,
+    "prompt": "Find songs rated at least {rating}."
+  },
+  {
+    "id": "K150",
+    "category": "Specific Filters",
+    "name": "Best-rated with [artist limit]",
+    "enabled": true,
+    "prompt": "Give me my best-rated tracks with no more than {artist limit}."
+  },
+  {
+    "id": "K151",
+    "category": "Specific Filters",
+    "name": "Added in [time period]",
+    "enabled": true,
+    "prompt": "Find songs added within the last {time period}."
+  },
+  {
+    "id": "K152",
+    "category": "Specific Filters",
+    "name": "Unplayed for [time period]",
+    "enabled": true,
+    "prompt": "Show me music I haven't played in at least {time period}."
+  },
+  {
+    "id": "K153",
+    "category": "Specific Filters",
+    "name": "Instrumental [BPM range]",
+    "enabled": true,
+    "prompt": "Find instrumental tracks between {BPM range}."
+  },
+  {
+    "id": "K154",
+    "category": "Specific Filters",
+    "name": "[track count] [genre], no [excluded characteristic]",
+    "enabled": true,
+    "prompt": "Give me {track count} songs from {genre}, excluding {excluded characteristic}."
+  },
+  {
+    "id": "K155",
+    "category": "Specific Filters",
+    "name": "[instrument] with [vocal type]",
+    "enabled": true,
+    "prompt": "Find tracks featuring {instrument} with {vocal type}."
+  },
+  {
+    "id": "K156",
+    "category": "Specific Filters",
+    "name": "[year range] with [mood]",
+    "enabled": true,
+    "prompt": "Create a playlist of songs from the {year range} with a {mood} atmosphere."
+  },
+  {
+    "id": "K157",
+    "category": "Specific Filters",
+    "name": "[track length] with [energy]",
+    "enabled": true,
+    "prompt": "Find songs between {track length} with a {energy} feel."
+  },
+  {
+    "id": "K158",
+    "category": "Specific Filters",
+    "name": "[genre], no live",
+    "enabled": true,
+    "prompt": "Give me a playlist of {genre} that contains no live recordings."
+  },
+  {
+    "id": "K159",
+    "category": "Specific Filters",
+    "name": "Best-rated shorter than [track length]",
+    "enabled": true,
+    "prompt": "Find my highest-rated songs that are shorter than {track length}."
+  },
+  {
+    "id": "K160",
+    "category": "Specific Filters",
+    "name": "[track count], no repeat artists",
+    "enabled": true,
+    "prompt": "Create a playlist of {track count} songs without repeating artists."
+  },
+  {
+    "id": "L161",
+    "category": "Creative Themes",
+    "name": "Overnight journey soundtrack",
+    "enabled": true,
+    "prompt": "Create a playlist that feels like the soundtrack to an overnight journey."
+  },
+  {
+    "id": "L162",
+    "category": "Creative Themes",
+    "name": "End of summer film",
+    "enabled": true,
+    "prompt": "Find songs that would fit a film about the end of summer."
+  },
+  {
+    "id": "L163",
+    "category": "Creative Themes",
+    "name": "Unfamiliar city",
+    "enabled": true,
+    "prompt": "Give me music that feels like exploring an unfamiliar city."
+  },
+  {
+    "id": "L164",
+    "category": "Creative Themes",
+    "name": "Isolation to optimism",
+    "enabled": true,
+    "prompt": "Create a playlist that moves from isolation towards optimism."
+  },
+  {
+    "id": "L165",
+    "category": "Creative Themes",
+    "name": "Sci-fi film",
+    "enabled": true,
+    "prompt": "Find songs that sound like they belong in a science-fiction film."
+  },
+  {
+    "id": "L166",
+    "category": "Creative Themes",
+    "name": "Nostalgic trip through the past",
+    "enabled": true,
+    "prompt": "Give me a collection of music that feels like a nostalgic trip through the past."
+  },
+  {
+    "id": "L167",
+    "category": "Creative Themes",
+    "name": "Reflection to celebration",
+    "enabled": true,
+    "prompt": "Create a playlist that starts with quiet reflection and ends with celebration."
+  },
+  {
+    "id": "L168",
+    "category": "Creative Themes",
+    "name": "Mysterious film scene",
+    "enabled": true,
+    "prompt": "Find music that would suit a mysterious or suspenseful film scene."
+  },
+  {
+    "id": "L169",
+    "category": "Creative Themes",
+    "name": "Completely free",
+    "enabled": true,
+    "prompt": "Give me songs that capture the feeling of being completely free."
+  },
+  {
+    "id": "L170",
+    "category": "Creative Themes",
+    "name": "Storm approach and pass",
+    "enabled": true,
+    "prompt": "Create a playlist that feels like watching a storm approach and pass."
+  },
+  {
+    "id": "L171",
+    "category": "Creative Themes",
+    "name": "Late-night skyline",
+    "enabled": true,
+    "prompt": "Find music that would suit a late-night city skyline."
+  },
+  {
+    "id": "L172",
+    "category": "Creative Themes",
+    "name": "New chapter",
+    "enabled": true,
+    "prompt": "Give me a collection of songs that feel like the beginning of a new chapter."
+  },
+  {
+    "id": "L173",
+    "category": "Creative Themes",
+    "name": "Emotional states journey",
+    "enabled": true,
+    "prompt": "Create a playlist that moves through different emotional states."
+  },
+  {
+    "id": "L174",
+    "category": "Creative Themes",
+    "name": "Beautiful + unsettling",
+    "enabled": true,
+    "prompt": "Find music that feels both beautiful and slightly unsettling."
+  },
+  {
+    "id": "L175",
+    "category": "Creative Themes",
+    "name": "Long summer evening",
+    "enabled": true,
+    "prompt": "Give me songs that would work as the soundtrack to a long summer evening."
+  },
+  {
+    "id": "M176",
+    "category": "Advanced Exploration",
+    "name": "[genre] with strong [instrument]",
+    "enabled": true,
+    "prompt": "Find {genre} songs with a strong {instrument} presence."
+  },
+  {
+    "id": "M177",
+    "category": "Advanced Exploration",
+    "name": "[mood] melodies + [energy] rhythms",
+    "enabled": true,
+    "prompt": "Give me music with {mood} melodies and {energy} rhythms."
+  },
+  {
+    "id": "M178",
+    "category": "Advanced Exploration",
+    "name": "[musical characteristic] without [excluded characteristic]",
+    "enabled": true,
+    "prompt": "Find tracks with {musical characteristic} but without {excluded characteristic}."
+  },
+  {
+    "id": "M179",
+    "category": "Advanced Exploration",
+    "name": "[genre] from [year range] focusing on [musical characteristic]",
+    "enabled": true,
+    "prompt": "Explore {genre} from the {year range} with a focus on {musical characteristic}."
+  },
+  {
+    "id": "M180",
+    "category": "Advanced Exploration",
+    "name": "[instrument] + [instrument]",
+    "enabled": true,
+    "prompt": "Find songs that combine {instrument} with {instrument}."
+  },
+  {
+    "id": "M181",
+    "category": "Advanced Exploration",
+    "name": "[vocal type] with [mood]",
+    "enabled": true,
+    "prompt": "Give me a playlist of {vocal type} performances with a {mood} atmosphere."
+  },
+  {
+    "id": "M182",
+    "category": "Advanced Exploration",
+    "name": "Similar tempo, different styles",
+    "enabled": true,
+    "prompt": "Find tracks that have a similar tempo but very different musical styles."
+  },
+  {
+    "id": "M183",
+    "category": "Advanced Exploration",
+    "name": "[energy] feel, strong hook",
+    "enabled": true,
+    "prompt": "Show me songs with a {energy} feel and a strong melodic hook."
+  },
+  {
+    "id": "M184",
+    "category": "Advanced Exploration",
+    "name": "Unusual but accessible",
+    "enabled": true,
+    "prompt": "Find music with unusual arrangements that remains accessible and enjoyable."
+  },
+  {
+    "id": "M185",
+    "category": "Advanced Exploration",
+    "name": "[mood] + [instrument] arrangements",
+    "enabled": true,
+    "prompt": "Give me a selection of songs with a {mood} atmosphere and {instrument} arrangements."
+  },
+  {
+    "id": "N186",
+    "category": "Advanced Exploration",
+    "name": "Unlike anything else",
+    "enabled": true,
+    "prompt": "Find songs that are unlike anything else in my collection but are still worth hearing."
+  },
+  {
+    "id": "N187",
+    "category": "Advanced Exploration",
+    "name": "Avoid repeating sound",
+    "enabled": true,
+    "prompt": "Give me a playlist that avoids repeating the same sound or musical style."
+  },
+  {
+    "id": "N188",
+    "category": "Advanced Exploration",
+    "name": "Less obvious corners",
+    "enabled": true,
+    "prompt": "Explore the less obvious corners of my music library."
+  },
+  {
+    "id": "N189",
+    "category": "Advanced Exploration",
+    "name": "Change my mind about a genre",
+    "enabled": true,
+    "prompt": "Find songs that might change my opinion about a particular genre."
+  },
+  {
+    "id": "N190",
+    "category": "Advanced Exploration",
+    "name": "Familiar + unexpected",
+    "enabled": true,
+    "prompt": "Give me a varied playlist that includes both familiar favourites and unexpected discoveries."
+  },
+  {
+    "id": "N191",
+    "category": "Advanced Exploration",
+    "name": "Complex but casual",
+    "enabled": true,
+    "prompt": "Find tracks that are musically complex but still enjoyable to listen to casually."
+  },
+  {
+    "id": "N192",
+    "category": "Advanced Exploration",
+    "name": "Unusual instrument combos",
+    "enabled": true,
+    "prompt": "Explore songs with unusual combinations of instruments."
+  },
+  {
+    "id": "N193",
+    "category": "Advanced Exploration",
+    "name": "Distinctive, not formulaic",
+    "enabled": true,
+    "prompt": "Give me music that sounds distinctive rather than following familiar musical formulas."
+  },
+  {
+    "id": "N194",
+    "category": "Advanced Exploration",
+    "name": "Transition between very different genres",
+    "enabled": true,
+    "prompt": "Find songs that would make an interesting transition between very different genres."
+  },
+  {
+    "id": "N195",
+    "category": "Advanced Exploration",
+    "name": "Changing direction, coherent",
+    "enabled": true,
+    "prompt": "Create a playlist that keeps changing direction while maintaining a coherent listening experience."
+  },
+  {
+    "id": "O196",
+    "category": "Playlist Sequencing",
+    "name": "Smooth progression [track count]",
+    "enabled": true,
+    "prompt": "Create a playlist of {track count} songs with a smooth progression from beginning to end."
+  },
+  {
+    "id": "O197",
+    "category": "Playlist Sequencing",
+    "name": "Natural transitions",
+    "enabled": true,
+    "prompt": "Arrange the songs so that the transitions between tracks feel natural."
+  },
+  {
+    "id": "O198",
+    "category": "Playlist Sequencing",
+    "name": "Varied pace",
+    "enabled": true,
+    "prompt": "Create a playlist with a varied pace, alternating between energetic and relaxed tracks."
+  },
+  {
+    "id": "O199",
+    "category": "Playlist Sequencing",
+    "name": "Build, peak, wind down",
+    "enabled": true,
+    "prompt": "Give me a playlist that builds gradually, reaches a peak, and then winds down."
+  },
+  {
+    "id": "O200",
+    "category": "Playlist Sequencing",
+    "name": "Balanced variety",
+    "enabled": true,
+    "prompt": "Create a balanced playlist with variety in genre, tempo, mood, and instrumentation."
+  },
+  {
+    "id": "P201",
+    "category": "Everyday Listening",
+    "name": "Sunday morning coffee",
+    "enabled": true,
+    "prompt": "Warm, unhurried music for brewing coffee and easing into a quiet morning."
+  },
+  {
+    "id": "P202",
+    "category": "Everyday Listening",
+    "name": "Cleaning and tidying up",
+    "enabled": true,
+    "prompt": "Upbeat, bouncy tracks with a steady groove to make cleaning the house go faster."
+  },
+  {
+    "id": "P203",
+    "category": "Everyday Listening",
+    "name": "Rainy window train ride",
+    "enabled": true,
+    "prompt": "Reflective, gently rhythmic songs suited for watching the scenery pass on a train ride."
+  },
+  {
+    "id": "P204",
+    "category": "Everyday Listening",
+    "name": "Winter walk in cold air",
+    "enabled": true,
+    "prompt": "Crisp, atmospheric music for walking outside on a cold, overcast day."
+  },
+  {
+    "id": "P205",
+    "category": "Everyday Listening",
+    "name": "Post-social decompression",
+    "enabled": true,
+    "prompt": "Low-key, soothing songs for decompressing alone after a busy social event."
+  },
+  {
+    "id": "P206",
+    "category": "Everyday Listening",
+    "name": "Creative sketching session",
+    "enabled": true,
+    "prompt": "Textural, lightly hypnotic music that encourages creative thinking without stealing focus."
+  },
+  {
+    "id": "P207",
+    "category": "Everyday Listening",
+    "name": "Late-night airport wait",
+    "enabled": true,
+    "prompt": "Floating, patient music for sitting in a quiet terminal late at night."
+  },
+  {
+    "id": "P208",
+    "category": "Everyday Listening",
+    "name": "Cooling down after exercise",
+    "enabled": true,
+    "prompt": "A gentle sequence of mellow tracks to bring my heart rate down after exercising."
+  },
+  {
+    "id": "P209",
+    "category": "Mood and Atmosphere",
+    "name": "Gritty and atmospheric",
+    "enabled": true,
+    "prompt": "Find songs with a raw, gritty edge that still feel deeply atmospheric."
+  },
+  {
+    "id": "P210",
+    "category": "Mood and Atmosphere",
+    "name": "Wry and slightly ironic",
+    "enabled": true,
+    "prompt": "Tracks with a witty, dry, or slightly sardonic tone."
+  },
+  {
+    "id": "P211",
+    "category": "Mood and Atmosphere",
+    "name": "Quiet awe",
+    "enabled": true,
+    "prompt": "Expansive, hushed music that evokes a sense of stillness and quiet awe."
+  },
+  {
+    "id": "P212",
+    "category": "Mood and Atmosphere",
+    "name": "Restless energy",
+    "enabled": true,
+    "prompt": "Songs that capture a restless, wired feeling like needing to get out of the house."
+  },
+  {
+    "id": "P213",
+    "category": "Mood and Atmosphere",
+    "name": "Bittersweet but upbeat",
+    "enabled": true,
+    "prompt": "Upbeat, catchy songs that carry a bittersweet or nostalgic undertone."
+  },
+  {
+    "id": "P214",
+    "category": "Mood and Atmosphere",
+    "name": "Hypnotic and meditative",
+    "enabled": true,
+    "prompt": "Find hypnotic, repetitive tracks that gently pull you into a meditative state."
+  },
+  {
+    "id": "P215",
+    "category": "Mood and Atmosphere",
+    "name": "Late-summer heatwave",
+    "enabled": true,
+    "prompt": "Hazy, slow-burning tracks that sound like a warm, humid late-summer afternoon."
+  },
+  {
+    "id": "P216",
+    "category": "Production and Sound",
+    "name": "Warm analog tape feel",
+    "enabled": true,
+    "prompt": "Songs with a warm, slightly imperfect analog recording feel."
+  },
+  {
+    "id": "P217",
+    "category": "Production and Sound",
+    "name": "Dry and close-mic'd",
+    "enabled": true,
+    "prompt": "Intimate tracks with dry, close-mic'd production that sound like the band is in the room."
+  },
+  {
+    "id": "P218",
+    "category": "Production and Sound",
+    "name": "Cavernous reverb and space",
+    "enabled": true,
+    "prompt": "Atmospheric songs drenched in cavernous reverb and wide stereo space."
+  },
+  {
+    "id": "P219",
+    "category": "Production and Sound",
+    "name": "Raw and unpolished",
+    "enabled": true,
+    "prompt": "Find tracks with a rough, unpolished studio sound that feels immediate and real."
+  },
+  {
+    "id": "P220",
+    "category": "Production and Sound",
+    "name": "Headphone detail showcase",
+    "enabled": true,
+    "prompt": "Intricately produced tracks with subtle stereo details that shine on good headphones."
+  },
+  {
+    "id": "P221",
+    "category": "Production and Sound",
+    "name": "Crisp minimalist mix",
+    "enabled": true,
+    "prompt": "Cleanly recorded songs where every instrument has its own distinct space in the mix."
+  },
+  {
+    "id": "P222",
+    "category": "Musical Qualities",
+    "name": "Quiet verse, loud chorus",
+    "enabled": true,
+    "prompt": "Find songs with strong dynamic contrast between restrained verses and explosive choruses."
+  },
+  {
+    "id": "P223",
+    "category": "Musical Qualities",
+    "name": "Extended outro fade",
+    "enabled": true,
+    "prompt": "Tracks with memorable, extended instrumental outros that linger at the end."
+  },
+  {
+    "id": "P224",
+    "category": "Musical Qualities",
+    "name": "Call-and-response vocals",
+    "enabled": true,
+    "prompt": "Songs featuring interplay between lead and backing vocals or call-and-response lines."
+  },
+  {
+    "id": "P225",
+    "category": "Musical Qualities",
+    "name": "Tempo or mood shift mid-song",
+    "enabled": true,
+    "prompt": "Tracks that take an unexpected turn in tempo, mood, or rhythm halfway through."
+  },
+  {
+    "id": "P226",
+    "category": "Musical Qualities",
+    "name": "Short and punchy",
+    "enabled": true,
+    "prompt": "A rapid-fire playlist of short, punchy songs that get straight to the point."
+  },
+  {
+    "id": "P227",
+    "category": "Musical Qualities",
+    "name": "Slow-burn epics",
+    "enabled": true,
+    "prompt": "Longer tracks that take their time unfolding and reward patience."
+  },
+  {
+    "id": "P228",
+    "category": "Musical Qualities",
+    "name": "Vocal harmonies front and center",
+    "enabled": true,
+    "prompt": "Songs built around layered vocal harmonies and intertwined melodies."
+  },
+  {
+    "id": "P229",
+    "category": "Instrumentation",
+    "name": "Horn section punch",
+    "enabled": true,
+    "prompt": "Find upbeat tracks driven by a punchy brass or horn section."
+  },
+  {
+    "id": "P230",
+    "category": "Instrumentation",
+    "name": "Stripped-back acoustic",
+    "enabled": true,
+    "prompt": "A stripped-back collection centered on acoustic guitar and minimal accompaniment."
+  },
+  {
+    "id": "P231",
+    "category": "Instrumentation",
+    "name": "Fuzzy or overdriven bass",
+    "enabled": true,
+    "prompt": "Tracks anchored by heavy, fuzzy, or prominently overdriven bass tones."
+  },
+  {
+    "id": "P232",
+    "category": "Instrumentation",
+    "name": "Subtle electronic pulse",
+    "enabled": true,
+    "prompt": "Organic-sounding songs underpinned by a subtle electronic pulse or drum machine."
+  },
+  {
+    "id": "P233",
+    "category": "Instrumentation",
+    "name": "[genre] featuring [instrument]",
+    "enabled": true,
+    "prompt": "Find {genre} songs that give a prominent role to the {instrument}."
+  },
+  {
+    "id": "P234",
+    "category": "Instrumentation",
+    "name": "Unaccompanied intro",
+    "enabled": true,
+    "prompt": "Songs that open with a single solo instrument or voice before the full band enters."
+  },
+  {
+    "id": "P235",
+    "category": "Library Exploration",
+    "name": "Great album openers",
+    "enabled": true,
+    "prompt": "Create a playlist made exclusively of standout opening tracks from albums in my library."
+  },
+  {
+    "id": "P236",
+    "category": "Library Exploration",
+    "name": "Great album closers",
+    "enabled": true,
+    "prompt": "Put together a reflective playlist of memorable closing tracks from albums I own."
+  },
+  {
+    "id": "P237",
+    "category": "Library Exploration",
+    "name": "Deep-cut album tracks",
+    "enabled": true,
+    "prompt": "Find great non-single deep cuts buried in the middle of albums in my collection."
+  },
+  {
+    "id": "P238",
+    "category": "Library Exploration",
+    "name": "One track per decade",
+    "enabled": true,
+    "prompt": "Build a short time-capsule playlist featuring standout tracks evenly spread across decades."
+  },
+  {
+    "id": "P239",
+    "category": "Library Exploration",
+    "name": "Second-chance mid-rated tracks",
+    "enabled": true,
+    "prompt": "Pull together moderately rated songs from my library that deserve a second listen."
+  },
+  {
+    "id": "P240",
+    "category": "Library Exploration",
+    "name": "One-track-per-artist sampler",
+    "enabled": true,
+    "prompt": "Create a {track count}-song sampler of my library with strictly one track per artist."
+  },
+  {
+    "id": "P241",
+    "category": "Genre and Era",
+    "name": "[genre] for a [time of day] listen",
+    "enabled": true,
+    "prompt": "Give me a selection of {genre} tailored for a {time of day} listening session."
+  },
+  {
+    "id": "P242",
+    "category": "Genre and Era",
+    "name": "[decade] gems with a [mood] feel",
+    "enabled": true,
+    "prompt": "Find standout tracks from the {decade} that have a {mood} atmosphere."
+  },
+  {
+    "id": "P243",
+    "category": "Genre and Era",
+    "name": "Low-key [genre] for focus",
+    "enabled": true,
+    "prompt": "Put together a calm, understated {genre} playlist that works well for focused listening."
+  },
+  {
+    "id": "P244",
+    "category": "Genre and Era",
+    "name": "Raw side of [decade]",
+    "enabled": true,
+    "prompt": "Explore the rougher, more raw-sounding side of music from the {decade}."
+  },
+  {
+    "id": "P245",
+    "category": "Genre and Era",
+    "name": "Cross-genre [year range] snapshot",
+    "enabled": true,
+    "prompt": "Create a varied snapshot of different genres from the {year range}."
+  },
+  {
+    "id": "P246",
+    "category": "Playlist Sequencing",
+    "name": "Two-sided vinyl flow",
+    "enabled": true,
+    "prompt": "Build a playlist shaped like a classic vinyl album: an energetic first half and a slower, reflective second half."
+  },
+  {
+    "id": "P247",
+    "category": "Playlist Sequencing",
+    "name": "Slow burn to steady groove",
+    "enabled": true,
+    "prompt": "Start with sparse, ambient intros and gradually lock into a steady, hypnotic groove."
+  },
+  {
+    "id": "P248",
+    "category": "Playlist Sequencing",
+    "name": "Dusk to midnight",
+    "enabled": true,
+    "prompt": "Sequence songs that transition naturally from warm, golden-hour tones into cool late-night atmosphere."
+  },
+  {
+    "id": "P249",
+    "category": "Playlist Sequencing",
+    "name": "Tension and release",
+    "enabled": true,
+    "prompt": "Alternate between tense, driving tracks and open, melodic moments that release the tension."
+  },
+  {
+    "id": "P250",
+    "category": "Playlist Sequencing",
+    "name": "Acoustic opener, full-band close",
+    "enabled": true,
+    "prompt": "Create a {track count}-song journey that begins with stripped-back acoustic tracks and finishes with full, layered arrangements."
+  },
+  {
+    "id": "S001",
+    "category": "Lyric Themes",
+    "name": "Songs about love",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme}."
+  },
+  {
+    "id": "S002",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] in my library",
+    "enabled": true,
+    "prompt": "Give me songs about {lyric theme} from my library."
+  },
+  {
+    "id": "S003",
+    "category": "Lyric Themes",
+    "name": "My favourite songs about [lyric theme]",
+    "enabled": true,
+    "prompt": "Show me my favourite songs about {lyric theme}."
+  },
+  {
+    "id": "S004",
+    "category": "Lyric Themes",
+    "name": "Highest-rated songs about [lyric theme]",
+    "enabled": true,
+    "prompt": "Give me my highest-rated songs about {lyric theme}."
+  },
+  {
+    "id": "S005",
+    "category": "Lyric Themes",
+    "name": "Hidden gems about [lyric theme]",
+    "enabled": true,
+    "prompt": "Find hidden gems about {lyric theme} in my collection."
+  },
+  {
+    "id": "S006",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] I haven't heard in a while",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that I haven't listened to in a long time."
+  },
+  {
+    "id": "S007",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] I've never played",
+    "enabled": true,
+    "prompt": "Show me songs about {lyric theme} that I have never played."
+  },
+  {
+    "id": "S008",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] I used to play",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that I used to listen to frequently but haven't played recently."
+  },
+  {
+    "id": "S009",
+    "category": "Lyric Themes",
+    "name": "Deep cuts about [lyric theme]",
+    "enabled": true,
+    "prompt": "Find lesser-known songs about {lyric theme} in my collection."
+  },
+  {
+    "id": "S010",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] by artists I rarely play",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} by artists I rarely listen to."
+  },
+  {
+    "id": "S011",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] I've overlooked",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that I might have overlooked."
+  },
+  {
+    "id": "S012",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] from my recent additions",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that I added recently."
+  },
+  {
+    "id": "S013",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that deserve a second listen",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that deserve another listen."
+  },
+  {
+    "id": "S014",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] by artists I listen to often",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} by artists I listen to frequently."
+  },
+  {
+    "id": "S015",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] I've played a lot",
+    "enabled": true,
+    "prompt": "Find my most-played songs about {lyric theme}."
+  },
+  {
+    "id": "S016",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are unlike my usual listening",
+    "enabled": true,
+    "prompt": "Show me songs about {lyric theme} that are different from my usual listening habits."
+  },
+  {
+    "id": "S017",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] from artists I've never played",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} by artists I have never played."
+  },
+  {
+    "id": "S018",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are a bit different",
+    "enabled": true,
+    "prompt": "Find less obvious songs about {lyric theme} in my library."
+  },
+  {
+    "id": "S019",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] from the less obvious corners",
+    "enabled": true,
+    "prompt": "Explore the less obvious songs about {lyric theme} in my library."
+  },
+  {
+    "id": "S020",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] I may have forgotten",
+    "enabled": true,
+    "prompt": "Give me songs about {lyric theme} that I may have forgotten about."
+  },
+  {
+    "id": "S021",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] I haven't explored yet",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that I haven't explored yet."
+  },
+  {
+    "id": "S022",
+    "category": "Lyric Themes",
+    "name": "Underplayed songs about [lyric theme]",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that I don't play very often."
+  },
+  {
+    "id": "S023",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are worth hearing again",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that are worth hearing again."
+  },
+  {
+    "id": "S024",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] from albums I haven't played in ages",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} from albums I haven't played in ages."
+  },
+  {
+    "id": "S025",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that stand out in my collection",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that stand out in my collection."
+  },
+  {
+    "id": "S026",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] I haven't thought about lately",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that I haven't thought about in a while."
+  },
+  {
+    "id": "S027",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that fit my recent listening",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that match the general mood of my recent listening."
+  },
+  {
+    "id": "S028",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] I've listened to recently",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that I've listened to recently."
+  },
+  {
+    "id": "S029",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] I haven't played in a while",
+    "enabled": true,
+    "prompt": "Show me songs about {lyric theme} that I haven't played in a while."
+  },
+  {
+    "id": "S030",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are new to me",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that are new to me."
+  },
+  {
+    "id": "S031",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] by artists I like",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} by artists I like."
+  },
+  {
+    "id": "S032",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] by artists I've been playing a lot",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} by artists I've been playing a lot lately."
+  },
+  {
+    "id": "S033",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] I'd like to rediscover",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that I'd like to rediscover."
+  },
+  {
+    "id": "S034",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are underrated",
+    "enabled": true,
+    "prompt": "Find underrated songs about {lyric theme} in my library."
+  },
+  {
+    "id": "S035",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that I've been skipping",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that I might have been skipping over."
+  },
+  {
+    "id": "S036",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are buried in my library",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that are buried in my library."
+  },
+  {
+    "id": "S037",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are from albums I own",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} from albums in my collection."
+  },
+  {
+    "id": "S038",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are non-single album tracks",
+    "enabled": true,
+    "prompt": "Find non-single album tracks about {lyric theme} in my collection."
+  },
+  {
+    "id": "S039",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that open an album",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that open an album."
+  },
+  {
+    "id": "S040",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that close an album",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that close an album."
+  },
+  {
+    "id": "S041",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are short and punchy",
+    "enabled": true,
+    "prompt": "Find short songs about {lyric theme}."
+  },
+  {
+    "id": "S042",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are long and unfolding",
+    "enabled": true,
+    "prompt": "Find longer songs about {lyric theme} that take their time."
+  },
+  {
+    "id": "S043",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are easy to listen to",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that are easy to listen to."
+  },
+  {
+    "id": "S044",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are a bit of a challenge",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that are a bit more challenging."
+  },
+  {
+    "id": "S045",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are mellow",
+    "enabled": true,
+    "prompt": "Find mellow songs about {lyric theme}."
+  },
+  {
+    "id": "S046",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are lively",
+    "enabled": true,
+    "prompt": "Find lively songs about {lyric theme}."
+  },
+  {
+    "id": "S047",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are sad",
+    "enabled": true,
+    "prompt": "Find sad songs about {lyric theme}."
+  },
+  {
+    "id": "S048",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are happy",
+    "enabled": true,
+    "prompt": "Find happy songs about {lyric theme}."
+  },
+  {
+    "id": "S049",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are angry",
+    "enabled": true,
+    "prompt": "Find angry songs about {lyric theme}."
+  },
+  {
+    "id": "S050",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are hopeful",
+    "enabled": true,
+    "prompt": "Find hopeful songs about {lyric theme}."
+  },
+  {
+    "id": "S051",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are nostalgic",
+    "enabled": true,
+    "prompt": "Find nostalgic songs about {lyric theme}."
+  },
+  {
+    "id": "S052",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are romantic",
+    "enabled": true,
+    "prompt": "Find romantic songs about {lyric theme}."
+  },
+  {
+    "id": "S053",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are bitter",
+    "enabled": true,
+    "prompt": "Find bitter songs about {lyric theme}."
+  },
+  {
+    "id": "S054",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are playful",
+    "enabled": true,
+    "prompt": "Find playful songs about {lyric theme}."
+  },
+  {
+    "id": "S055",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are sincere",
+    "enabled": true,
+    "prompt": "Find sincere songs about {lyric theme}."
+  },
+  {
+    "id": "S056",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are ironic",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} with an ironic tone."
+  },
+  {
+    "id": "S057",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are celebratory",
+    "enabled": true,
+    "prompt": "Find celebratory songs about {lyric theme}."
+  },
+  {
+    "id": "S058",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are reflective",
+    "enabled": true,
+    "prompt": "Find reflective songs about {lyric theme}."
+  },
+  {
+    "id": "S059",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are defiant",
+    "enabled": true,
+    "prompt": "Find defiant songs about {lyric theme}."
+  },
+  {
+    "id": "S060",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are gentle",
+    "enabled": true,
+    "prompt": "Find gentle songs about {lyric theme}."
+  },
+  {
+    "id": "S061",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are fierce",
+    "enabled": true,
+    "prompt": "Find fierce songs about {lyric theme}."
+  },
+  {
+    "id": "S062",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are wistful",
+    "enabled": true,
+    "prompt": "Find wistful songs about {lyric theme}."
+  },
+  {
+    "id": "S063",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are dreamy",
+    "enabled": true,
+    "prompt": "Find dreamy songs about {lyric theme}."
+  },
+  {
+    "id": "S064",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are triumphant",
+    "enabled": true,
+    "prompt": "Find triumphant songs about {lyric theme}."
+  },
+  {
+    "id": "S065",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are melancholic",
+    "enabled": true,
+    "prompt": "Find melancholic songs about {lyric theme}."
+  },
+  {
+    "id": "S066",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are uplifting",
+    "enabled": true,
+    "prompt": "Find uplifting songs about {lyric theme}."
+  },
+  {
+    "id": "S067",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are dark",
+    "enabled": true,
+    "prompt": "Find dark songs about {lyric theme}."
+  },
+  {
+    "id": "S068",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are warm",
+    "enabled": true,
+    "prompt": "Find warm songs about {lyric theme}."
+  },
+  {
+    "id": "S069",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are tense",
+    "enabled": true,
+    "prompt": "Find tense songs about {lyric theme}."
+  },
+  {
+    "id": "S070",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are peaceful",
+    "enabled": true,
+    "prompt": "Find peaceful songs about {lyric theme}."
+  },
+  {
+    "id": "S071",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are energetic",
+    "enabled": true,
+    "prompt": "Find energetic songs about {lyric theme}."
+  },
+  {
+    "id": "S072",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are slow",
+    "enabled": true,
+    "prompt": "Find slow songs about {lyric theme}."
+  },
+  {
+    "id": "S073",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are fast",
+    "enabled": true,
+    "prompt": "Find fast songs about {lyric theme}."
+  },
+  {
+    "id": "S074",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are quiet",
+    "enabled": true,
+    "prompt": "Find quiet songs about {lyric theme}."
+  },
+  {
+    "id": "S075",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are loud",
+    "enabled": true,
+    "prompt": "Find loud songs about {lyric theme}."
+  },
+  {
+    "id": "S076",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are acoustic",
+    "enabled": true,
+    "prompt": "Find acoustic songs about {lyric theme}."
+  },
+  {
+    "id": "S077",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are electronic",
+    "enabled": true,
+    "prompt": "Find electronic songs about {lyric theme}."
+  },
+  {
+    "id": "S078",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are guitar-driven",
+    "enabled": true,
+    "prompt": "Find guitar-driven songs about {lyric theme}."
+  },
+  {
+    "id": "S079",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are piano-led",
+    "enabled": true,
+    "prompt": "Find piano-led songs about {lyric theme}."
+  },
+  {
+    "id": "S080",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are synth-driven",
+    "enabled": true,
+    "prompt": "Find synth-driven songs about {lyric theme}."
+  },
+  {
+    "id": "S081",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are rhythm-driven",
+    "enabled": true,
+    "prompt": "Find rhythm-driven songs about {lyric theme}."
+  },
+  {
+    "id": "S082",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are vocal-led",
+    "enabled": true,
+    "prompt": "Find vocal-led songs about {lyric theme}."
+  },
+  {
+    "id": "S083",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are instrumental-heavy",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} with lots of instrumental sections."
+  },
+  {
+    "id": "S084",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are minimal",
+    "enabled": true,
+    "prompt": "Find minimal songs about {lyric theme}."
+  },
+  {
+    "id": "S085",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are layered",
+    "enabled": true,
+    "prompt": "Find layered songs about {lyric theme}."
+  },
+  {
+    "id": "S086",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are raw",
+    "enabled": true,
+    "prompt": "Find raw-sounding songs about {lyric theme}."
+  },
+  {
+    "id": "S087",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are polished",
+    "enabled": true,
+    "prompt": "Find polished songs about {lyric theme}."
+  },
+  {
+    "id": "S088",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are live-feeling",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} with a live-performance feel."
+  },
+  {
+    "id": "S089",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are studio-crafted",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} with a carefully crafted studio sound."
+  },
+  {
+    "id": "S090",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are atmospheric",
+    "enabled": true,
+    "prompt": "Find atmospheric songs about {lyric theme}."
+  },
+  {
+    "id": "S091",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are direct",
+    "enabled": true,
+    "prompt": "Find direct, straightforward songs about {lyric theme}."
+  },
+  {
+    "id": "S092",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are poetic",
+    "enabled": true,
+    "prompt": "Find poetic songs about {lyric theme}."
+  },
+  {
+    "id": "S093",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are narrative",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} that tell a story."
+  },
+  {
+    "id": "S094",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are conversational",
+    "enabled": true,
+    "prompt": "Find songs about {lyric theme} with a conversational tone."
+  },
+  {
+    "id": "S095",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are abstract",
+    "enabled": true,
+    "prompt": "Find abstract songs about {lyric theme}."
+  },
+  {
+    "id": "S096",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are anthemic",
+    "enabled": true,
+    "prompt": "Find anthemic songs about {lyric theme}."
+  },
+  {
+    "id": "S097",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are intimate",
+    "enabled": true,
+    "prompt": "Find intimate songs about {lyric theme}."
+  },
+  {
+    "id": "S098",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are epic",
+    "enabled": true,
+    "prompt": "Find epic songs about {lyric theme}."
+  },
+  {
+    "id": "S099",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are understated",
+    "enabled": true,
+    "prompt": "Find understated songs about {lyric theme}."
+  },
+  {
+    "id": "S100",
+    "category": "Lyric Themes",
+    "name": "Songs about [lyric theme] that are bold",
+    "enabled": true,
+    "prompt": "Find bold songs about {lyric theme}."
+  }
+]

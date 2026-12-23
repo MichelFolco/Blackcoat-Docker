@@ -157,10 +157,12 @@ const miniDetails = miniItem('details', 'Details', MINI_ICONS.details, ()=> pDet
 const miniShuffle = miniItem('shuffle', 'Shuffle', GM.ui.icons.shuffle, ()=> pShuffle.click(), {keepOpen: true});
 const miniRepeat = miniItem('repeat', 'Repeat', MINI_ICONS.repeat, ()=> pRepeat.click(), {keepOpen: true});
 const miniViz = miniItem('viz', 'Full screen', MINI_ICONS.viz, ()=> GM.visualizer && GM.visualizer.open());
+// The player's add-to-playlist menus leave out playlists the app generates itself.
+const PLAYER_HIDE_PLAYLISTS = ['_instant', '_automatic'];
 const miniPlaylist = miniItem('playlist', 'Add to playlist', MINI_ICONS.playlist, (b, e)=>{
   // The picker closes on any outside click, including the one that is still travelling up to the document: stop it here.
   e.stopPropagation();
-  GM.playlistPicker.open({ anchor: miniMore, getTrackIds: currentIds });
+  GM.playlistPicker.open({ anchor: miniMore, getTrackIds: currentIds, hideSuffixes: PLAYER_HIDE_PLAYLISTS });
 });
 const miniLit = (btn, on, text)=>{
   btn.classList.toggle('is-active', !!on);
@@ -196,10 +198,10 @@ GM.queue.subscribe(()=>{ if(!miniTray.hidden) syncMiniTray(); });
 // desktop bar (before the artist button), one in the top-right glyph cluster of the minimized player (the floating player and the
 // phone dock), between the Auto DJ glyph and the full screen glyph.
 const currentIds = ()=> currentTrackId !== null ? [currentTrackId] : [];
-const pPlaylistBtn = GM.playlistPicker.button({ getTrackIds: currentIds, class: 'p-playlist-btn player-control' });
+const pPlaylistBtn = GM.playlistPicker.button({ getTrackIds: currentIds, class: 'p-playlist-btn player-control', hideSuffixes: PLAYER_HIDE_PLAYLISTS });
 pPlaylistBtn.id = 'pPlaylistBtn';
 document.getElementById('pArtistBtn').before(pPlaylistBtn);
-const miniPlaylistBtn = GM.playlistPicker.button({ getTrackIds: currentIds, class: 'p-mini-playlist' });
+const miniPlaylistBtn = GM.playlistPicker.button({ getTrackIds: currentIds, class: 'p-mini-playlist', hideSuffixes: PLAYER_HIDE_PLAYLISTS });
 miniPlaylistBtn.id = 'pMiniPlaylist';
 miniPlaylistBtn.addEventListener('click', e => e.stopPropagation());     // never expands the sheet (the cluster's own rule)
 miniActions.querySelector('#pMiniDj').after(miniPlaylistBtn);

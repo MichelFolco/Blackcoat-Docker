@@ -73,6 +73,7 @@ export async function mount(el) {
   resetBtn = ui.button({ label: "Sort by name", tone: "ghost", onClick: resetOrder });
   resetBtn.style.display = "none";
   const page = ui.page(root, { title: "Playlists", subtitle: "Playlists from Navidrome", actions: [resetBtn, reorderBtn] });
+  page.page.classList.add("page--captioned");
   subtitleEl = page.head && page.head.querySelector(".page-subtitle");
   page.body.innerHTML = `
     <div class="pl-sections"></div>

@@ -61,6 +61,7 @@ function search() {
   lastSig = "";
   introEl.hidden = true;
   grid.hidden = false;
+  grid.innerHTML = emptyState("Looking for suggestions…");
   syncUi();
   load();
 }
@@ -76,7 +77,7 @@ export function mount(root) {
   presetSel = GM.h("select", { class: "discover-preset", "aria-label": "Based on", title: "Based on" });
   presetSel.innerHTML = PRESETS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
   const slider = GM.h("label", { class: "discover-deep", title: "Right: fewer listeners and stronger links count for more" });
-  slider.innerHTML = `<span>Deep cuts:</span><input type="range" min="0" max="1" step="0.5" value="${st.deep}" aria-label="Deep cuts">`;
+  slider.innerHTML = `<span>Deep cuts:</span><em>Familiar</em><input type="range" min="0" max="1" step="0.5" value="${st.deep}" aria-label="Deep cuts, from familiar to obscure"><em>Obscure</em>`;
   goBtn = ui.button({ label: "Search", tone: "soft", title: "Find similar artists", onClick: () => search() });
   goBtn.classList.add("m-glyph", "m-glyph--search");   // a phone shows the glyph alone
   goBtn.setAttribute("aria-label", "Search");
@@ -86,7 +87,7 @@ export function mount(root) {
 
   sliderEl = slider;
   sourceEl = GM.h("div", { class: "discover-source", role: "group", "aria-label": "Suggestions from" });
-  sourceEl.innerHTML = [["listenbrainz", "ListenBrainz"], ["audiomuse", "AudioMuse AI"]].map(([v, t]) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--ghost" data-source="${v}">${t}</button>`).join("");
+  sourceEl.innerHTML = [["listenbrainz", "Similar listeners", "ListenBrainz"], ["audiomuse", "Similar sound", "AudioMuse"]].map(([v, t, engine]) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--ghost" data-source="${v}">${t}<small class="discover-engine">${engine}</small></button>`).join("");
   sourceEl.addEventListener("click", (e) => { const b = e.target.closest("button:not([disabled])"); if (b) { st.source = b.dataset.source; pending(); } });
   // The preset has its own removable pill: a ranking such as "50 most played" is not a filter condition.
   presetPill = GM.h("span", { class: "filter-pill" });
@@ -134,18 +135,17 @@ export function mount(root) {
   place();
 
   el.innerHTML = `<progress class="discover-progress" max="1" hidden aria-label="Fetching ListenBrainz data"></progress>
-    <ol class="dl-steps discover-intro">
-      <li><strong>Set filters</strong><span>Filter your tracks, or pick a Based on preset. The artists behind those tracks are the starting point.</span></li>
-      <li><strong>Choose a source</strong><span>ListenBrainz uses collaborative filtering, based on patterns of what you and similar listeners play, to generate recommendations. AudioMuse uses sonic analysis, based on tempo, energy, timbre and audio embeddings, to find artists in your library that sound similar and propose new artists based on those. It works on 25 artists or fewer: narrow the filters or pick a Based on preset until the selection fits.</span></li>
-      <li><strong>Set Deep cuts</strong><span>Left favours artists similar to many of your artists: familiar, safe picks. Right favours artists with a few strong links and fewer listeners: lesser-known finds.</span></li>
-      <li><strong>Search</strong><span>Press Search or Enter. Changing a filter, preset or source does not search by itself; Deep cuts re-sorts the suggestions at once. Clear returns to these instructions.</span></li>
-    </ol>
-    <div class="album-grid artist-grid discover-grid" hidden></div>`;
-  grid = el.querySelector(".discover-grid");
+    <div class="discover-intro"><p class="intro-lead">Find artists you don't own yet.</p><ol class="dl-steps">
+      <li><strong>Pick a starting point</strong><span>Set filters or a Based on preset. The artists behind those tracks seed the search.</span></li>
+      <li><strong>Choose a source</strong><span><b class="is-lb">Similar listeners</b> (ListenBrainz) recommends from what people with similar taste play.<br><b class="is-am">Similar sound</b> (AudioMuse) finds library artists that sound like your selection, by tempo, energy and timbre, then proposes new artists from them. Limit: 25 artists.</span></li>
+      <li><strong>Set Deep cuts</strong><span>Familiar favours artists linked to many of yours. Obscure favours fewer listeners and a few strong links.</span></li>
+      <li><strong>Press Search</strong><span>Only Search or Enter starts a search. Deep cuts re-sorts results at once; Clear returns here.</span></li>
+    </ol></div>
+    <div class="discover-results" hidden></div>`;
+  grid = el.querySelector(".discover-results");
   introEl = el.querySelector(".discover-intro");
   progressEl = el.querySelector("progress");
   el.addEventListener("click", onClick);
-  el.addEventListener("keydown", onKey);
   grid.addEventListener("error", onImageError, true);
   document.addEventListener("click", closeTipOutside);
   document.addEventListener("keydown", closeTipKey);
@@ -164,7 +164,7 @@ export function unmount() {
   if (menu) menu.destroy();
   if (phone) phone.removeEventListener("change", place);
   if (toolbar) toolbar.el.remove();
-  if (el) { el.removeEventListener("click", onClick); el.removeEventListener("keydown", onKey); }
+  if (el) { el.removeEventListener("click", onClick); }
   el = grid = progressEl = toolbar = field = menu = goBtn = introEl = pillsRow = null;
   applied = null;
   amReason = "";
@@ -180,20 +180,15 @@ function showTip(anchor) {
   const names = JSON.parse(anchor.dataset.why);
   closeTip();
   tip = GM.h("div", { class: "discover-tip", role: "tooltip" });
-  tip.innerHTML = `<div class="view-menu-title">Sounds like</div>${names.map((n) => `<div>${escapeHtml(n)}</div>`).join("")}`;
+  tip.innerHTML = `<div class="view-menu-title">Linked to</div>${names.map((n) => `<div>${escapeHtml(n)}</div>`).join("")}`;
   document.body.append(tip);
   const r = anchor.getBoundingClientRect(), h = tip.offsetHeight;
   tip.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - tip.offsetWidth - 8))}px`;
   tip.style.top = `${r.bottom + h + 8 > window.innerHeight ? Math.max(8, r.top - h - 4) : r.bottom + 4}px`;
 }
 
-function onKey(ev) {
-  if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches('.album-card-art[data-act="open"]')) { ev.preventDefault(); ev.target.click(); }
-}
-
 function onImageError(ev) {
   if (ev.target.tagName !== "IMG") return;
-  ev.target.closest(".album-card-art").classList.add("no-art");
   ev.target.remove();
 }
 
@@ -205,7 +200,9 @@ async function onClick(ev) {
   const card = btn && btn.closest("[data-mbid]");
   if (!card) return;
   const { mbid, name } = card.dataset;
-  if (btn.dataset.act === "open") {
+  if (btn.dataset.act === "seed") {
+    window.GM.detail.open("artist", { artist: btn.dataset.seed });
+  } else if (btn.dataset.act === "open") {
     window.GM.detail.open("artist", mbid ? { artist: name, mbid } : { artist: name });
   } else if (btn.dataset.act === "hide") {
     await api.post("/api/artists/discover/hide", { mbid, name });
@@ -249,6 +246,7 @@ function render(d) {
   toolbar.el.hidden = d.enabled === false;
   progressEl.hidden = !(s.running || s.pop_running || s.am_running);
   if (s.running && s.total) progressEl.value = s.done / s.total; else progressEl.removeAttribute("value");
+  grid.dataset.source = d.source || "";
   if (!d.enabled) { grid.innerHTML = emptyState("Turn on ListenBrainz in Settings to get artist suggestions."); return; }
   if (d.error) { grid.innerHTML = emptyState(escapeHtml(d.error)); return; }
 
@@ -259,7 +257,7 @@ function render(d) {
   hiddenBtn.textContent = st.showHidden ? "Back to suggestions" : `Hidden artists (${d.hidden_count})`;
 
   if (st.showHidden) {
-    grid.innerHTML = d.hidden.length ? d.hidden.map(hiddenCard).join("") : `<div class="empty-state">Nothing is hidden.</div>`;
+    grid.innerHTML = d.hidden.length ? `<div class="discover-list">${d.hidden.map(hiddenCard).join("")}</div>` : `<div class="empty-state">Nothing is hidden.</div>`;
     return;
   }
   if (!d.items.length) {
@@ -271,40 +269,47 @@ function render(d) {
             : "No suggestions for this filter. Widen it or move the slider towards Deep cuts.");
     return;
   }
-  grid.innerHTML = d.items.map(card).join("");
+  const max = Math.max(...d.items.map((a) => a.support));
+  const top = d.items.slice(0, 3), rest = d.items.slice(3);
+  const how = d.source === "audiomuse" ? "Similar sound" : "Similar listeners";
+  grid.innerHTML = `<h2 class="discover-head">Top picks <span>${how}</span></h2>
+    <div class="discover-spot">${top.map((a, i) => card(a, i, max)).join("")}</div>
+    ${rest.length ? `<h2 class="discover-head">More to explore <span>${rest.length} artists</span></h2>
+    <div class="discover-list">${rest.map((a, i) => card(a, i + 3, max)).join("")}</div>` : ""}`;
 }
 
 const BLOCK_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>`;
 
-// The picture (and the name) open the artist's details; the block glyph on the picture's top right hides the artist.
-function card(a) {
-  const extra = a.because.length - 3;
-  const because = `Sounds like ${a.because.slice(0, 3).join(", ")}${extra > 0 ? ` +${extra}` : ""}`;
+// One suggestion. The first three are drawn large (.discover-spot), the rest as compact rows: same markup.
+// The library artists behind it are buttons that open their details; the bar compares how many there are.
+function card(a, index, max) {
   const name = escapeHtml(a.name);
-  const fallback = a.owned ? `/api/tracks/${encodeURIComponent(a.cover_track_id)}/cover?size=400` : "";
-  const src = !a.owned ? `/api/artists/discover/image?mbid=${encodeURIComponent(a.mbid)}`
-    : a.image_art ? `/api/artists/image?art=${encodeURIComponent(a.image_art)}&size=400` : fallback;
+  const shown = index < 3 ? 3 : 2, extra = a.because.length - shown;
+  const chips = a.because.slice(0, shown).map((n) => `<button type="button" class="discover-chip" data-act="seed" data-seed="${escapeHtml(n)}" title="Open ${escapeHtml(n)}">${escapeHtml(n)}</button>`).join("");
+  const more = extra > 0 ? `<button type="button" class="discover-chip discover-why" data-why="${escapeHtml(JSON.stringify(a.because))}" aria-label="Show all ${a.because.length} artists">+${extra}</button>` : "";
   return `
-    <div class="album-card artist-card discover-card" data-mbid="${escapeHtml(a.mbid || "")}" data-name="${name}">
-      <div class="album-card-art" data-act="open" role="button" tabindex="0" title="Open ${name}">
-        <img src="${src}" loading="lazy" alt="">
-        ${a.owned ? "" : `<button type="button" class="discover-block" data-act="hide" title="Do not suggest ${name} again" aria-label="Do not suggest ${name} again">${BLOCK_ICON}</button>`}
+    <article class="discover-card" data-mbid="${escapeHtml(a.mbid)}" data-name="${name}">
+      <div class="discover-pic">
+        <button type="button" class="discover-art" data-act="open" title="Open ${name}" aria-label="Open ${name}">
+          <span aria-hidden="true">${escapeHtml([...a.name][0] || "?")}</span>
+          <img src="/api/artists/discover/image?mbid=${encodeURIComponent(a.mbid)}" loading="lazy" alt="">
+        </button>
+        <b class="discover-rank">${index + 1}</b>
       </div>
-      <div class="album-card-info">
-        <div class="album-card-title" data-act="open"><span class="album-card-title-text">${name}</span></div>
-        <button type="button" class="album-card-artist discover-why" data-why="${escapeHtml(JSON.stringify(a.because))}">${escapeHtml(because)}</button>
-        ${a.listeners != null ? `<div class="artist-card-origin">${count(a.listeners)} listeners</div>` : ""}
+      <div class="discover-body">
+        <button type="button" class="discover-name" data-act="open">${name}</button>
+        <div class="discover-facts">Linked to ${a.support} of your artist${a.support === 1 ? "" : "s"}${a.listeners != null ? `<span>${count(a.listeners)} listeners</span>` : ""}</div>
+        <div class="discover-meter" aria-hidden="true"><i style="width:${Math.round(100 * a.support / max)}%"></i></div>
+        <div class="discover-chips">${chips}${more}</div>
       </div>
-    </div>`;
+      <button type="button" class="discover-block" data-act="hide" title="Do not suggest ${name} again" aria-label="Do not suggest ${name} again">${BLOCK_ICON}</button>
+    </article>`;
 }
 
 function hiddenCard(a) {
   return `
-    <div class="album-card artist-card discover-card" data-mbid="${escapeHtml(a.mbid)}" data-name="${escapeHtml(a.name)}">
-      <div class="album-card-art no-art"></div>
-      <div class="album-card-info">
-        <div class="album-card-title"><span class="album-card-title-text">${escapeHtml(a.name)}</span></div>
-        <div class="discover-actions"><button type="button" class="ui-btn ui-btn--tint" data-act="restore">Restore</button></div>
-      </div>
+    <div class="discover-card is-hidden" data-mbid="${escapeHtml(a.mbid)}" data-name="${escapeHtml(a.name)}">
+      <span class="discover-name">${escapeHtml(a.name)}</span>
+      <button type="button" class="ui-btn ui-btn--sm ui-btn--tint" data-act="restore">Restore</button>
     </div>`;
 }

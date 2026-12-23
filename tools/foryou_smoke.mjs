@@ -32,29 +32,35 @@ const track = (n) => ({ key: 't:t' + n, kind: 'track', title: 'Track ' + n, sub:
 const base = (id, type, template, over = {}) => ({ id, type, name: id, title: id, description: 'About ' + id, category: 'x', template, rotation: 'D', status: 'ready', message: '', quiet: false, params: {}, items: [], ...over });
 
 const page = {
-  settings: { favorites: 'starred_rated_top', hide_empty: true },
+  settings: { fav_hearted: false, fav_rating: 3, fav_top: 0, hide_empty: true, preview: 5 },
   shelves: [
-    base('cont', 'continue_listening', 'resume', { rotation: 'E', items: [
-      { key: 'q:q1', kind: 'queue', title: 'Queue Song', sub: 'Artist', reason: 'Where you stopped · 3 more up next', track_ids: ['q1', 'q2'], cover_track_id: 'q1', lead: lead('q1') },
-      { ...album(7), reason: 'You stopped at track 2 of 9' }] }),
-    base('dj_stations', 'dj_stations', 'stations', { rotation: 'F', params: { size: 30 }, items: [{ key: 's:favorites', kind: 'station', title: 'Favorites', sub: 'x', reason: 'Blackcoat DJ', preset: 'favorites' }] }),
-    base('dormant', 'dormant_favorites', 'albums', { rotation: 'S', items: [album(1), album(2)] }),
-    base('art', 'sounds_like_artist', 'artists', { items: [{ key: 'r:beta', kind: 'artist', title: 'Beta', sub: '9 tracks', reason: 'Sounds like Alpha', track_ids: ['b1'], cover_track_id: 'b1', image_art: 'ar-77', lead: lead('b1', { album_artist_id: '77' }) }, { key: 'r:nopic', kind: 'artist', title: 'No picture', sub: '2 tracks', reason: 'x', track_ids: ['n1'], cover_track_id: 'n1', image_art: '', lead: lead('n1') }] }),
-    base('empty_one', 'never_played', 'albums', { status: 'empty', message: 'Nothing here.' }),
-    base('quiet_one', 'instant_mixes', 'mixes', { status: 'unavailable', quiet: true, message: 'AudioMuse is not reachable.' }),
-    base('sound', 'your_sound', 'tracks', { status: 'pending' }),
-    base('later', 'deep_cuts', 'tracks', { status: 'pending' }),
-    base('mixedt', 'deep_cuts', 'tracks', { items: [track(8), { ...track(9), reason: 'Another reason' }] }),
-    base('apl', 'automatic_playlists', 'mixes', { rotation: 'C', category: 'Sonic', refresh: 'clustering', status: 'empty', message: 'No playlists yet. Use refresh.' }),
+    base('dj_sets', 'dj_sets', 'stations', { rotation: 'F', category: 'Algorithm', algorithm: 'Blackcoat DJ', items: [{ key: 's:fav_new', kind: 'station', title: 'Favorites + New', sub: 'Favorites + Never played · 1 in 3 · 30 tracks', reason: 'Blackcoat DJ', set: 'fav_new' }] }),
+    base('dormant', 'forgotten_gems', 'albums', { rotation: 'S', category: 'Collection', items: [album(1), album(2)] }),
+    base('big', 'recently_added', 'albums', { rotation: 'S', category: 'Collection', items: [3, 4, 5, 6, 7, 8, 9, 10].map(album) }),
+    base('art', 'sounds_like_artist', 'artists', { category: 'Algorithm', algorithm: 'AudioMuse AI', items: [{ key: 'r:beta', kind: 'artist', title: 'Beta', sub: '9 tracks', reason: 'Sounds like Alpha', track_ids: ['b1'], cover_track_id: 'b1', image_art: 'ar-77', lead: lead('b1', { album_artist_id: '77' }) }, { key: 'r:nopic', kind: 'artist', title: 'No picture', sub: '2 tracks', reason: 'x', track_ids: ['n1'], cover_track_id: 'n1', image_art: '', lead: lead('n1') }] }),
+    base('empty_one', 'backlog', 'albums', { status: 'empty', message: 'Nothing here.' }),
+    base('mm', 'mood_mixes', 'mixes', { category: 'Algorithm', algorithm: 'AudioMuse AI', items: [{ key: 'm:1', kind: 'mix', title: 'Wistful · Rainy day', sub: '12 tracks', reason: '“wistful hazy piano, slow, rainy day”', query: 'wistful hazy piano, slow, rainy day', saveable: true, track_ids: ['m1', 'm2'], cover_track_id: 'm1', lead: lead('m1') }, { key: 'm:2', kind: 'mix', title: 'Calm', sub: '3 tracks', reason: 'x', track_ids: ['m3'], cover_track_id: 'm3', lead: lead('m3') }] }),
+    base('quiet_one', 'mood_mixes', 'mixes', { status: 'unavailable', quiet: true, message: 'AudioMuse is not reachable.' }),
+    base('sound', 'sonic_fingerprint', 'tracks', { status: 'pending' }),
+    base('later', 'because_you_love', 'tracks', { status: 'pending' }),
+    base('mixedt', 'because_you_love', 'tracks', { items: [track(8), { ...track(9), reason: 'Another reason' }] }),
+    base('apl', 'automatic_playlists', 'mixes', { rotation: 'C', category: 'Algorithm', refresh: 'clustering', status: 'empty', message: 'No playlists yet. Use refresh.' }),
   ],
 };
-const built = { sound: base('sound', 'your_sound', 'tracks', { items: [track(1), track(2), track(3)] }), later: base('later', 'deep_cuts', 'tracks', { status: 'error', message: 'It broke.' }) };
+const built = { sound: base('sound', 'sonic_fingerprint', 'tracks', { items: [track(1), track(2), track(3)] }), later: base('later', 'because_you_love', 'tracks', { status: 'error', message: 'It broke.' }) };
 const catalog = { types: [
-  { id: 'dormant_favorites', name: 'Dormant favorites', description: 'd', category: 'Rediscovery', template: 'albums', rotation: 'S', available: true, reason: '', params: [{ key: 'months', label: 'Dormant for', kind: 'choice', default: 6, choices: [{ value: 3, label: '3 months' }, { value: 6, label: '6 months' }] }, { key: 'count', label: 'Items', kind: 'int', default: 8, min: 3, max: 20 }] },
-  { id: 'loved_albums', name: 'Loved albums', description: 'd', category: 'Rediscovery', template: 'albums', rotation: 'D', available: true, reason: '', params: [{ key: 'sort', label: 'Order', kind: 'choice', default: 'random', choices: [{ value: 'random', label: 'Random' }, { value: 'least_played', label: 'Least played first' }] }, { key: 'count', label: 'Items', kind: 'int', default: 8, min: 3, max: 20 }] },
-  { id: 'your_sound', name: 'Your sound', description: 'd', category: 'Sonic', template: 'tracks', rotation: 'D', available: false, reason: 'Needs AudioMuse.', params: [] },
-], settings: [{ key: 'hide_empty', label: 'Hide shelves with nothing to show', kind: 'bool', default: true, choices: [], min: 0, max: 0 }] };
-let layout = [{ id: 'dormant', type: 'dormant_favorites', enabled: true, title: '', params: { months: 6, count: 8 } }, { id: 'sound', type: 'your_sound', enabled: true, title: '', params: {} }];
+  { id: 'forgotten_gems', name: 'Forgotten Gems', description: 'd', category: 'Collection', template: 'albums', rotation: 'S', available: true, reason: '', params: [{ key: 'months', label: 'Dormant for', kind: 'choice', default: 6, choices: [{ value: 3, label: '3 months' }, { value: 6, label: '6 months' }] }, { key: 'count', label: 'Items', kind: 'int', default: 8, min: 3, max: 50 }] },
+  { id: 'hearted_albums', name: 'Hearted Albums', description: 'd', category: 'Collection', template: 'albums', rotation: 'D', available: true, reason: '', params: [{ key: 'sort', label: 'Order', kind: 'choice', default: 'random', choices: [{ value: 'random', label: 'Random' }, { value: 'least_played', label: 'Least played first' }] }, { key: 'count', label: 'Items', kind: 'int', default: 8, min: 3, max: 50 }] },
+  { id: 'dj_sets', name: 'DJ Sets', description: 'd', category: 'Algorithm', algorithm: 'Blackcoat DJ', template: 'stations', rotation: 'F', available: true, reason: '', params: [], editor: 'sets',
+    editor_options: { bases: [{ value: 'favorites', label: 'Favorites' }, { value: 'recent', label: 'Recently added' }], twists: [{ value: 'never_played', label: 'Never played' }, { value: 'sonic', label: 'Sonic neighbors' }],
+      ratios: [{ value: 3, label: '1 in 3' }], max: 5, length: [10, 60, 30], presets: [1, 2, 3, 4, 5].map((n) => ({ id: 'p' + n, preset: 'p' + n, name: 'Preset ' + n, base: 'favorites', twist: 'never_played', ratio: 3, length: 30 })) } },
+  { id: 'sonic_fingerprint', name: 'Sonic Fingerprint', description: 'd', category: 'Algorithm', algorithm: 'AudioMuse AI', template: 'tracks', rotation: 'D', available: false, reason: 'Needs AudioMuse.', params: [] },
+], settings: [
+  { key: 'fav_hearted', label: '♥ Hearted tracks', kind: 'bool', default: false, choices: [], min: 0, max: 0 },
+  { key: 'fav_rating', label: 'Minimum rating', kind: 'choice', default: 3, choices: [{ value: 0, label: 'Off' }, { value: 3, label: '3 stars' }, { value: 4, label: '4 stars' }], min: 0, max: 0 },
+  { key: 'hide_empty', label: 'Hide shelves with nothing to show', kind: 'bool', default: true, choices: [], min: 0, max: 0 },
+  { key: 'preview', label: 'Items shown per shelf', kind: 'int', default: 5, choices: [], min: 3, max: 12 }] };
+let layout = [{ id: 'dormant', type: 'forgotten_gems', enabled: true, title: '', params: { months: 6, count: 8 } }, { id: 'sound', type: 'sonic_fingerprint', enabled: true, title: '', params: {} }];
 
 const calls = [], played = [], queued = [], toasts = [], clusterCalls = [];
 const cluster = { next: () => ({ state: 'idle' }) };
@@ -66,18 +72,20 @@ window.GM.api = {
     if (url.startsWith('/api/foryou/clustering')) { clusterCalls.push(url); return cluster.next(url); }
     if (m) return built[m[1]];
     if (url === '/api/foryou/catalog') return catalog;
-    if (url === '/api/foryou/layout') return { layout, settings: { favorites: 'starred_rated_top', hide_empty: true } };
+    if (url === '/api/foryou/layout') return { layout, settings: { fav_hearted: false, fav_rating: 3, fav_top: 0, hide_empty: true, preview: 5 } };
     if (url.startsWith('/api/tracks/by-ids')) return [lead('t1')];
     throw new Error('unexpected ' + url);
   },
-  post: async (url, body) => { calls.push('POST ' + url + ' ' + JSON.stringify(body)); if (url === '/api/foryou/station') return { track_ids: ['s1', 's2'], lead: lead('s1') }; return {}; },
-  put: async (url, body) => { calls.push('PUT ' + url); layout = body.layout.map((r, i) => ({ ...r, id: r.id || 'new' + i })); return { layout, settings: body.settings }; },
+  post: async (url, body) => { calls.push('POST ' + url + ' ' + JSON.stringify(body)); if (url === '/api/foryou/set') return { track_ids: ['s1', 's2'], lead: lead('s1') }; if (url === '/api/playlists') return { playlist: { id: 'p9', name: body.name } }; if (url === '/api/foryou/counts') return { tracks_qualify: 1234, tracks_total: 5000, artists_qualify: 312, artists_total: 1480 }; return {}; },
+  put: async (url, body) => { calls.push('PUT ' + url); layout = body.layout.map((r, i) => ({ ...r, id: r.id || 'new' + i, data: r.data === null || r.data === undefined ? (r.type === 'dj_sets' ? [1, 2, 3, 4, 5].map((n) => ({ id: 'p' + n, preset: 'p' + n, name: 'Preset ' + n, base: 'favorites', twist: 'never_played', ratio: 3, length: 30 })) : undefined) : r.data })); return { layout, settings: body.settings }; },
 };
 window.GM.ui.toast = (m) => toasts.push(m);
 window.GM.ui.confirm = async () => true;
+window.GM.ui.prompt = async (o) => { window.__prompt = o; return 'My mix'; };
 const started = [];
 window.GM.player = { play: (t, o) => played.push({ id: t.id, queue: o.queue, label: o.element.label }), startTrack: (t) => started.push(t.id), currentId: () => null, refresh() {} };
-window.GM.queue = { tooMany: () => false, add: async (ids, o) => { queued.push({ ids, label: o.element.label }); } };
+const shuffles = [];
+window.GM.queue = { tooMany: () => false, add: async (ids, o) => { queued.push({ ids, label: o.element.label }); }, setShuffle: async (on) => { shuffles.push(on); } };
 window.GM.detail = { open: (kind, o) => { window.__detail = { kind, ...o }; } };
 window.GM.playlistPicker = { button: () => window.document.createElement('button') };
 
@@ -98,15 +106,14 @@ window.__fy.mount($('#root'));
 await flush();
 
 const ids = $$('.fy-shelf').map((e) => e.dataset.shelf);
-check('shelves are drawn in order; empty and quiet ones are hidden', ids.join() === 'cont,dj_stations,dormant,art,sound,later,mixedt,apl', ids);
-check('Continue draws a card for the queue and one for the album, and has no refresh button', $$('.fy-shelf[data-shelf="cont"] .fy-resume').length === 2 && !$('.fy-shelf[data-shelf="cont"] .fy-refresh') && /3 more up next/.test($('.fy-resume').textContent));
+check('shelves are drawn in order; empty and quiet ones are hidden', ids.join() === 'dj_sets,dormant,big,art,mm,sound,later,mixedt,apl', ids);
 check('pending shelves were filled in page order', calls.filter((c) => c.includes('/shelf/')).join() === 'GET /api/foryou/shelf/sound?hour=' + new window.Date().getHours() + ',GET /api/foryou/shelf/later?hour=' + new window.Date().getHours(), calls);
 check('album shelf draws cards with the reason', $$('.fy-shelf[data-shelf="dormant"] .fy-card').length === 2 && /8 months ago/.test($('.fy-card-reason').textContent));
 check('track shelf draws its rows; a reason every row shares is not repeated per row', $$('.fy-shelf[data-shelf="sound"] .fy-track').length === 3 && !$('.fy-shelf[data-shelf="sound"] .fy-track-reason'));
 check('rows with different reasons show them', $$('.fy-shelf[data-shelf="mixedt"] .fy-track-reason').length === 2);
 check('no per-item play or queue buttons on cards, rows or Continue', !$('.fy-card .p-playpause, .fy-card [data-act="add"], .fy-track .p-playpause, .fy-track [data-act="add"], .fy-resume .p-playpause'));
 check('a shelf that failed shows its message and a retry', /It broke/.test($('.fy-shelf[data-shelf="later"]').textContent) && !!$('.fy-shelf[data-shelf="later"] .ui-btn'));
-check('stations have no refresh button, daily shelves do', !$('.fy-shelf[data-shelf="dj_stations"] .fy-refresh') && !!$('.fy-shelf[data-shelf="sound"] .fy-refresh'));
+check('stations have no refresh button, daily shelves do', !$('.fy-shelf[data-shelf="dj_sets"] .fy-refresh') && !!$('.fy-shelf[data-shelf="sound"] .fy-refresh'));
 
 const artImgs = $$('.fy-shelf[data-shelf="art"] .fy-card-art img');
 check('an artist card shows the artist picture, not the album cover', artImgs[0].getAttribute('src') === '/api/artists/image?art=ar-77&size=400', artImgs[0].getAttribute('src'));
@@ -115,10 +122,6 @@ artImgs[0].dispatchEvent(new window.Event('error'));
 check('a failed artist picture falls back to the album cover', /\/api\/tracks\/b1\/cover/.test(artImgs[0].getAttribute('src')), artImgs[0].getAttribute('src'));
 artImgs[0].dispatchEvent(new window.Event('error'));
 check('and when the cover fails too the card shows the empty state', $('.fy-shelf[data-shelf="art"] .fy-card-art').classList.contains('is-empty'));
-$('.fy-shelf[data-shelf="cont"] .fy-resume--queue').click();
-check('the queue card resumes the device\'s current track without touching its queue', started.join() === 'q1' && played.length === 0, { started, played });
-$('.fy-shelf[data-shelf="cont"] .fy-resume--album').click();
-check('the album card plays the rest of the album', played.length === 1 && played[0].id === 'a71' && played[0].queue.join() === 'a71,a72', played);
 played.length = 0;
 $('.fy-shelf[data-shelf="dormant"] .fy-card .fy-card-art').click();
 check('clicking a card plays the album from its first track', played.length === 1 && played[0].id === 'a11' && played[0].queue.join() === 'a11,a12' && /For you/.test(played[0].label), played);
@@ -129,15 +132,44 @@ check('clicking a track row plays from itself, the rest of the shelf follows', p
 const enterRow = $$('.fy-shelf[data-shelf="sound"] .fy-track')[0];
 enterRow.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
 check('Enter on a focused row plays it', played[played.length - 1].id === 't1', played[played.length - 1]);
-$('.fy-shelf[data-shelf="dj_stations"] .fy-tile').click();
+$('.fy-shelf[data-shelf="dj_sets"] .fy-tile').click();
 await flush();
-check('a station asks the server and plays what comes back', calls.some((c) => c === 'POST /api/foryou/station {"preset":"favorites","size":30}') && played[played.length - 1].id === 's1' && /DJ station/.test(played[played.length - 1].label), played);
+check('a set asks the server for that set of that shelf and plays what comes back', calls.some((c) => c === 'POST /api/foryou/set {"shelf":"dj_sets","set":"fav_new"}') && played[played.length - 1].id === 's1' && /DJ set · Favorites \+ New/.test(played[played.length - 1].label), played);
+
+// 1.6.0: eyebrow, totals, preview, Play / Shuffle
+check('the eyebrow names the algorithm, or the category when there is none', $('.fy-shelf[data-shelf="art"] .fy-shelf-eyebrow').textContent.startsWith('AudioMuse AI') && $('.fy-shelf[data-shelf="dormant"] .fy-shelf-eyebrow').textContent.startsWith('Collection'));
+check('an album shelf header totals albums and tracks of the whole shelf', $('.fy-shelf[data-shelf="big"] .fy-shelf-count').textContent === '8 albums · 16 tracks', $('.fy-shelf[data-shelf="big"] .fy-shelf-count').textContent);
+check('only the preview (5) is drawn, with a Show all button', $$('.fy-shelf[data-shelf="big"] .fy-card').length === 5 && /Show all 8/.test($('.fy-shelf[data-shelf="big"] .fy-more').textContent));
+$('.fy-shelf[data-shelf="big"] .fy-more button').click();
+check('Show all draws every item, Show less goes back', $$('.fy-shelf[data-shelf="big"] .fy-card').length === 8 && /Show less/.test($('.fy-shelf[data-shelf="big"] .fy-more').textContent));
+$('.fy-shelf[data-shelf="big"] .fy-more button').click();
+check('a shelf within the preview has no Show all', !$('.fy-shelf[data-shelf="dormant"] .fy-more') && $$('.fy-shelf[data-shelf="big"] .fy-card').length === 5);
+played.length = 0;
+$('.fy-shelf[data-shelf="big"] .play-actions-play').click();
+await flush();
+check('Play turns shuffle off and plays every item of the shelf in order, not just the preview', shuffles[shuffles.length - 1] === false && played.length === 1 && played[0].queue.length === 16 && played[0].queue[0] === 'a31', played[0] && played[0].queue.length);
+$('.fy-shelf[data-shelf="big"] .play-actions-shuffle').click();
+await flush();
+check('Shuffle turns shuffle on and also uses every item', shuffles[shuffles.length - 1] === true && played[1].queue.length === 16, played[1] && played[1].queue.length);
+check('the settings glyph, the stations tile and Play on a station shelf: stations have no Play bar', !$('.fy-shelf[data-shelf="dj_sets"] .play-actions'));
+
+// Mood Mixes: only generated mixes carry a Save button
+check('a generated mix has a Save button, a plain one does not', $$('.fy-shelf[data-shelf="mm"] .fy-card-save').length === 1);
+played.length = 0;
+$('.fy-shelf[data-shelf="mm"] .fy-card-save').click();
+await flush();
+check('Save asks for a name prefilled with the mix title and the date, and does not play', /^Wistful · Rainy day \d{4}-\d{2}-\d{2}$/.test(window.__prompt.value) && played.length === 0, window.__prompt && window.__prompt.value);
+check('the playlist is saved with the _instant suffix, the query as its description and the mix tracks', calls.some((c) => c === 'POST /api/playlists ' + JSON.stringify({ name: 'My mix_instant', comment: 'wistful hazy piano, slow, rainy day', public: false, track_ids: ['m1', 'm2'] })), calls.slice(-3));
 
 // Customize
 const btn = $$('.page-actions button').find((b) => /Customize/.test(b.textContent));
 btn.click();
 await flush();
-check('Customize opens with your shelves and the store', $$('.fy-cust-row').length === 2 && $$('.fy-store-item').length === 3);
+check('Customize starts with the Global favorite definition, then the page checkbox, then the shelves', (() => { const hs = $$('.fy-cust-h').map((e) => e.textContent); return hs[0] === 'Global favorite definition' && hs[1] === 'Your shelves'; })());
+check('the page checkbox sits before its label (left aligned)', $('.fy-field--bool').firstElementChild.tagName === 'INPUT');
+await new Promise((r) => setTimeout(r, 300));
+check('a live count says how many tracks qualify', /1,234 of 5,000 tracks qualify/.test($('.fy-cust-count').textContent), $('.fy-cust-count').textContent);
+check('Customize opens with your shelves and the store', $$('.fy-cust-row').length === 2 && $$('.fy-store-item').length === 4);
 check('a shelf that needs a missing service says so and cannot be added', $$('.fy-store-item').some((e) => /Needs AudioMuse/.test(e.textContent) && e.querySelector('button').disabled));
 // drag: the rows get fake geometry (jsdom has none): 50px each, in document order
 window.Element.prototype.getBoundingClientRect = function () {
@@ -180,28 +212,55 @@ subInput.value = 'My line'; subInput.dispatchEvent(new window.Event('input'));
 await new Promise((r) => setTimeout(r, 400));
 check('an edited subtitle is saved with the shelf', layout.some((r) => r.subtitle === 'My line'), layout);
 const storeRow = (name) => $$('.fy-store-item').find((e) => new RegExp(name).test(e.textContent));
-check('a shelf already on the page is dimmed and counted, but can still be added', storeRow('Dormant favorites').classList.contains('is-added') && /×1/.test(storeRow('Dormant favorites').querySelector('.fy-store-count').textContent) && !storeRow('Dormant favorites').querySelector('button').disabled);
-check('a shelf not on the page has no count', !storeRow('Loved albums').querySelector('.fy-store-count') && !storeRow('Loved albums').classList.contains('is-added'));
-storeRow('Loved albums').querySelector('button').click();
+check('a shelf already on the page is dimmed and counted, but can still be added', storeRow('Forgotten Gems').classList.contains('is-added') && /×1/.test(storeRow('Forgotten Gems').querySelector('.fy-store-count').textContent) && !storeRow('Forgotten Gems').querySelector('button').disabled);
+check('a shelf not on the page has no count', !storeRow('Hearted Albums').querySelector('.fy-store-count') && !storeRow('Hearted Albums').classList.contains('is-added'));
+storeRow('Hearted Albums').querySelector('button').click();
 await flush();
-check('Add puts a new shelf with default parameters at the end', layout.length === 3 && layout[2].type === 'loved_albums' && layout[2].params.sort === 'random' && layout[2].params.count === 8, layout);
-check('after adding, the card is dimmed with a count and its Add button stays usable', storeRow('Loved albums').classList.contains('is-added') && /×1/.test(storeRow('Loved albums').textContent) && !storeRow('Loved albums').querySelector('button').disabled);
+check('Add puts a new shelf with default parameters at the end', layout.length === 3 && layout[2].type === 'hearted_albums' && layout[2].params.sort === 'random' && layout[2].params.count === 8, layout);
+check('after adding, the card is dimmed with a count and its Add button stays usable', storeRow('Hearted Albums').classList.contains('is-added') && /×1/.test(storeRow('Hearted Albums').textContent) && !storeRow('Hearted Albums').querySelector('button').disabled);
 const gears = $$('.fy-cust-btns button').filter((b) => b.title === 'Settings');
 gears[2].click();
 await flush();
-const sel = $('.fy-cust-form select');
+const sel = $('.fy-cust-row .fy-cust-form select');
 sel.value = 'least_played'; sel.dispatchEvent(new window.Event('change'));
 await new Promise((r) => setTimeout(r, 400));
 check('a choice parameter is saved with its real type', layout[2].params.sort === 'least_played', layout[2]);
-storeRow('Dormant favorites').querySelector('button').click();
+storeRow('Forgotten Gems').querySelector('button').click();
 await flush();
-check('a shelf type can be added a second time and the count follows', layout.filter((r) => r.type === 'dormant_favorites').length === 2 && /×2/.test(storeRow('Dormant favorites').querySelector('.fy-store-count').textContent), layout.map((r) => r.type));
+check('a shelf type can be added a second time and the count follows', layout.filter((r) => r.type === 'forgotten_gems').length === 2 && /×2/.test(storeRow('Forgotten Gems').querySelector('.fy-store-count').textContent), layout.map((r) => r.type));
+
+// DJ Sets editor
+storeRow('DJ Sets').querySelector('button').click();
+await flush();
+const djRow = layout[layout.length - 1];
+check('a new DJ Sets shelf gets the five default sets', djRow.type === 'dj_sets' && djRow.data.length === 5, djRow);
+$(`.fy-cust-row[data-id="${djRow.id}"] .fy-cust-btns button[title="Settings"]`).click();
+await flush();
+const setRows = () => $$(`.fy-cust-row[data-id="${djRow.id}"] .fy-set`);
+check('the editor lists the sets with their base, twist, ratio and length', setRows().length === 5 && setRows()[0].querySelectorAll('select').length === 3 && /5 of 5/.test($(`.fy-cust-row[data-id="${djRow.id}"] .fy-sets .fy-cust-meta`).textContent));
+const btnOf = (label) => $$(`.fy-cust-row[data-id="${djRow.id}"] .fy-set-btns button`).find((b) => b.textContent === label);
+check('with five sets Add a set is disabled', btnOf('Add a set').disabled && btnOf('Restore default sets').disabled);
+setRows()[1].querySelector('.ui-icon-btn').click();
+await flush();
+check('deleting a set is saved', djRow && layout[layout.length - 1].data.length === 4 && !btnOf('Add a set').disabled && !btnOf('Restore default sets').disabled, layout[layout.length - 1].data.length);
+const twistSel = setRows()[0].querySelectorAll('select')[1];
+twistSel.value = 'sonic'; twistSel.dispatchEvent(new window.Event('change'));
+await new Promise((r) => setTimeout(r, 400));
+check('changing a twist is saved', layout[layout.length - 1].data[0].twist === 'sonic', layout[layout.length - 1].data[0]);
+btnOf('Restore default sets').click();
+await flush();
+check('Restore default sets brings back the missing one', layout[layout.length - 1].data.length === 5 && layout[layout.length - 1].data.some((x) => x.preset === 'p2'));
+setRows()[0].querySelector('.ui-icon-btn').click();
+await flush();
+btnOf('Add a set').click();
+await flush();
+check('Add a set appends a blank set with a default recipe', layout[layout.length - 1].data.length === 5 && layout[layout.length - 1].data[4].base === 'favorites' && layout[layout.length - 1].data[4].twist === 'never_played');
 
 // AudioMuse playlists: refresh starts clustering and follows it
 const aplSel = '.fy-shelf[data-shelf="apl"]';
 check('a shelf with a refresh action stays visible while empty, with its message and a labelled refresh', !!$(aplSel) && /No playlists yet/.test($(aplSel).textContent) && /AudioMuse make new playlists/.test($(aplSel + ' .fy-refresh').title));
-check('every shelf carries its category for the accent colour', $(aplSel).dataset.cat === 'Sonic' && $('.fy-shelf[data-shelf="dormant"]').dataset.cat === 'x');
-built.apl = base('apl', 'automatic_playlists', 'mixes', { rotation: 'C', category: 'Sonic', refresh: 'clustering', items: [{ key: 'p:1', kind: 'mix', title: 'Calm', sub: '12 tracks', reason: 'AudioMuse clustering', track_ids: ['c1', 'c2'], cover_track_id: 'c1', lead: lead('c1') }] });
+check('every shelf carries its category for the accent colour', $(aplSel).dataset.cat === 'Algorithm' && $('.fy-shelf[data-shelf="dormant"]').dataset.cat === 'Collection');
+built.apl = base('apl', 'automatic_playlists', 'mixes', { rotation: 'C', category: 'Algorithm', refresh: 'clustering', items: [{ key: 'p:1', kind: 'mix', title: 'Calm', sub: '12 tracks', reason: 'AudioMuse clustering', track_ids: ['c1', 'c2'], cover_track_id: 'c1', lead: lead('c1') }] });
 let steps = [{ state: 'idle' }, { state: 'running', progress: 12, message: 'Run 2 of 10' }, { state: 'running', progress: 58, message: 'Naming playlists' }, { state: 'done' }];
 cluster.next = () => steps.length > 1 ? steps.shift() : steps[0];
 toasts.length = 0;

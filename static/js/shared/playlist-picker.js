@@ -5,7 +5,8 @@
 // Order: playlists you added to most recently first (newest use on top), then the rest A to Z. The recency list is
 // per device (localStorage) like the app's other view state.
 //
-//   GM.playlistPicker.open({anchor, getTrackIds})   open the picker under `anchor`; getTrackIds() returns the ids to add
+//   GM.playlistPicker.open({anchor, getTrackIds, hideSuffixes?})   open the picker under `anchor`; getTrackIds() returns the ids to add;
+//                                                                  hideSuffixes: list names ending in these are not shown
 //   GM.playlistPicker.button({getTrackIds, size, class, disabled})   a glyph-only icon button that opens it
 (function(){
   window.GM = window.GM || {};
@@ -13,7 +14,7 @@
   const RECENT_KEY = 'gm.playlistRecent';
   const RECENT_MAX = 50;
   const CACHE_MS = 20000;
-  let cache = null;      // {at, lists}
+  let cache = null;      // {at, lists, known}
 
   // Playlist glyph: list lines + a music note. (The queue's "add" glyph is lines + a plus; the two must not look alike.)
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11M3 11h7M3 16h5"/><circle cx="16" cy="18" r="2.5"/><path d="M18.5 18V8l3 1.5"/></svg>';
@@ -32,14 +33,16 @@
     return used.concat(rest);
   }
   async function load(force){
-    if(!force && cache && Date.now() - cache.at < CACHE_MS) return cache.lists;
+    if(!force && cache && Date.now() - cache.at < CACHE_MS) return cache;
     const data = await GM.api.get('/api/playlists');
-    const lists = (data.playlists || []).filter(p => p.mine && !p.smart);
-    cache = {at: Date.now(), lists};
-    return lists;
+    // Only a playlist the server confirms is a regular (static) Navidrome playlist of this account: never a smart one, a local copy or
+    // another user's. If Navidrome's playlist records could not be read the server cannot confirm any, so none are listed.
+    const lists = (data.playlists || []).filter(p => p.mine && p.static === true);
+    cache = {at: Date.now(), lists, known: data.types_known !== false};
+    return cache;
   }
 
-  function open({anchor, getTrackIds}){
+  function open({anchor, getTrackIds, hideSuffixes = []}){
     const body = h('div', {class: 'playlist-pick'}, h('div', {class: 'view-menu-title', text: 'Add to playlist'}));
     const list = h('div', {class: 'playlist-pick-list'}, h('div', {class: 'playlist-pick-note', text: 'Loading…'}));
     body.append(list);
@@ -91,10 +94,13 @@
     newRow.addEventListener('click', () => create(newRow));
     body.insertBefore(newRow, list);
 
-    load(true).then(lists => {
+    // hideSuffixes: names ending in one of these (any case) are left out, e.g. the playlists the app's own tools generate.
+    const hidden = name => hideSuffixes.some(x => name.trim().toLowerCase().endsWith(x.toLowerCase()));
+    load(true).then(({lists, known}) => {
+      lists = lists.filter(p => !hidden(p.name || ''));
       list.innerHTML = '';
       if(!lists.length){
-        list.append(h('div', {class: 'playlist-pick-note', text: 'No regular playlists yet.'}));
+        list.append(h('div', {class: 'playlist-pick-note', text: known ? 'No regular playlists yet.' : "Navidrome's playlist types could not be read, so none can be listed. Try again in a moment."}));
       } else {
         sorted(lists).forEach(p => {
           const row = h('button', {type: 'button', class: 'playlist-pick-row', title: p.name},
@@ -113,9 +119,9 @@
     return pop;
   }
 
-  function button({getTrackIds, size = 'sm', class: cls = '', disabled = false} = {}){
+  function button({getTrackIds, size = 'sm', class: cls = '', disabled = false, hideSuffixes = []} = {}){
     const btn = ui.iconButton({icon: ICON, size, class: ('playlist-add-btn ' + cls).trim(), title: 'Add to playlist', disabled});
-    btn.addEventListener('click', e => { e.stopPropagation(); open({anchor: btn, getTrackIds}); });
+    btn.addEventListener('click', e => { e.stopPropagation(); open({anchor: btn, getTrackIds, hideSuffixes}); });
     return btn;
   }
 

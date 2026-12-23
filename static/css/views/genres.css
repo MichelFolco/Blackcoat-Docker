@@ -289,8 +289,8 @@ span.filter-pill-body{ cursor:default; }
 .genre-edit-hint strong{ color:var(--text); font-weight:600; }
 
 .tag-edit-fields{
-  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
-  gap:8px 18px; margin-bottom:12px;
+  display:grid; grid-template-columns:1fr;
+  gap:7px; margin-bottom:12px;
 }
 
 .tag-edit-row{ display:grid; grid-template-columns:92px minmax(0,1fr); gap:8px; align-items:center; min-width:0; }
@@ -681,7 +681,6 @@ tr.playing-row .track-name{ color: var(--amber); }
   .edit-tags-btn, .bulk-playlist-btn, .bulk-origin-btn{ padding:0; width: var(--icon-btn); }
   .view-btn{ padding: 0 var(--space-3); gap:6px; }
   .filter-bar .view-btn-label{ display:none; } /* room for the search field: the menu shows the active sort */
-  .tag-edit-fields{ grid-template-columns:1fr; gap:7px; }
   .tag-edit-row{ grid-template-columns:82px minmax(0,1fr); }
   .tag-edit-apply{ font-size:9px; }
   .genre-edit-field{ margin-bottom: var(--space-1); }

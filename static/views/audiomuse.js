@@ -18,7 +18,7 @@ const FEATURES = [{ id: "similar", label: "Similar Songs" }, { id: "artists", la
 const blank = () => ({ tracks: null, missing: 0, error: "", busy: false });
 const state = { feature: "similar", length: 50, artistCount: 24, picks: { seed: null, start: null, end: null, artist: null, mixSong: null, mixArtist: null }, mix: [], mixOp: "ADD", mixKind: "song", query: "", ask: "", fingerprint: blank(), instant: blank(), similar: blank(), text: blank(), path: blank(), artists: blank(), alchemy: blank() };
 const current = () => state[state.feature];
-let root = null, toolbar = null, slotEl = null, menu = null, menuEl = null, goBtn = null, playingBtn = null, resultsEl = null, pickers = null, queryEl = null;
+let root = null, toolbar = null, slotEl = null, menu = null, menuEl = null, goBtn = null, playingBtn = null, ideasBtn = null, resultsEl = null, pickers = null, queryEl = null;
 
 export async function mount(el) {
   root = el;
@@ -32,10 +32,13 @@ export async function mount(el) {
   goBtn = ui.button({ label: "", tone: "primary", onClick: run });
   const goGlyph = h("span", { class: "am-go-glyph", "aria-hidden": "true", text: "↵" });
   goBtn.replaceChildren(goGlyph);
+  ideasBtn = ui.button({ label: "Ideas", tone: "soft", title: "Show ideas", onClick: showIdeas });
+  ideasBtn.classList.add('m-glyph', 'm-glyph--dice');
+  ideasBtn.setAttribute('aria-label', ideasBtn.title);
   playingBtn.classList.add('m-glyph', 'm-glyph--note');
   playingBtn.title = 'Use the playing track';
   playingBtn.setAttribute('aria-label', playingBtn.title);
-  toolbar.viewBtn.before(playingBtn, goBtn);
+  toolbar.viewBtn.before(playingBtn, ideasBtn, goBtn);
   menuEl = h("div", { class: "am-menu" });
   menu = ui.popover({ anchor: toolbar.viewBtn, content: menuEl });
   toolbar.saveBtn.title = "Save these tracks as a playlist";
@@ -64,7 +67,7 @@ export function prefill(feature, text) {
 export function unmount() {
   if (pickers) Object.values(pickers).forEach((p) => p.destroy());
   if (menu) menu.destroy();
-  root = toolbar = slotEl = menu = menuEl = goBtn = playingBtn = resultsEl = pickers = queryEl = null;
+  root = toolbar = slotEl = menu = menuEl = goBtn = playingBtn = ideasBtn = resultsEl = pickers = queryEl = null;
 }
 
 function render() {
@@ -96,6 +99,10 @@ function renderToolbar() {
 
   Object.values(pickers).forEach((p) => p.sync());
   playingBtn.hidden = !["similar", "artists", "alchemy", "path"].includes(feature);
+  ideasBtn.hidden = !IDEA_TOOLS.includes(feature);
+  ideasBtn.title = ideasShown(view) ? "Show 20 new ideas" : "Show ideas";
+  ideasBtn.setAttribute("aria-label", ideasBtn.title);
+  ideasBtn.disabled = view.busy;
   playingBtn.disabled = view.busy;
   playingBtn.textContent = feature !== "path" ? "Use playing" : state.picks.start ? "Playing as end" : "Playing as start";
   const idle = feature === "path" ? "Find path" : feature === "similar" || feature === "artists" ? "Find similar" : feature === "text" ? "Search" : feature === "instant" ? "Create" : feature === "alchemy" ? "Mix" : view.tracks ? "Regenerate" : "Generate";
@@ -235,6 +242,50 @@ const TEXTS = {
   },
 };
 
+// Ideas for the two text boxes (Instant Playlist: prompts; Text Search: queries). The list is kept per tool: Ideas shows it (fetching 20 the first
+// time), Ideas again while it is on screen replaces it with 20 new ones. Running a search hides it, Ideas brings the same list back.
+// Picking one fills the box (state.ask / state.query) so it can be edited before it is sent.
+const IDEA_TOOLS = ["instant", "text"];
+const ideasShown = (view) => !!(view.prompts && view.open && !view.tracks && !view.busy && !view.error);
+
+async function showIdeas() {
+  const tool = state.feature, view = state[tool];
+  if (!IDEA_TOOLS.includes(tool) || view.busy) return;
+  if (view.prompts && !ideasShown(view)) {       // hidden by a search or an error: bring the list back as it was
+    view.tracks = null; view.missing = 0; view.error = ""; view.open = true;
+    render();
+    return;
+  }
+  try {
+    const data = await window.GM.api.get(`/api/audiomuse/prompts?kind=${tool}&count=20`);
+    if (state[tool] !== view || view.busy) return;
+    view.tracks = null; view.missing = 0; view.error = ""; view.prompts = data.prompts; view.pick = -1; view.open = true;
+    render();
+  } catch (err) {
+    ui.toast(err.message || "Could not get ideas.", { kind: "error" });
+  }
+}
+
+function pickIdea(tool, view, i) {
+  const input = pickers[tool].el.querySelector("input");
+  const key = tool === "instant" ? "ask" : "query";
+  state[key] = view.prompts[i]; view.pick = i;
+  input.value = state[key];
+  pickers[tool].sync();
+  goBtn.disabled = view.busy || !ready(tool);
+  resultsEl.querySelectorAll(".am-idea").forEach((b, n) => { b.classList.toggle("is-picked", n === i); b.setAttribute("aria-pressed", String(n === i)); });
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+}
+
+function renderIdeas(tool, view) {
+  const list = h("div", { class: "am-ideas-list" }, ...view.prompts.map((text, i) => h("button", { type: "button", class: "am-idea" + (i === view.pick ? " is-picked" : ""), "aria-pressed": String(i === view.pick), text, onclick: () => pickIdea(tool, view, i) })));
+  resultsEl.replaceChildren(h("div", { class: "am-ideas" },
+    h("div", { class: "am-ideas-head" }, h("h2", { class: "pl-title", text: tool === "instant" ? "Prompt ideas" : "Search ideas" }),
+      h("div", { class: "am-ideas-hint", text: "Pick one to put it in the box, edit it if you like, then press ↵. Press Ideas again for 20 new ones." })),
+    list));
+}
+
 function renderResults() {
   const view = current();
   const texts = TEXTS[state.feature];
@@ -243,6 +294,7 @@ function renderResults() {
     resultsEl.firstElementChild.append(h("div", {}, ui.button({ label: "Check AudioMuse again", tone: "soft", size: "sm", onClick: redetect })));
     return;
   }
+  if (IDEA_TOOLS.includes(state.feature) && ideasShown(view)) { renderIdeas(state.feature, view); return; }
   const tracks = view.tracks;
   if (!tracks || !tracks.length) {
     const text = view.busy ? texts.busy : !tracks ? texts.idle
@@ -598,6 +650,7 @@ async function run() {
       : feature === "instant" ? await window.GM.api.post(`/api/audiomuse/instant?count=${length}`, { query })
       : await window.GM.api.post(`/api/audiomuse/fingerprint?count=${length}`);
     if (state[feature] !== view) return;   // cleared while waiting
+    view.open = false;
     view.tracks = data.tracks; view.missing = data.missing; view.seed = seed; view.query = query; view.ends = { start, end }; view.artist = artist;
     remember(feature, view);
   } catch (err) {

@@ -42,8 +42,9 @@ export async function mount(root) {
     step('Identify', 'Tags are matched automatically or when you ask. Anything uncertain is listed under Needs you.'));
   const results = h('section', { class: 'dl-section', 'aria-live': 'polite' });
   results.hidden = true;
-  page.body.append(intro, results);
-  const showResults = on => { results.hidden = !on; intro.hidden = on; };
+  const introBox = h('div', {}, h('p', { class: 'intro-lead', text: 'Get new music into your library.' }), intro);
+  page.body.append(introBox, results);
+  const showResults = on => { results.hidden = !on; introBox.hidden = on; };
 
   // ---- Queue drawer: identification controls, then the downloads grouped by what they need from you ----------------
   const autoBox = h('input', { type: 'checkbox', id: 'dlAutoId' });

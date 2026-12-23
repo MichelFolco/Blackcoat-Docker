@@ -739,6 +739,11 @@ body.nav-docked .ui-drawer--left{ left: var(--side-w, 0px); }
 /* Background scroll lock while any drawer / lightbox is open (counted by GM.ui.scrollLock) */
 
 html.is-scroll-locked, body.is-scroll-locked{ overflow:hidden; height:100%; overscroll-behavior:none; }
+/* Desktop: a fixed height (or a scrolling body) would throw the page back to the top and unpin the header. Lock the root only. */
+@media (min-width: 701px){
+  html.is-scroll-locked{ height:auto; }
+  body.is-scroll-locked{ height:auto; overflow:visible; }
+}
 
 @media (max-width: 560px){
   .ui-drawer{ max-width:none; width:100%; }
@@ -1755,3 +1760,4 @@ button.p-rating-pick-display:hover .p-rating-summary-star{ fill: var(--amber); s
 .dl-steps span{ color: var(--text-dim); font-size: var(--fs-md); }
 .dl-steps a{ color: var(--amber); text-decoration: underline; }
 .dl-steps[hidden]{ display:none; }
+.intro-lead{ text-align:center; font-size: var(--fs-lg); padding-top: var(--space-4); }
